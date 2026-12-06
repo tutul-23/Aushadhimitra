@@ -358,4 +358,105 @@ class DbService {
     }
     return results;
   }
+
+  /// Returns all curated medicines (with mapped brands & purpose previews) for dataset browsing.
+  Future<List<Map<String, dynamic>>> getAllMedicinesCatalog() async {
+    final minRank = await _minRank();
+    if (kIsWeb) {
+      await _ensureWebLoaded();
+      final brandsByMed = <String, List<String>>{};
+      for (final b in _webBrands) {
+        final mid = b['medicine_id'] as String;
+        brandsByMed.putIfAbsent(mid, () => <String>[]).add(
+              b['brand_display'] as String,
+            );
+      }
+      final list = <Map<String, dynamic>>[];
+      for (final m in _webMedicines.values) {
+        if ((reviewOrder[m['review_status']] ?? 0) < minRank) continue;
+        final content = m['content_json'] as Map<String, dynamic>;
+        final purpose = <String, String>{};
+        for (final lang in ['en', 'hi', 'kn']) {
+          final items = (content[lang] as Map<String, dynamic>?)?['purpose']
+              as List<dynamic>?;
+          if (items != null && items.isNotEmpty) {
+            purpose[lang] =
+                (items.first as Map<String, dynamic>)['text'].toString();
+          }
+        }
+        list.add({
+          'id': m['id'],
+          'molecule': m['molecule'],
+          'strength': m['strength'] ?? '',
+          'form': m['form'] ?? '',
+          'review_status': m['review_status'],
+          'brands': brandsByMed[m['id']] ?? const <String>[],
+          'purpose': purpose,
+        });
+      }
+      return list;
+    }
+
+    final db = await database;
+    final medRows = await db.query('medicine');
+    final brandRows = await db.query('brand');
+    final brandsByMed = <String, List<String>>{};
+    for (final b in brandRows) {
+      final mid = b['medicine_id'] as String;
+      brandsByMed.putIfAbsent(mid, () => <String>[]).add(
+            b['brand_display'] as String,
+          );
+    }
+
+    final list = <Map<String, dynamic>>[];
+    for (final m in medRows) {
+      if ((reviewOrder[m['review_status']] ?? 0) < minRank) continue;
+      final content =
+          jsonDecode(m['content_json'] as String) as Map<String, dynamic>;
+      final purpose = <String, String>{};
+      for (final lang in ['en', 'hi', 'kn']) {
+        final items = (content[lang] as Map<String, dynamic>?)?['purpose']
+            as List<dynamic>?;
+        if (items != null && items.isNotEmpty) {
+          purpose[lang] =
+              (items.first as Map<String, dynamic>)['text'].toString();
+        }
+      }
+      list.add({
+        'id': m['id'],
+        'molecule': m['molecule'],
+        'strength': m['strength'] ?? '',
+        'form': m['form'] ?? '',
+        'review_status': m['review_status'],
+        'brands': brandsByMed[m['id']] ?? const <String>[],
+        'purpose': purpose,
+      });
+    }
+    return list;
+  }
+
+  /// Returns all curated interaction pairs for dataset browsing.
+  Future<List<Map<String, dynamic>>> getAllInteractionsCatalog() async {
+    final minRank = await _minRank();
+    if (kIsWeb) {
+      await _ensureWebLoaded();
+      return [
+        for (final row in _webInteractions)
+          if ((reviewOrder[row['review_status']] ?? 0) >= minRank)
+            {
+              ...row,
+              'advice_json': row['advice_json'] is String
+                  ? row['advice_json']
+                  : jsonEncode(row['advice_json']),
+            },
+      ];
+    }
+
+    final db = await database;
+    final rows = await db.query('interaction', orderBy: 'severity ASC, id ASC');
+    return [
+      for (final row in rows)
+        if ((reviewOrder[row['review_status']] ?? 0) >= minRank) row,
+    ];
+  }
 }

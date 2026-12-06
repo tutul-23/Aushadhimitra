@@ -19,6 +19,7 @@ class AppStrings {
     'find_medicine': 'Find Medicine',
     'my_medicines': 'My Medicines',
     'check_multiple': 'Check 2–3+ Medicines Together',
+    'browse_dataset': 'View Full Dataset (300 Medicines)',
     'language_label': 'Language',
     'quick_examples':
         'Sample medicines from the 300-medicine database (tap to test):',
@@ -75,6 +76,7 @@ class AppStrings {
     'find_medicine': 'दवा खोजें',
     'my_medicines': 'मेरी दवाइयाँ',
     'check_multiple': '2–3+ दवाइयाँ एक साथ जांचें',
+    'browse_dataset': 'पूरा डेटासेट देखें (300 दवाइयाँ)',
     'language_label': 'भाषा',
     'quick_examples': '300-दवा डेटाबेस के नमूने (जांचने के लिए टैप करें):',
     'confirm_title': 'दवा की पुष्टि करें',
@@ -130,6 +132,7 @@ class AppStrings {
     'find_medicine': 'ಔಷಧ ಹುಡುಕಿ',
     'my_medicines': 'ನನ್ನ ಔಷಧಿಗಳು',
     'check_multiple': '2–3+ ಔಷಧಿಗಳನ್ನು ಒಟ್ಟಿಗೆ ಪರಿಶೀಲಿಸಿ',
+    'browse_dataset': 'ಪೂರ್ಣ ಡೇಟಾಸೆಟ್ ನೋಡಿ (300 ಔಷಧಿಗಳು)',
     'language_label': 'ಭಾಷೆ',
     'quick_examples': '300 ಔಷಧ ಡೇಟಾಬೇಸ್‌ನ ಮಾದರಿಗಳು (ಪರೀಕ್ಷಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ):',
     'confirm_title': 'ಔಷಧವನ್ನು ದೃಢೀಕರಿಸಿ',

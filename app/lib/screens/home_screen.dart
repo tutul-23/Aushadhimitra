@@ -15,6 +15,7 @@ import '../core/web_ocr.dart';
 import '../widgets/app_shell.dart';
 import 'batch_eval_screen.dart';
 import 'confirm_medicine_screen.dart';
+import 'dataset_catalog_screen.dart';
 import 'my_medicines_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -323,6 +324,21 @@ class _HomeScreenState extends State<HomeScreen> {
       final saved = await widget.myMedicineList.load();
       if (mounted) setState(() => _savedCount = saved.length);
     });
+  }
+
+  void _openDatasetCatalog() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => DatasetCatalogScreen(
+          dbService: widget.dbService,
+          explainClient: widget.explainClient,
+          myMedicineList: widget.myMedicineList,
+          ttsService: widget.ttsService,
+          lang: widget.lang,
+          onLangChanged: widget.onLangChanged,
+        ),
+      ),
+    );
   }
 
   @override
@@ -740,6 +756,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       label: const Text('Instant Demo: Aspirin + Warfarin'),
                       onPressed: _busy ? null : _runInteractionDemo,
                     ),
+                    ActionChip(
+                      avatar: const Icon(
+                        Icons.table_rows_outlined,
+                        size: 18,
+                        color: AppColors.secondary,
+                      ),
+                      backgroundColor: AppColors.secondarySoft,
+                      side: const BorderSide(color: Color(0xFFC0D4EA)),
+                      label: Text(
+                        AppStrings.t(lang, 'browse_dataset'),
+                        style: const TextStyle(
+                          color: AppColors.secondary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      onPressed: _busy ? null : _openDatasetCatalog,
+                    ),
                   ],
                 ),
               ],
@@ -753,9 +786,20 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  AppStrings.t(lang, 'quick_examples'),
-                  style: Theme.of(context).textTheme.titleMedium,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        AppStrings.t(lang, 'quick_examples'),
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: _busy ? null : _openDatasetCatalog,
+                      icon: const Icon(Icons.list_alt, size: 18),
+                      label: const Text('See All 300'),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 SingleChildScrollView(
