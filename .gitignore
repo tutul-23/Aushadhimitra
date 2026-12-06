@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+data/.ingest_cache/
 .DS_Store
 .dart_tool/
 app/build/

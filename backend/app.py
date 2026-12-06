@@ -22,7 +22,9 @@ DISCLAIMER = "Informational aid only. Not a substitute for a doctor or pharmacis
 SECTION_KEYS = ("purpose", "timing", "precautions", "warning_signs")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = REPO_ROOT / "data" / "aushadhimitra.fixture.db"
+REAL_DB_PATH = REPO_ROOT / "data" / "aushadhimitra.db"
+FIXTURE_DB_PATH = REPO_ROOT / "data" / "aushadhimitra.fixture.db"
+DEFAULT_DB_PATH = REAL_DB_PATH if REAL_DB_PATH.exists() else FIXTURE_DB_PATH
 
 logger = logging.getLogger("aushadhimitra.api")
 
@@ -67,7 +69,7 @@ class SimpleRateLimiter:
 
 
 def get_supported_langs() -> set[str]:
-    raw = os.environ.get("AUSHADHIMITRA_SUPPORTED_LANGS", "en,kn")
+    raw = os.environ.get("AUSHADHIMITRA_SUPPORTED_LANGS", "en,hi,kn")
     return {lang.strip() for lang in raw.split(",") if lang.strip()}
 
 

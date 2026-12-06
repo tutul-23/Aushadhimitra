@@ -27,8 +27,14 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/aushadhimitra.db
     - assets/aushadhimitra.fixture.db
     - assets/matcher_config.json
+    - assets/catalog/brands.json
+    - assets/catalog/medicines.json
+    - assets/catalog/interactions.json
+    - assets/catalog/sources.json
+    - assets/catalog/meta.json
     - assets/fixtures/brands.json
     - assets/fixtures/medicines.json
     - assets/fixtures/interactions.json

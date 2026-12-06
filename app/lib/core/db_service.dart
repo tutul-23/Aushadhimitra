@@ -23,9 +23,12 @@ const Map<String, int> reviewOrder = {
 class DbService {
   Database? _db;
   bool hasUnverifiedData = false;
+  int medicineCount = 0;
+  int interactionCount = 0;
 
-  // In-memory fixture store used on Flutter Web (where sqflite/dart:io are unavailable).
+  // In-memory store used on Flutter Web (where sqflite/dart:io are unavailable).
   bool _webLoaded = false;
+  String _webReviewFloor = 'DRAFT';
   List<Map<String, dynamic>> _webBrands = [];
   Map<String, Map<String, dynamic>> _webMedicines = {};
   List<Map<String, dynamic>> _webInteractions = [];
@@ -33,26 +36,37 @@ class DbService {
 
   Future<void> _ensureWebLoaded() async {
     if (_webLoaded) return;
-    final brandsRaw =
-        await rootBundle.loadString('assets/fixtures/brands.json');
-    final medsRaw =
-        await rootBundle.loadString('assets/fixtures/medicines.json');
-    final interRaw =
-        await rootBundle.loadString('assets/fixtures/interactions.json');
-    final sourcesRaw =
-        await rootBundle.loadString('assets/fixtures/sources.json');
+    String base = 'assets/catalog';
+    try {
+      await rootBundle.loadString('$base/brands.json');
+    } catch (_) {
+      base = 'assets/fixtures';
+    }
+    try {
+      final metaRaw = await rootBundle.loadString('$base/meta.json');
+      final meta = jsonDecode(metaRaw) as Map<String, dynamic>;
+      _webReviewFloor = (meta['review_floor'] as String?) ?? 'DRAFT';
+    } catch (_) {
+      _webReviewFloor = base == 'assets/fixtures' ? 'UNVERIFIED_SAMPLE' : 'DRAFT';
+    }
+    final brandsRaw = await rootBundle.loadString('$base/brands.json');
+    final medsRaw = await rootBundle.loadString('$base/medicines.json');
+    final interRaw = await rootBundle.loadString('$base/interactions.json');
+    final sourcesRaw = await rootBundle.loadString('$base/sources.json');
 
-    _webBrands = (jsonDecode(brandsRaw) as List<dynamic>)
-        .cast<Map<String, dynamic>>();
-    final medsList = (jsonDecode(medsRaw) as List<dynamic>)
-        .cast<Map<String, dynamic>>();
+    _webBrands =
+        (jsonDecode(brandsRaw) as List<dynamic>).cast<Map<String, dynamic>>();
+    final medsList =
+        (jsonDecode(medsRaw) as List<dynamic>).cast<Map<String, dynamic>>();
     _webMedicines = {for (final m in medsList) m['id'] as String: m};
-    _webInteractions = (jsonDecode(interRaw) as List<dynamic>)
-        .cast<Map<String, dynamic>>();
-    final sourcesList = (jsonDecode(sourcesRaw) as List<dynamic>)
-        .cast<Map<String, dynamic>>();
+    _webInteractions =
+        (jsonDecode(interRaw) as List<dynamic>).cast<Map<String, dynamic>>();
+    final sourcesList =
+        (jsonDecode(sourcesRaw) as List<dynamic>).cast<Map<String, dynamic>>();
     _webSources = {for (final s in sourcesList) s['id'] as String: s};
 
+    medicineCount = _webMedicines.length;
+    interactionCount = _webInteractions.length;
     hasUnverifiedData = _webMedicines.values.any(
       (r) =>
           (reviewOrder[r['review_status']] ?? 0) < reviewOrder['PEER_CHECKED']!,
@@ -63,18 +77,25 @@ class DbService {
   Future<Database> get database async {
     if (_db != null) return _db!;
     final docsDir = await getApplicationDocumentsDirectory();
-    final dbPath = p.join(docsDir.path, 'aushadhimitra.db');
-    if (!await File(dbPath).exists()) {
-      final data = await rootBundle.load('assets/aushadhimitra.fixture.db');
-      final bytes = data.buffer.asUint8List();
-      await File(dbPath).writeAsBytes(bytes, flush: true);
+    final dbPath = p.join(docsDir.path, 'aushadhimitra_catalog.db');
+
+    ByteData data;
+    try {
+      data = await rootBundle.load('assets/aushadhimitra.db');
+    } catch (_) {
+      data = await rootBundle.load('assets/aushadhimitra.fixture.db');
+    }
+    final bytes = data.buffer.asUint8List();
+    final file = File(dbPath);
+    if (!await file.exists() || await file.length() != bytes.length) {
+      await file.writeAsBytes(bytes, flush: true);
     }
     _db = await openDatabase(dbPath, readOnly: true);
-    await _checkUnverifiedBanner();
+    await _checkMetadata();
     return _db!;
   }
 
-  Future<void> _checkUnverifiedBanner() async {
+  Future<void> _checkMetadata() async {
     final db = _db;
     if (db == null) return;
     final rows = await db.query(
@@ -86,10 +107,36 @@ class DbService {
       (r) =>
           (reviewOrder[r['review_status']] ?? 0) < reviewOrder['PEER_CHECKED']!,
     );
+    final medCnt = await db.rawQuery('SELECT COUNT(*) AS c FROM medicine');
+    final intCnt = await db.rawQuery('SELECT COUNT(*) AS c FROM interaction');
+    medicineCount = (medCnt.first['c'] as int?) ?? 0;
+    interactionCount = (intCnt.first['c'] as int?) ?? 0;
+  }
+
+  Future<int> _minRank() async {
+    if (!kReleaseMode) return 0;
+    if (kIsWeb) {
+      await _ensureWebLoaded();
+      return reviewOrder[_webReviewFloor] ?? reviewOrder['PEER_CHECKED']!;
+    }
+    final db = await database;
+    final metaRows = await db.query(
+      'meta',
+      where: 'key = ?',
+      whereArgs: ['review_floor'],
+      limit: 1,
+    );
+    if (metaRows.isNotEmpty) {
+      final floor = metaRows.first['value'] as String?;
+      if (floor != null && reviewOrder.containsKey(floor)) {
+        return reviewOrder[floor]!;
+      }
+    }
+    return reviewOrder['PEER_CHECKED']!;
   }
 
   Future<List<BrandRow>> loadBrands() async {
-    final minRank = kReleaseMode ? reviewOrder['PEER_CHECKED']! : 0;
+    final minRank = await _minRank();
     if (kIsWeb) {
       await _ensureWebLoaded();
       final result = <BrandRow>[];
@@ -126,6 +173,59 @@ class DbService {
           ),
         )
         .toList();
+  }
+
+  Future<Map<String, dynamic>?> getMedicineInfo(String medicineId) async {
+    if (kIsWeb) {
+      await _ensureWebLoaded();
+      final med = _webMedicines[medicineId];
+      if (med == null) return null;
+      return {
+        'id': med['id'],
+        'molecule': med['molecule'],
+        'strength': med['strength'] ?? '',
+        'form': med['form'] ?? '',
+        'review_status': med['review_status'],
+      };
+    }
+    final db = await database;
+    final rows = await db.query(
+      'medicine',
+      columns: ['id', 'molecule', 'strength', 'form', 'review_status'],
+      where: 'id = ?',
+      whereArgs: [medicineId],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  Future<Map<String, Map<String, dynamic>>> getMedicinesByIds(
+    List<String> medicineIds,
+  ) async {
+    final unique = medicineIds.toSet().toList();
+    if (unique.isEmpty) return {};
+    if (kIsWeb) {
+      await _ensureWebLoaded();
+      return {
+        for (final id in unique)
+          if (_webMedicines.containsKey(id))
+            id: {
+              'id': _webMedicines[id]!['id'],
+              'molecule': _webMedicines[id]!['molecule'],
+              'strength': _webMedicines[id]!['strength'] ?? '',
+              'form': _webMedicines[id]!['form'] ?? '',
+              'review_status': _webMedicines[id]!['review_status'],
+            },
+      };
+    }
+    final db = await database;
+    final placeholders = List.filled(unique.length, '?').join(',');
+    final rows = await db.rawQuery(
+      'SELECT id, molecule, strength, form, review_status '
+      'FROM medicine WHERE id IN ($placeholders)',
+      unique,
+    );
+    return {for (final r in rows) r['id'] as String: r};
   }
 
   Future<Map<String, dynamic>?> buildTemplateExplain(
@@ -195,7 +295,7 @@ class DbService {
     final uniqueIds = medicineIds.toSet().toList();
     if (uniqueIds.length < 2) return [];
 
-    final minRank = kReleaseMode ? reviewOrder['PEER_CHECKED']! : 0;
+    final minRank = await _minRank();
     if (kIsWeb) {
       await _ensureWebLoaded();
       final molecules = uniqueIds

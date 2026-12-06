@@ -60,10 +60,14 @@ def load_dataset(data_dir: Path, fmt: str = "auto") -> dict[str, Any]:
 
     medicines: list[dict[str, Any]] = []
     for r in med_rows:
-        content: dict[str, dict[str, list[dict[str, str]]]] = {lang: {} for lang in LANGS}
+        has_hi = any(r.get(f"{sec}_hi", "").strip() for sec in SECTIONS)
+        row_langs = ("en", "hi", "kn") if has_hi else LANGS
+        content: dict[str, dict[str, list[dict[str, str]]]] = {
+            lang: {} for lang in row_langs
+        }
         for sec in SECTIONS:
             sids = [s.strip() for s in r.get(f"{sec}_source_id", "").split("|") if s.strip()]
-            for lang in LANGS:
+            for lang in row_langs:
                 texts = [t.strip() for t in r.get(f"{sec}_{lang}", "").split("|") if t.strip()]
                 if not texts:
                     content[lang][sec] = []
@@ -88,6 +92,15 @@ def load_dataset(data_dir: Path, fmt: str = "auto") -> dict[str, Any]:
     interactions: list[dict[str, Any]] = []
     for r in inter_rows:
         sids = [s.strip() for s in r.get("source_ids", "").split("|") if s.strip()]
+        advice_obj: dict[str, dict[str, Any]] = {
+            "en": {"text": r.get("advice_en", "").strip(), "source_ids": sids},
+            "kn": {"text": r.get("advice_kn", "").strip(), "source_ids": sids},
+        }
+        if r.get("advice_hi", "").strip():
+            advice_obj["hi"] = {
+                "text": r.get("advice_hi", "").strip(),
+                "source_ids": sids,
+            }
         interactions.append(
             {
                 "id": r.get("id", "").strip(),
@@ -95,10 +108,7 @@ def load_dataset(data_dir: Path, fmt: str = "auto") -> dict[str, Any]:
                 "molecule_b": r.get("molecule_b", "").strip(),
                 "severity": r.get("severity", "").strip(),
                 "review_status": r.get("review_status", "").strip(),
-                "advice_json": {
-                    "en": {"text": r.get("advice_en", "").strip(), "source_ids": sids},
-                    "kn": {"text": r.get("advice_kn", "").strip(), "source_ids": sids},
-                },
+                "advice_json": advice_obj,
             }
         )
 

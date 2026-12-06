@@ -1,0 +1,117 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:aushadhimitra/core/api_service.dart';
+import 'package:aushadhimitra/core/interaction_checker.dart';
+import 'package:aushadhimitra/core/matcher.dart';
+import 'package:aushadhimitra/core/normalize.dart';
+import 'package:aushadhimitra/core/ocr_extractor.dart';
+import 'package:aushadhimitra/core/speech_formatter.dart';
+
+void main() {
+  test('OCR candidate extraction strips boilerplate and matches 300-med catalog', () {
+    final cfgRaw = File('../shared/matcher_config.json').readAsStringSync();
+    final config = MatcherConfig.fromJson(cfgRaw);
+
+    final brandsRaw = File('assets/catalog/brands.json').readAsStringSync();
+    final brands = (jsonDecode(brandsRaw) as List<dynamic>).map((b) {
+      final m = b as Map<String, dynamic>;
+      final display = m['brand_display'] as String;
+      return BrandRow(
+        brandNorm: normalizeText(display),
+        brandDisplay: display,
+        medicineId: m['medicine_id'] as String,
+      );
+    }).toList();
+
+    final ocrSamples = {
+      'Rx\nDOLO 500 TABLET IP\nMICRO LABS LTD\nMRP Rs 30.00': 'med_paracetamol',
+      'Dolo 500 tablets': 'med_paracetamol',
+      'Azithral Tablet 500mg\nStrip of 5 tablets\nKeep out of reach of children': 'med_azithromycin',
+      'PAN 40 TABLET\nAlkem Laboratories Ltd\nBatch No 1234': 'med_pantoprazole',
+    };
+
+    for (final entry in ocrSamples.entries) {
+      final res = matchOcrText(entry.key, brands, config);
+      expect(res.candidates, isNotEmpty, reason: 'Failed on ${entry.key}');
+      expect(res.candidates.first.medicineId, entry.value);
+    }
+  });
+
+  test('catalog has 300 medicines and 60 interaction pairs', () {
+    final meds =
+        jsonDecode(File('assets/catalog/medicines.json').readAsStringSync())
+            as List<dynamic>;
+    final inters =
+        jsonDecode(File('assets/catalog/interactions.json').readAsStringSync())
+            as List<dynamic>;
+    expect(meds.length, 300);
+    expect(inters.length, 60);
+    final firstContent = meds.first['content_json'] as Map<String, dynamic>;
+    expect(firstContent.keys, containsAll(['en', 'hi', 'kn']));
+    final firstAdvice = inters.first['advice_json'] as Map<String, dynamic>;
+    expect(firstAdvice.keys, containsAll(['en', 'hi', 'kn']));
+  });
+
+  test('MockExplainClient serves shared explain_examples.json', () async {
+    final raw =
+        File('../shared/test_vectors/explain_examples.json').readAsStringSync();
+    final decoded = (jsonDecode(raw) as Map<String, dynamic>).map(
+      (k, v) => MapEntry(k, v as Map<String, dynamic>),
+    );
+    final client = MockExplainClient(decoded);
+    final res = await client.explain('med_testamol_500', 'en');
+    expect(res['mode'], 'llm');
+    expect(res['sections'], isA<Map<String, dynamic>>());
+  });
+
+  test('multi-medicine comma input matches multiple distinct medicines', () {
+    final cfgRaw = File('../shared/matcher_config.json').readAsStringSync();
+    final config = MatcherConfig.fromJson(cfgRaw);
+    final brandsRaw = File('assets/catalog/brands.json').readAsStringSync();
+    final brands = (jsonDecode(brandsRaw) as List<dynamic>).map((b) {
+      final m = b as Map<String, dynamic>;
+      final display = m['brand_display'] as String;
+      return BrandRow(
+        brandNorm: normalizeText(display),
+        brandDisplay: display,
+        medicineId: m['medicine_id'] as String,
+      );
+    }).toList();
+
+    final matches = matchMultipleMedicineInputs(
+      'Ecosprin 75 Tablet, Warfarin, Atorva Tablet',
+      brands,
+      config,
+    );
+    expect(
+      matches.map((m) => m.medicineId).toList(),
+      ['med_aspirin', 'med_warfarin', 'med_atorvastatin'],
+    );
+  });
+
+  test('humanizeForSpeech expands units and builds EN/HI/KN scripts', () {
+    expect(
+      humanizeForSpeech('Take 500mg once daily; e.g. after food'),
+      'Take 500 milligrams once daily, for example after food',
+    );
+    final sections = {
+      'purpose': [
+        {'text': 'Relieves mild fever.', 'source_id': 'SRC_01'}
+      ],
+    };
+    for (final lang in ['en', 'hi', 'kn']) {
+      final script = buildHumanizedMedicineScript(
+        lang: lang,
+        brandDisplay: 'Dolo 500',
+        medInfo: {'molecule': 'paracetamol', 'strength': '500mg', 'form': 'tablet'},
+        interactionAlerts: [],
+        sections: sections,
+      );
+      expect(script, contains('Dolo 500'));
+      expect(script, contains('paracetamol'));
+    }
+  });
+}
