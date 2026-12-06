@@ -139,7 +139,7 @@ class _DatasetCatalogScreenState extends State<DatasetCatalogScreen> {
                               children: [
                                 ChoiceChip(
                                   label: Text(
-                                    'Medicines (${_medicines.length})',
+                                    AppStrings.tf(lang, 'tab_meds', {'n': _medicines.length}),
                                     style: TextStyle(
                                       fontWeight: FontWeight.w700,
                                       color: _tabIndex == 0
@@ -154,7 +154,7 @@ class _DatasetCatalogScreenState extends State<DatasetCatalogScreen> {
                                 ),
                                 ChoiceChip(
                                   label: Text(
-                                    'Interaction Pairs (${_interactions.length})',
+                                    AppStrings.tf(lang, 'tab_inters', {'n': _interactions.length}),
                                     style: TextStyle(
                                       fontWeight: FontWeight.w700,
                                       color: _tabIndex == 1
@@ -175,7 +175,7 @@ class _DatasetCatalogScreenState extends State<DatasetCatalogScreen> {
                                 children: [
                                   for (final sev in ['all', 'major', 'moderate'])
                                     FilterChip(
-                                      label: Text(sev.toUpperCase()),
+                                      label: Text(AppStrings.t(lang, 'sev_$sev')),
                                       selected: _severityFilter == sev,
                                       onSelected: (_) =>
                                           setState(() => _severityFilter = sev),
@@ -205,8 +205,8 @@ class _DatasetCatalogScreenState extends State<DatasetCatalogScreen> {
                                     },
                                   ),
                             hintText: _tabIndex == 0
-                                ? 'Filter by brand, molecule, or form (e.g. Dolo, Paracetamol, tablet)...'
-                                : 'Filter interactions (e.g. warfarin, aspirin, atorvastatin)...',
+                                ? AppStrings.t(lang, 'filter_meds_hint')
+                                : AppStrings.t(lang, 'filter_inters_hint'),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                               borderSide:
@@ -222,8 +222,14 @@ class _DatasetCatalogScreenState extends State<DatasetCatalogScreen> {
                         const SizedBox(height: 8),
                         Text(
                           _tabIndex == 0
-                              ? 'Showing ${filteredMeds.length} of ${_medicines.length} medicines (tap any entry to view full guidance)'
-                              : 'Showing ${filteredInters.length} of ${_interactions.length} curated interaction pairs',
+                              ? AppStrings.tf(lang, 'showing_meds', {
+                                  'shown': filteredMeds.length,
+                                  'total': _medicines.length,
+                                })
+                              : AppStrings.tf(lang, 'showing_inters', {
+                                  'shown': filteredInters.length,
+                                  'total': _interactions.length,
+                                }),
                           style: const TextStyle(
                             fontSize: 13,
                             color: AppColors.muted,
@@ -338,7 +344,9 @@ class _DatasetCatalogScreenState extends State<DatasetCatalogScreen> {
                                       if (brands.isNotEmpty) ...[
                                         const SizedBox(height: 6),
                                         Text(
-                                          'Brands: ${brands.join(", ")}',
+                                          AppStrings.tf(lang, 'brands_prefix', {
+                                            'brands': brands.join(", "),
+                                          }),
                                           style: const TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,

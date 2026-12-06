@@ -143,7 +143,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Source IDs: ${sourceIds.join(", ")}',
+                AppStrings.tf(_lang, 'source_ids_label', {'ids': sourceIds.join(", ")}),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 10),
@@ -161,7 +161,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            child: Text(AppStrings.t(_lang, 'close_btn')),
           ),
         ],
       ),
@@ -268,7 +268,11 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
-                                  'Mode: ${_data!["mode"].toString().toUpperCase()}',
+                                  AppStrings.tf(
+                                    lang,
+                                    'mode_label',
+                                    {'mode': _data!["mode"].toString().toUpperCase()},
+                                  ),
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,
@@ -481,7 +485,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                                   ),
                                   label: Text(
                                     _isSpeaking
-                                        ? 'Speaking...'
+                                        ? AppStrings.t(lang, 'speaking_now')
                                         : AppStrings.t(lang, 'speak_replay'),
                                   ),
                                 ),
@@ -541,7 +545,11 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                                     border: Border.all(color: AppColors.border),
                                   ),
                                   child: Text(
-                                    'Voice: $_voiceName',
+                                    AppStrings.tf(
+                                      lang,
+                                      'voice_label',
+                                      {'name': _voiceName},
+                                    ),
                                     style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
@@ -598,6 +606,7 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                                 SizedBox(
                                   width: cardWidth,
                                   child: _GuidanceSectionCard(
+                                    lang: lang,
                                     title: AppStrings.t(lang, s.$1),
                                     icon: s.$2,
                                     accentColor: s.$3,
@@ -662,6 +671,7 @@ class _MetaPill extends StatelessWidget {
 }
 
 class _GuidanceSectionCard extends StatelessWidget {
+  final String lang;
   final String title;
   final IconData icon;
   final Color accentColor;
@@ -671,6 +681,7 @@ class _GuidanceSectionCard extends StatelessWidget {
   final VoidCallback onListen;
 
   const _GuidanceSectionCard({
+    required this.lang,
     required this.title,
     required this.icon,
     required this.accentColor,
@@ -720,7 +731,11 @@ class _GuidanceSectionCard extends StatelessWidget {
             InkWell(
               onTap: () => onTapSource([item['source_id'].toString()]),
               child: Text(
-                'Source: ${item["source_id"]}',
+                AppStrings.tf(
+                  lang,
+                  'source_label',
+                  {'id': item["source_id"].toString()},
+                ),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

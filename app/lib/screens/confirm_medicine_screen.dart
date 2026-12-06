@@ -110,7 +110,7 @@ class _ConfirmMedicineScreenState extends State<ConfirmMedicineScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Search query: "${widget.query}"',
+                    AppStrings.tf(lang, 'search_query_label', {'q': widget.query}),
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -152,7 +152,7 @@ class _ConfirmMedicineScreenState extends State<ConfirmMedicineScreen> {
                   ElevatedButton.icon(
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.arrow_back),
-                    label: const Text('Back to Search'),
+                    label: Text(AppStrings.t(lang, 'back_to_search')),
                   ),
                 ],
               ),
@@ -166,6 +166,7 @@ class _ConfirmMedicineScreenState extends State<ConfirmMedicineScreen> {
             _CandidateCard(
               candidate: candidates.first,
               meta: _medMeta[candidates.first.medicineId],
+              lang: lang,
               buttonLabel: AppStrings.t(lang, 'confirm_btn'),
               onConfirm: () => _openDetail(candidates.first),
               highlighted: true,
@@ -181,6 +182,7 @@ class _ConfirmMedicineScreenState extends State<ConfirmMedicineScreen> {
                 _CandidateCard(
                   candidate: c,
                   meta: _medMeta[c.medicineId],
+                  lang: lang,
                   buttonLabel: AppStrings.t(lang, 'confirm_btn'),
                   onConfirm: () => _openDetail(c),
                 ),
@@ -195,6 +197,7 @@ class _ConfirmMedicineScreenState extends State<ConfirmMedicineScreen> {
               _CandidateCard(
                 candidate: c,
                 meta: _medMeta[c.medicineId],
+                lang: lang,
                 buttonLabel: AppStrings.t(lang, 'confirm_btn'),
                 onConfirm: () => _openDetail(c),
               ),
@@ -208,6 +211,7 @@ class _ConfirmMedicineScreenState extends State<ConfirmMedicineScreen> {
 class _CandidateCard extends StatelessWidget {
   final MatchCandidate candidate;
   final Map<String, dynamic>? meta;
+  final String lang;
   final String buttonLabel;
   final VoidCallback onConfirm;
   final bool highlighted;
@@ -215,6 +219,7 @@ class _CandidateCard extends StatelessWidget {
   const _CandidateCard({
     required this.candidate,
     required this.meta,
+    required this.lang,
     required this.buttonLabel,
     required this.onConfirm,
     this.highlighted = false,
@@ -261,7 +266,7 @@ class _CandidateCard extends StatelessWidget {
                     border: Border.all(color: AppColors.border),
                   ),
                   child: Text(
-                    '$pct% match',
+                    AppStrings.tf(lang, 'match_pct', {'pct': pct}),
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,

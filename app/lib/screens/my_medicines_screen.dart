@@ -188,13 +188,13 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Add Medicines You Take Together',
+                        AppStrings.t(lang, 'add_together_title'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 6),
-                      const Text(
-                        'Type one medicine at a time or enter 2–4 separated by commas (e.g. "Ecosprin 75, Warfarin, Atorva") to check interactions and duplicate ingredients.',
-                        style: TextStyle(fontSize: 15, color: AppColors.muted),
+                      Text(
+                        AppStrings.t(lang, 'add_together_sub'),
+                        style: const TextStyle(fontSize: 15, color: AppColors.muted),
                       ),
                       const SizedBox(height: 14),
                       Row(
@@ -244,8 +244,7 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                                       Icons.playlist_add,
                                       color: AppColors.primary,
                                     ),
-                                    hintText:
-                                        'e.g. Ecosprin 75, Warfarin, Atorva',
+                                    hintText: AppStrings.t(lang, 'add_together_hint'),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(14),
                                       borderSide: const BorderSide(
@@ -309,7 +308,7 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                             onPressed: () =>
                                 _addFromInput(_addController.text),
                             icon: const Icon(Icons.add),
-                            label: const Text('Add'),
+                            label: Text(AppStrings.t(lang, 'add_btn')),
                           ),
                         ],
                       ),
@@ -326,7 +325,7 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                             ),
                             backgroundColor: AppColors.dangerSoft,
                             side: const BorderSide(color: Color(0xFFE7A9A6)),
-                            label: const Text('2-Drug: Aspirin + Warfarin'),
+                            label: Text(AppStrings.t(lang, 'preset_2drug')),
                             onPressed: () => _loadPresetRegimen(
                               ['med_aspirin', 'med_warfarin'],
                               'Aspirin + Warfarin',
@@ -340,9 +339,7 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                             ),
                             backgroundColor: AppColors.dangerSoft,
                             side: const BorderSide(color: Color(0xFFE7A9A6)),
-                            label: const Text(
-                              '3-Drug: Atorvastatin + Fluconazole + Colchicine',
-                            ),
+                            label: Text(AppStrings.t(lang, 'preset_3drug')),
                             onPressed: () => _loadPresetRegimen(
                               [
                                 'med_atorvastatin',
@@ -360,9 +357,7 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                             ),
                             backgroundColor: AppColors.successSoft,
                             side: const BorderSide(color: Color(0xFFB3DBC0)),
-                            label: const Text(
-                              '3-Drug Clear: Dolo 500 + PAN 40 + Metformin',
-                            ),
+                            label: Text(AppStrings.t(lang, 'preset_clear')),
                             onPressed: () => _loadPresetRegimen(
                               [
                                 'med_paracetamol',
@@ -434,7 +429,10 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                                   ),
                                   if (medIds.length >= 2)
                                     Text(
-                                      '${medIds.length} medicines • ${report?.pairsChecked ?? 0} pairs screened against 60 curated pairs',
+                                      AppStrings.tf(lang, 'pairs_screened', {
+                                        'n': medIds.length,
+                                        'pairs': report?.pairsChecked ?? 0,
+                                      }),
                                       style: const TextStyle(
                                         fontSize: 13,
                                         color: AppColors.muted,
@@ -499,7 +497,10 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                             border: Border.all(color: const Color(0xFFE7C785)),
                           ),
                           child: Text(
-                            'DUPLICATE INGREDIENT: ${dup.molecule.toUpperCase()} appears in ${dup.medicineIds.length} medicines in your list. Taking multiple brands of the same ingredient may cause double dosing.',
+                            AppStrings.tf(lang, 'dup_ingredient', {
+                              'mol': dup.molecule.toUpperCase(),
+                              'count': dup.medicineIds.length,
+                            }),
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -588,9 +589,9 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                                 Icons.delete_sweep_outlined,
                                 color: AppColors.danger,
                               ),
-                              label: const Text(
-                                'Clear All',
-                                style: TextStyle(color: AppColors.danger),
+                              label: Text(
+                                AppStrings.t(lang, 'clear_all'),
+                                style: const TextStyle(color: AppColors.danger),
                               ),
                             ),
                         ],
@@ -605,9 +606,9 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                       ),
                       const SizedBox(height: 12),
                       if (medIds.isEmpty)
-                        const Text(
-                          'No medicines added yet. Type above or tap a preset regimen to test multi-medicine screening.',
-                          style: TextStyle(
+                        Text(
+                          AppStrings.t(lang, 'no_meds_added'),
+                          style: const TextStyle(
                             fontSize: 16,
                             color: AppColors.muted,
                           ),

@@ -91,7 +91,9 @@ class AppPageScaffold extends StatelessWidget {
                   border: Border.all(color: const Color(0xFFE7C785)),
                 ),
                 child: Text(
-                  kDebugMode ? 'DRAFT / UNVERIFIED DATA' : 'DRAFT DATA',
+                  kDebugMode
+                      ? AppStrings.t(lang, 'draft_badge_debug')
+                      : AppStrings.t(lang, 'draft_badge'),
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -136,7 +138,7 @@ class AppPageScaffold extends StatelessWidget {
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        disclaimerText,
+                        AppStrings.t(lang, 'disclaimer'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 13,

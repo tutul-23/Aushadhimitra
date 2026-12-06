@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:aushadhimitra/core/api_service.dart';
+import 'package:aushadhimitra/core/app_strings.dart';
 import 'package:aushadhimitra/core/interaction_checker.dart';
 import 'package:aushadhimitra/core/matcher.dart';
 import 'package:aushadhimitra/core/normalize.dart';
@@ -112,6 +113,36 @@ void main() {
       );
       expect(script, contains('Dolo 500'));
       expect(script, contains('paracetamol'));
+    }
+  });
+
+  test('AppStrings provides EN, HI, and KN translations for UI keys', () {
+    for (final key in [
+      'app_title',
+      'subtitle',
+      'hero_desc',
+      'scan_camera_title',
+      'scan_gallery_title',
+      'or_search',
+      'find_medicine',
+      'browse_dataset',
+      'check_multiple',
+      'disclaimer',
+      'purpose',
+      'timing',
+      'precautions',
+      'warning_signs',
+    ]) {
+      final en = AppStrings.t('en', key);
+      final hi = AppStrings.t('hi', key);
+      final kn = AppStrings.t('kn', key);
+      expect(en, isNotEmpty);
+      expect(hi, isNotEmpty);
+      expect(kn, isNotEmpty);
+      if (key != 'app_title') {
+        expect(hi, isNot(equals(en)), reason: 'Missing HI translation for $key');
+        expect(kn, isNot(equals(en)), reason: 'Missing KN translation for $key');
+      }
     }
   });
 }

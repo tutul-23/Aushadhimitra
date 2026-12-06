@@ -41,6 +41,14 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const Map<String, String> _categoryKeyMap = {
+    'All': 'cat_all',
+    'Fever & Pain': 'cat_fever',
+    'Heart & BP': 'cat_heart',
+    'Diabetes': 'cat_diabetes',
+    'Antibiotics & Gastro': 'cat_abx',
+  };
+
   static const Map<String, List<String>> _categories = {
     'All': [
       'Dolo 500 Tablet',
@@ -416,17 +424,31 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     _HeroPill(
                       icon: Icons.verified_outlined,
-                      text:
-                          '${widget.dbService.medicineCount > 0 ? widget.dbService.medicineCount : 300} Medicines',
+                      text: AppStrings.tf(
+                        lang,
+                        'hero_pill_meds',
+                        {
+                          'n': widget.dbService.medicineCount > 0
+                              ? widget.dbService.medicineCount
+                              : 300,
+                        },
+                      ),
                     ),
                     _HeroPill(
                       icon: Icons.compare_arrows,
-                      text:
-                          '${widget.dbService.interactionCount > 0 ? widget.dbService.interactionCount : 60} Interaction Pairs',
+                      text: AppStrings.tf(
+                        lang,
+                        'hero_pill_inters',
+                        {
+                          'n': widget.dbService.interactionCount > 0
+                              ? widget.dbService.interactionCount
+                              : 60,
+                        },
+                      ),
                     ),
-                    const _HeroPill(
+                    _HeroPill(
                       icon: Icons.lock_outline,
-                      text: 'On-Device OCR • Private',
+                      text: AppStrings.t(lang, 'hero_pill_private'),
                     ),
                   ],
                 ),
@@ -441,9 +463,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Scan any medicine strip or search by name to hear its composition, purpose, dosage timing, and interaction warnings in English or Kannada.',
-                  style: TextStyle(
+                Text(
+                  AppStrings.t(lang, 'hero_desc'),
+                  style: const TextStyle(
                     fontSize: 16,
                     height: 1.45,
                     color: Color(0xFFE4F4F1),
@@ -468,8 +490,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       Expanded(
                         child: _ScanActionTile(
                           icon: Icons.camera_alt_rounded,
-                          title: 'Scan with Camera',
-                          subtitle: 'Live camera strip or prescription scan',
+                          title: AppStrings.t(lang, 'scan_camera_title'),
+                          subtitle: AppStrings.t(lang, 'scan_camera_sub'),
                           accentColor: AppColors.primary,
                           badgeBg: AppColors.primarySoft,
                           onTap: _busy
@@ -481,8 +503,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       Expanded(
                         child: _ScanActionTile(
                           icon: Icons.add_photo_alternate_rounded,
-                          title: 'Upload Strip Photo',
-                          subtitle: 'Choose a medicine photo from your device',
+                          title: AppStrings.t(lang, 'scan_gallery_title'),
+                          subtitle: AppStrings.t(lang, 'scan_gallery_sub'),
                           accentColor: AppColors.secondary,
                           badgeBg: AppColors.secondarySoft,
                           onTap: _busy
@@ -495,8 +517,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 else ...[
                   _ScanActionTile(
                     icon: Icons.camera_alt_rounded,
-                    title: 'Scan with Camera',
-                    subtitle: 'Live camera strip or prescription scan',
+                    title: AppStrings.t(lang, 'scan_camera_title'),
+                    subtitle: AppStrings.t(lang, 'scan_camera_sub'),
                     accentColor: AppColors.primary,
                     badgeBg: AppColors.primarySoft,
                     onTap: _busy
@@ -506,8 +528,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 10),
                   _ScanActionTile(
                     icon: Icons.add_photo_alternate_rounded,
-                    title: 'Upload Strip Photo',
-                    subtitle: 'Choose a medicine photo from your device',
+                    title: AppStrings.t(lang, 'scan_gallery_title'),
+                    subtitle: AppStrings.t(lang, 'scan_gallery_sub'),
                     accentColor: AppColors.secondary,
                     badgeBg: AppColors.secondarySoft,
                     onTap: _busy
@@ -552,7 +574,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
-                        'OR SEARCH BY BRAND / OCR TEXT',
+                        AppStrings.t(lang, 'or_search'),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -615,7 +637,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         onPressed: () => controller.clear(),
                                       ),
                               ),
-                              hintText: 'e.g. Dolo 500, Azithral, PAN 40, Warfarin',
+                              hintText: AppStrings.t(lang, 'search_hint'),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(14),
                                 borderSide:
@@ -718,7 +740,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       backgroundColor: AppColors.canvas,
                       side: const BorderSide(color: AppColors.border),
-                      label: const Text('Try Sample OCR ("DOLO 500 IP...")'),
+                      label: Text(AppStrings.t(lang, 'try_sample_ocr')),
                       onPressed: _busy
                           ? null
                           : () {
@@ -753,7 +775,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       backgroundColor: AppColors.warningSoft,
                       side: const BorderSide(color: Color(0xFFE7C785)),
-                      label: const Text('Instant Demo: Aspirin + Warfarin'),
+                      label: Text(AppStrings.t(lang, 'instant_demo_inter')),
                       onPressed: _busy ? null : _runInteractionDemo,
                     ),
                     ActionChip(
@@ -797,7 +819,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     TextButton.icon(
                       onPressed: _busy ? null : _openDatasetCatalog,
                       icon: const Icon(Icons.list_alt, size: 18),
-                      label: const Text('See All 300'),
+                      label: Text(AppStrings.t(lang, 'see_all_300')),
                     ),
                   ],
                 ),
@@ -811,7 +833,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           padding: const EdgeInsets.only(right: 8),
                           child: ChoiceChip(
                             label: Text(
-                              cat,
+                              AppStrings.t(lang, _categoryKeyMap[cat] ?? 'cat_all'),
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
                                 color: _selectedCategory == cat
