@@ -54,7 +54,7 @@ def test_interaction_vectors() -> None:
 
 
 def test_api_health_and_explain_template() -> None:
-    client = TestClient(create_app(db_path=FIXTURE_DB))
+    client = TestClient(create_app(db_path=FIXTURE_DB, auto_gemini=False))
 
     health = client.get("/health")
     assert health.status_code == 200
@@ -74,7 +74,7 @@ def test_api_health_and_explain_template() -> None:
 
 def test_api_errors_and_r4_fallback(caplog) -> None:
     # 404 & 422
-    client = TestClient(create_app(db_path=FIXTURE_DB))
+    client = TestClient(create_app(db_path=FIXTURE_DB, auto_gemini=False))
     assert client.post("/explain", json={"medicine_id": "unknown_id", "lang": "en"}).status_code == 404
     assert client.post("/explain", json={"medicine_id": "med_testamol_500", "lang": "fr"}).status_code == 422
 
@@ -91,7 +91,13 @@ def test_api_errors_and_r4_fallback(caplog) -> None:
     def failing_llm(med_id: str, lang: str, sections: dict) -> dict:
         raise UpstreamLLMError("upstream down")
 
-    client_503 = TestClient(create_app(db_path=FIXTURE_DB, llm_simplifier=failing_llm))
+    client_503 = TestClient(
+        create_app(
+            db_path=FIXTURE_DB,
+            llm_simplifier=failing_llm,
+            fallback_on_upstream_error=False,
+        )
+    )
     assert client_503.post("/explain", json={"medicine_id": "med_testamol_500", "lang": "en"}).status_code == 503
 
     # Privacy: logs only medicine_id, lang, latency_ms, mode
