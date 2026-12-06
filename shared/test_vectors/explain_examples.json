@@ -12,24 +12,24 @@
       ],
       "timing": [
         {
-          "text": "Take as directed on the fictional sample label.",
-          "source_id": "SRC_FIXTURE_01"
+          "text": "Take 1 tablet every 6 hours as directed on the fictional sample label.",
+          "source_id": "SRC_FIXTURE_04"
         }
       ],
       "precautions": [
         {
-          "text": "Fictional fixture precaution: do not exceed the sample daily limit.",
+          "text": "Fictional fixture precaution: do not exceed 4 tablets in 24 hours.",
           "source_id": "SRC_FIXTURE_02"
         }
       ],
       "warning_signs": [
         {
           "text": "Fictional fixture warning: seek care if sample rash or dizziness occurs.",
-          "source_id": "SRC_FIXTURE_02"
+          "source_id": "SRC_FIXTURE_05"
         }
       ]
     },
-    "source_ids": ["SRC_FIXTURE_01", "SRC_FIXTURE_02"],
+    "source_ids": ["SRC_FIXTURE_01", "SRC_FIXTURE_04", "SRC_FIXTURE_02", "SRC_FIXTURE_05"],
     "disclaimer": "Informational aid only. Not a substitute for a doctor or pharmacist."
   },
   "template_kn": {
@@ -45,24 +45,24 @@
       ],
       "timing": [
         {
-          "text": "ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಲೇಬಲ್‌ನಲ್ಲಿ ಸೂಚಿಸಿದಂತೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
-          "source_id": "SRC_FIXTURE_01"
+          "text": "ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಲೇಬಲ್‌ನಲ್ಲಿ ಸೂಚಿಸಿದಂತೆ ಪ್ರತಿ 6 ಗಂಟೆಗೊಮ್ಮೆ 1 ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+          "source_id": "SRC_FIXTURE_04"
         }
       ],
       "precautions": [
         {
-          "text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಮಾದರಿ ದೈನಂದಿನ ಮಿತಿಯನ್ನು ಮೀರಬೇಡಿ.",
+          "text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: 24 ಗಂಟೆಗಳಲ್ಲಿ 4 ಮಾತ್ರೆಗಳನ್ನು ಮೀರಬೇಡಿ.",
           "source_id": "SRC_FIXTURE_02"
         }
       ],
       "warning_signs": [
         {
           "text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ದದ್ದು ಅಥವಾ ತಲೆತಿರುಗುವಿಕೆ ಕಂಡುಬಂದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
-          "source_id": "SRC_FIXTURE_02"
+          "source_id": "SRC_FIXTURE_05"
         }
       ]
     },
-    "source_ids": ["SRC_FIXTURE_01", "SRC_FIXTURE_02"],
+    "source_ids": ["SRC_FIXTURE_01", "SRC_FIXTURE_04", "SRC_FIXTURE_02", "SRC_FIXTURE_05"],
     "disclaimer": "Informational aid only. Not a substitute for a doctor or pharmacist."
   }
 }

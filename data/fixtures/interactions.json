@@ -32,5 +32,107 @@
         "source_ids": ["SRC_FIXTURE_03"]
       }
     }
+  },
+  {
+    "id": "int_demo_ficti_03",
+    "molecule_a": "demovir",
+    "molecule_b": "fictizol",
+    "severity": "moderate",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional moderate interaction fixture between demovir and fictizol.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಡೆಮೋವಿರ್ ಮತ್ತು ಫಿಕ್ಟಿಜೋಲ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಮಧ್ಯಮ ಪರಸ್ಪರ ಕ್ರಿಯೆ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
+  },
+  {
+    "id": "int_ficti_zeta_04",
+    "molecule_a": "fictizol",
+    "molecule_b": "zetacalm",
+    "severity": "major",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional major interaction fixture between fictizol and zetacalm.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಫಿಕ್ಟಿಜೋಲ್ ಮತ್ತು ಜೀಟಾಕಾಮ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಪ್ರಮುಖ ಪರಸ್ಪರ ಕ್ರಿಯೆ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
+  },
+  {
+    "id": "int_placeb_testa_05",
+    "molecule_a": "placebex",
+    "molecule_b": "testamol",
+    "severity": "moderate",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional moderate interaction fixture between placebex and testamol.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಪ್ಲಾಸಿಬೆಕ್ಸ್ ಮತ್ತು ಟೆಸ್ಟಾಮೋಲ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಮಧ್ಯಮ ಪರಸ್ಪರ ಕ್ರಿಯೆ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
+  },
+  {
+    "id": "int_sample_zeta_06",
+    "molecule_a": "samplecillin",
+    "molecule_b": "zetacalm",
+    "severity": "moderate",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional moderate interaction fixture between samplecillin and zetacalm.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಸ್ಯಾಂಪಲ್‌ಸಿಲಿನ್ ಮತ್ತು ಜೀಟಾಕಾಮ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಮಧ್ಯಮ ಪರಸ್ಪರ ಕ್ರಿಯೆ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
+  },
+  {
+    "id": "int_demo_placeb_07",
+    "molecule_a": "demovir",
+    "molecule_b": "placebex",
+    "severity": "major",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional major interaction fixture between demovir and placebex.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಡೆಮೋವಿರ್ ಮತ್ತು ಪ್ಲಾಸಿಬೆಕ್ಸ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಪ್ರಮುಖ ಪರಸ್ಪರ ಕ್ರಿಯೆ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
+  },
+  {
+    "id": "int_ficti_sample_08",
+    "molecule_a": "fictizol",
+    "molecule_b": "samplecillin",
+    "severity": "moderate",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional moderate interaction fixture between fictizol and samplecillin.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಫಿಕ್ಟಿಜೋಲ್ ಮತ್ತು ಸ್ಯಾಂಪಲ್‌ಸಿಲಿನ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಮಧ್ಯಮ ಪರಸ್ಪರ ಕ್ರಿಯೆ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
   }
 ]

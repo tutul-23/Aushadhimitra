@@ -7,16 +7,28 @@
       "expected_action": "confirm"
     },
     {
-      "query": "Demovir",
-      "expected_top1_medicine_id": "med_demovir_200",
-      "expected_in_top3": ["med_demovir_200"],
+      "query": "Demovir 400",
+      "expected_top1_medicine_id": "med_demovir_400",
+      "expected_in_top3": ["med_demovir_400", "med_demovir_200"],
       "expected_action": "confirm"
     },
     {
       "query": "Testamol",
-      "expected_top1_medicine_id": "med_testamol_500",
-      "expected_in_top3": ["med_testamol_500", "med_testamol_plus"],
+      "expected_top1_medicine_id": "med_testamol_ds",
+      "expected_in_top3": ["med_testamol_ds", "med_testamol_500", "med_testamol_plus"],
       "expected_action": "pick"
+    },
+    {
+      "query": "Samplecillin 250",
+      "expected_top1_medicine_id": "med_samplecillin_250",
+      "expected_in_top3": ["med_samplecillin_250", "med_samplecillin_500"],
+      "expected_action": "confirm"
+    },
+    {
+      "query": "Zetacalm-10",
+      "expected_top1_medicine_id": "med_zetacalm_10",
+      "expected_in_top3": ["med_zetacalm_10"],
+      "expected_action": "confirm"
     },
     {
       "query": "Xyzqwerty 999",

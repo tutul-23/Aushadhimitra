@@ -1,0 +1,2 @@
+id,molecule_a,molecule_b,severity,review_status,reviewed_by,reviewed_at,advice_en,advice_kn,source_ids
+int_example_01,alphamol,betamol,moderate,DRAFT,reviewer_initials,2026-01-01,Example interaction advice.,ಉದಾಹರಣೆ ಪರಸ್ಪರ ಕ್ರಿಯೆ ಸಲಹೆ.,SRC_TEMPLATE_01
