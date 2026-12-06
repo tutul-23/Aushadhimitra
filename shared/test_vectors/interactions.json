@@ -4,7 +4,7 @@
     "expected_interaction_ids": ["int_demo_testa_01"]
   },
   {
-    "medicine_ids": ["med_demovir_200", "med_testamol_500"],
+    "medicine_ids": ["med_demovir_400", "med_testamol_500"],
     "expected_interaction_ids": ["int_demo_testa_01"]
   },
   {
@@ -16,7 +16,16 @@
     "expected_interaction_ids": []
   },
   {
-    "medicine_ids": ["med_testamol_500", "med_demovir_200", "med_samplecillin_250"],
-    "expected_interaction_ids": ["int_demo_testa_01", "int_sample_testa_02"]
+    "medicine_ids": ["med_fictizol_20", "med_zetacalm_10"],
+    "expected_interaction_ids": ["int_ficti_zeta_04"]
+  },
+  {
+    "medicine_ids": ["med_demovir_200", "med_fictizol_20", "med_placebex_50", "med_testamol_500"],
+    "expected_interaction_ids": [
+      "int_demo_ficti_03",
+      "int_demo_placeb_07",
+      "int_demo_testa_01",
+      "int_placeb_testa_05"
+    ]
   }
 ]

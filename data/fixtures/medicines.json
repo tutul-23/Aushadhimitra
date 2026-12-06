@@ -8,15 +8,15 @@
     "content_json": {
       "en": {
         "purpose": [{"text": "Fictional sample medicine used for testing fever and mild ache relief.", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "Take as directed on the fictional sample label.", "source_id": "SRC_FIXTURE_01"}],
-        "precautions": [{"text": "Fictional fixture precaution: do not exceed the sample daily limit.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "Fictional fixture warning: seek care if sample rash or dizziness occurs.", "source_id": "SRC_FIXTURE_02"}]
+        "timing": [{"text": "Take 1 tablet every 6 hours as directed on the fictional sample label.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "Fictional fixture precaution: do not exceed 4 tablets in 24 hours.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: seek care if sample rash or dizziness occurs.", "source_id": "SRC_FIXTURE_05"}]
       },
       "kn": {
         "purpose": [{"text": "ಜ್ವರ ಮತ್ತು ಸೌಮ್ಯ ನೋವು ನಿವಾರಣೆಗೆ ಪರೀಕ್ಷಾ ಮಾದರಿ ಔಷಧ (ಕಾಲ್ಪನಿಕ ಡೇಟಾ).", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಲೇಬಲ್‌ನಲ್ಲಿ ಸೂಚಿಸಿದಂತೆ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_01"}],
-        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಮಾದರಿ ದೈನಂದಿನ ಮಿತಿಯನ್ನು ಮೀರಬೇಡಿ.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ದದ್ದು ಅಥವಾ ತಲೆತಿರುಗುವಿಕೆ ಕಂಡುಬಂದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಲೇಬಲ್‌ನಲ್ಲಿ ಸೂಚಿಸಿದಂತೆ ಪ್ರತಿ 6 ಗಂಟೆಗೊಮ್ಮೆ 1 ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: 24 ಗಂಟೆಗಳಲ್ಲಿ 4 ಮಾತ್ರೆಗಳನ್ನು ಮೀರಬೇಡಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ದದ್ದು ಅಥವಾ ತಲೆತಿರುಗುವಿಕೆ ಕಂಡುಬಂದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
       }
     }
   },
@@ -29,15 +29,36 @@
     "content_json": {
       "en": {
         "purpose": [{"text": "Fictional combination sample for testing multi-ingredient display.", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "Take with water after a sample meal.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 1 tablet with water after a sample meal.", "source_id": "SRC_FIXTURE_04"}],
         "precautions": [{"text": "Fictional fixture precaution: avoid combining with other testamol products.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "Fictional fixture warning: stop and consult a clinician if sample nausea persists.", "source_id": "SRC_FIXTURE_02"}]
+        "warning_signs": [{"text": "Fictional fixture warning: stop and consult a clinician if sample nausea persists.", "source_id": "SRC_FIXTURE_05"}]
       },
       "kn": {
         "purpose": [{"text": "ಬಹು-ಘಟಕಾಂಶ ಪ್ರದರ್ಶನ ಪರೀಕ್ಷೆಗಾಗಿ ಕಾಲ್ಪನಿಕ ಸಂಯೋಜಿತ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "ಮಾದರಿ ಊಟದ ನಂತರ ನೀರಿನೊಂದಿಗೆ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಮಾದರಿ ಊಟದ ನಂತರ ನೀರಿನೊಂದಿಗೆ 1 ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
         "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಇತರ ಟೆಸ್ಟಾಮೋಲ್ ಉತ್ಪನ್ನಗಳೊಂದಿಗೆ ಸೇವಿಸಬೇಡಿ.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ವಾಕರಿಕೆ ಮುಂದುವರಿದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ವಾಕರಿಕೆ ಮುಂದುವರಿದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
+      }
+    }
+  },
+  {
+    "id": "med_testamol_ds",
+    "molecule": "testamol_ds",
+    "strength": "650 mg",
+    "form": "tablet",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional double-strength sample for same-prefix matching tests.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 1 tablet every 8 hours on the fictional sample schedule.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "Fictional fixture precaution: do not use with Testamol 500.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: seek care for sample yellowing of skin.", "source_id": "SRC_FIXTURE_05"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಒಂದೇ ಪೂರ್ವಪ್ರತ್ಯಯ ಮ್ಯಾಚಿಂಗ್ ಪರೀಕ್ಷೆಗಾಗಿ ಕಾಲ್ಪನಿಕ ಡಬಲ್-ಸ್ಟ್ರೆಂತ್ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ವೇಳಾಪಟ್ಟಿಯ ಪ್ರಕಾರ ಪ್ರತಿ 8 ಗಂಟೆಗೊಮ್ಮೆ 1 ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಟೆಸ್ಟಾಮೋಲ್ 500 ಜೊತೆಗೆ ಬಳಸಬೇಡಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ಚರ್ಮ ಹಳದಿಯಾದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
       }
     }
   },
@@ -50,15 +71,36 @@
     "content_json": {
       "en": {
         "purpose": [{"text": "Fictional antiviral-style sample fixture for UI and matching tests.", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "Take at evenly spaced intervals per fictional sample schedule.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 200 mg at evenly spaced 8-hour intervals per fictional sample schedule.", "source_id": "SRC_FIXTURE_04"}],
         "precautions": [{"text": "Fictional fixture precaution: maintain sample hydration.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "Fictional fixture warning: report severe sample fatigue immediately.", "source_id": "SRC_FIXTURE_02"}]
+        "warning_signs": [{"text": "Fictional fixture warning: report severe sample fatigue immediately.", "source_id": "SRC_FIXTURE_05"}]
       },
       "kn": {
         "purpose": [{"text": "UI ಮತ್ತು ಮ್ಯಾಚಿಂಗ್ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಔಷಧ.", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ವೇಳಾಪಟ್ಟಿಯ ಪ್ರಕಾರ ಸಮಾನ ಅಂತರದಲ್ಲಿ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ವೇಳಾಪಟ್ಟಿಯ ಪ್ರಕಾರ ಪ್ರತಿ 8 ಗಂಟೆಗೊಮ್ಮೆ 200 mg ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
         "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ತೀವ್ರ ಆಯಾಸ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ತಿಳಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ತೀವ್ರ ಆಯಾಸ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ತಿಳಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
+      }
+    }
+  },
+  {
+    "id": "med_demovir_400",
+    "molecule": "demovir",
+    "strength": "400 mg",
+    "form": "tablet",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional higher-strength demovir sample for digit-variant matching tests.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 400 mg twice daily per fictional sample schedule.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "Fictional fixture precaution: check kidney sample notes before use.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: seek care for sample confusion or rash.", "source_id": "SRC_FIXTURE_05"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಅಂಕಿ-ವ್ಯತ್ಯಾಸ ಮ್ಯಾಚಿಂಗ್ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ ಕಾಲ್ಪನಿಕ ಹೆಚ್ಚಿನ ಶಕ್ತಿಯ ಡೆಮೋವಿರ್ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ವೇಳಾಪಟ್ಟಿಯ ಪ್ರಕಾರ ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ 400 mg ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಬಳಸುವ ಮೊದಲು ಮಾದರಿ ಮೂತ್ರಪಿಂಡದ ಸೂಚನೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ಗೊಂದಲ ಅಥವಾ ದದ್ದು ಕಂಡುಬಂದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
       }
     }
   },
@@ -71,15 +113,99 @@
     "content_json": {
       "en": {
         "purpose": [{"text": "Fictional antibiotic-style sample fixture for interaction testing.", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "Complete the fictional sample course as labelled.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 250 mg every 8 hours and complete the fictional sample course.", "source_id": "SRC_FIXTURE_04"}],
         "precautions": [{"text": "Fictional fixture precaution: note any sample allergy history.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "Fictional fixture warning: seek urgent care for sample swelling.", "source_id": "SRC_FIXTURE_02"}]
+        "warning_signs": [{"text": "Fictional fixture warning: seek urgent care for sample swelling.", "source_id": "SRC_FIXTURE_05"}]
       },
       "kn": {
         "purpose": [{"text": "ಇಂಟರ್ಯಾಕ್ಷನ್ ಪರೀಕ್ಷೆಗಾಗಿ ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಔಷಧ.", "source_id": "SRC_FIXTURE_01"}],
-        "timing": [{"text": "ಲೇಬಲ್ ಪ್ರಕಾರ ಕಾಲ್ಪನಿಕ ಕೋರ್ಸ್ ಪೂರ್ಣಗೊಳಿಸಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಪ್ರತಿ 8 ಗಂಟೆಗೊಮ್ಮೆ 250 mg ತೆಗೆದುಕೊಂಡು ಕಾಲ್ಪನಿಕ ಕೋರ್ಸ್ ಪೂರ್ಣಗೊಳಿಸಿ.", "source_id": "SRC_FIXTURE_04"}],
         "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಯಾವುದೇ ಮಾದರಿ ಅಲರ್ಜಿ ಇತಿಹಾಸವನ್ನು ಗಮನಿಸಿ.", "source_id": "SRC_FIXTURE_02"}],
-        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ಊತ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ಊತ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
+      }
+    }
+  },
+  {
+    "id": "med_samplecillin_500",
+    "molecule": "samplecillin",
+    "strength": "500 mg",
+    "form": "capsule",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional 500 mg samplecillin fixture for digit-based disambiguation.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 500 mg every 12 hours as shown on the fictional sample pack.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "Fictional fixture precaution: take with or without sample food.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: report severe sample diarrhea.", "source_id": "SRC_FIXTURE_05"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಅಂಕಿ ಆಧಾರಿತ ವ್ಯತ್ಯಾಸ ಪರೀಕ್ಷೆಗಾಗಿ ಕಾಲ್ಪನಿಕ 500 mg ಸ್ಯಾಂಪಲ್‌ಸಿಲಿನ್ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ಪ್ಯಾಕ್‌ನಲ್ಲಿ ತೋರಿಸಿರುವಂತೆ ಪ್ರತಿ 12 ಗಂಟೆಗೊಮ್ಮೆ 500 mg ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಆಹಾರದೊಂದಿಗೆ ಅಥವಾ ಆಹಾರವಿಲ್ಲದೆ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ತೀವ್ರ ಅತಿಸಾರ ಕಂಡುಬಂದರೆ ತಿಳಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
+      }
+    }
+  },
+  {
+    "id": "med_zetacalm_10",
+    "molecule": "zetacalm",
+    "strength": "10 mg",
+    "form": "tablet",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional allergy-style sample fixture for evening dosing tests.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 10 mg once daily in the evening per fictional sample label.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "Fictional fixture precaution: may cause sample drowsiness.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: seek care for sample breathing difficulty.", "source_id": "SRC_FIXTURE_05"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಸಂಜೆ ಡೋಸಿಂಗ್ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ ಕಾಲ್ಪನಿಕ ಅಲರ್ಜಿ-ಶೈಲಿಯ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ಲೇಬಲ್ ಪ್ರಕಾರ ದಿನಕ್ಕೆ ಒಮ್ಮೆ ಸಂಜೆ 10 mg ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಮಂಪರು ಉಂಟಾಗಬಹುದು.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ಉಸಿರಾಟದ ತೊಂದರೆ ಕಂಡುಬಂದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
+      }
+    }
+  },
+  {
+    "id": "med_fictizol_20",
+    "molecule": "fictizol",
+    "strength": "20 mg",
+    "form": "capsule",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional gastric-style sample fixture for morning dosing tests.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 20 mg 30 minutes before breakfast on the fictional sample plan.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "Fictional fixture precaution: swallow capsule whole with water.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: report persistent sample stomach pain.", "source_id": "SRC_FIXTURE_05"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಬೆಳಗಿನ ಡೋಸಿಂಗ್ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ ಕಾಲ್ಪನಿಕ ಗ್ಯಾಸ್ಟ್ರಿಕ್-ಶೈಲಿಯ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ಯೋಜನೆಯಂತೆ ಉಪಹಾರಕ್ಕೆ 30 ನಿಮಿಷಗಳ ಮೊದಲು 20 mg ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಕ್ಯಾಪ್ಸುಲ್ ಅನ್ನು ನೀರಿನೊಂದಿಗೆ ಸಂಪೂರ್ಣವಾಗಿ ನುಂಗಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ನಿರಂತರ ಹೊಟ್ಟೆ ನೋವು ಕಂಡುಬಂದರೆ ತಿಳಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
+      }
+    }
+  },
+  {
+    "id": "med_placebex_50",
+    "molecule": "placebex",
+    "strength": "50 mg",
+    "form": "tablet",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional general-purpose sample fixture for interaction coverage.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take 50 mg once daily at the same time each day.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "Fictional fixture precaution: store in a cool dry place.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: seek care if sample palpitations occur.", "source_id": "SRC_FIXTURE_05"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಇಂಟರ್ಯಾಕ್ಷನ್ ವ್ಯಾಪ್ತಿಗಾಗಿ ಕಾಲ್ಪನಿಕ ಸಾಮಾನ್ಯ-ಉದ್ದೇಶದ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಪ್ರತಿದಿನ ಒಂದೇ ಸಮಯದಲ್ಲಿ ದಿನಕ್ಕೆ ಒಮ್ಮೆ 50 mg ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_04"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ತಂಪಾದ ಮತ್ತು ಶುಷ್ಕ ಸ್ಥಳದಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ಹೃದಯ ಬಡಿತ ಹೆಚ್ಚಾದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_05"}]
       }
     }
   }
