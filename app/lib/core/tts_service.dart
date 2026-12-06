@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'db_service.dart';
 import 'web_tts.dart';
 
-/// Swappable TTS interface (Web Natural Voices / Android en-IN, hi-IN, kn-IN; Indic Parler-TTS later).
+/// Swappable TTS interface (Neural TTS via /tts on Web + local fallback / Android TTS).
 abstract class TtsService {
   Future<void> speakDisclaimerOnFirstLaunch({String lang = 'en'});
   Future<void> speak(String text, String lang, {double rate = 0.5});
@@ -16,6 +16,9 @@ abstract class TtsService {
 class FlutterTtsService implements TtsService {
   static const _spokenKey = 'spoken_disclaimer_v1';
   final FlutterTts _tts = FlutterTts();
+  final String backendBaseUrl;
+
+  FlutterTtsService({this.backendBaseUrl = ''});
 
   String _localeFor(String lang) => switch (lang) {
         'hi' => 'hi-IN',
@@ -29,7 +32,6 @@ class FlutterTtsService implements TtsService {
       final prefs = await SharedPreferences.getInstance();
       final alreadySpoken = prefs.getBool(_spokenKey) ?? false;
       if (alreadySpoken) return;
-      // On web, wait for explicit user tap so browser does not cut off audio.
       if (kIsWeb) {
         await prefs.setBool(_spokenKey, true);
         return;
@@ -46,7 +48,7 @@ class FlutterTtsService implements TtsService {
   Future<void> speak(String text, String lang, {double rate = 0.5}) async {
     try {
       if (kIsWeb) {
-        await speakInBrowser(text, lang, rate);
+        await speakInBrowser(text, lang, rate, backendBaseUrl);
         return;
       }
       await _tts.stop();
@@ -72,7 +74,7 @@ class FlutterTtsService implements TtsService {
   Future<String> activeVoiceLabel(String lang) async {
     if (kIsWeb) {
       try {
-        return await getBrowserVoiceLabel(lang);
+        return await getBrowserVoiceLabel(lang, backendBaseUrl.isNotEmpty);
       } catch (_) {}
     }
     return _localeFor(lang);

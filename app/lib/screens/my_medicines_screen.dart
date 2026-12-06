@@ -460,7 +460,7 @@ class _MyMedicinesScreenState extends State<MyMedicinesScreen> {
                                 }
                                 for (final i in interactions) {
                                   parts.add(
-                                    '${i["severity"]} interaction between ${i["molecule_a"]} and ${i["molecule_b"]}. ${humanizeForSpeech(_adviceFor(i))}',
+                                    '${i["severity"]} interaction between ${i["molecule_a"]} and ${i["molecule_b"]}. ${humanizeForSpeech(_adviceFor(i), lang: lang)}',
                                   );
                                 }
                                 widget.ttsService.speak(parts.join(' '), lang);

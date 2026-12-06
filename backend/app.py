@@ -11,9 +11,14 @@ from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any, Optional
 
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+try:
+    import edge_tts
+except ImportError:  # pragma: no cover
+    edge_tts = None  # type: ignore[assignment]
 
 from gemini_client import GeminiClient, GoogleGenAIClient, UpstreamLLMError
 from validator import validate_llm_output
@@ -32,6 +37,19 @@ logger = logging.getLogger("aushadhimitra.api")
 class ExplainRequest(BaseModel):
     medicine_id: str
     lang: str
+
+
+class TtsRequest(BaseModel):
+    text: str
+    lang: str = "en"
+    rate: float = 0.5
+
+
+NEURAL_VOICES = {
+    "en": "en-IN-NeerjaExpressiveNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "kn": "kn-IN-SapnaNeural",
+}
 
 
 class SectionItem(BaseModel):
@@ -122,9 +140,10 @@ def create_app(
     app = FastAPI(title="AushadhiMitra Backend", version="0.3.0")
     app.add_middleware(
         CORSMiddleware,
-        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.vercel\.app$",
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type", "X-App-Key"],
+        expose_headers=["X-Voice-Name"],
     )
     app.state.db_path = db_path
     app.state.gemini_client = gemini_client
@@ -263,6 +282,49 @@ def create_app(
             sections=sections,
             source_ids=_collect_source_ids(sections),
             disclaimer=DISCLAIMER,
+        )
+
+    @app.post("/tts")
+    async def synthesize_tts(
+        req: TtsRequest,
+        request: Request,
+        x_app_key: Optional[str] = Header(default=None),
+    ) -> Response:
+        expected_key = app.state.app_api_key
+        if expected_key and x_app_key != expected_key:
+            raise HTTPException(status_code=401, detail="Invalid or missing X-App-Key")
+
+        client_ip = request.client.host if request.client else "unknown"
+        if not app.state.rate_limiter.allow(client_ip):
+            raise HTTPException(status_code=429, detail="Rate limit exceeded")
+
+        if req.lang not in get_supported_langs():
+            raise HTTPException(status_code=422, detail=f"Unsupported language: {req.lang}")
+
+        cleaned = req.text.strip()[:4000]
+        if not cleaned:
+            raise HTTPException(status_code=422, detail="Text must not be empty")
+
+        if edge_tts is None:
+            raise HTTPException(status_code=503, detail="Neural TTS unavailable")
+
+        voice = NEURAL_VOICES.get(req.lang, NEURAL_VOICES["en"])
+        edge_rate = "-14%" if req.rate <= 0.4 else ("+15%" if req.rate >= 0.65 else "+0%")
+        try:
+            comm = edge_tts.Communicate(cleaned, voice, rate=edge_rate)
+            chunks = bytearray()
+            async for chunk in comm.stream():
+                if chunk.get("type") == "audio":
+                    chunks.extend(chunk["data"])
+            if not chunks:
+                raise RuntimeError("Empty audio stream")
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail="TTS synthesis failed") from exc
+
+        return Response(
+            content=bytes(chunks),
+            media_type="audio/mpeg",
+            headers={"X-Voice-Name": voice},
         )
 
     return app

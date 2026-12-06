@@ -55,3 +55,25 @@ def test_x_app_key_and_rate_limit() -> None:
     assert client.post("/explain", json={"medicine_id": "med_testamol_500", "lang": "en"}, headers=headers).status_code == 200
     assert client.post("/explain", json={"medicine_id": "med_testamol_500", "lang": "en"}, headers=headers).status_code == 200
     assert client.post("/explain", json={"medicine_id": "med_testamol_500", "lang": "en"}, headers=headers).status_code == 429
+
+
+def test_tts_validation_and_stream(monkeypatch) -> None:
+    import app as app_mod
+
+    class FakeComm:
+        def __init__(self, text: str, voice: str, rate: str = "+0%") -> None:
+            self.text = text
+            self.voice = voice
+            self.rate = rate
+
+        async def stream(self):
+            yield {"type": "audio", "data": b"ID3FAKEAUDIO"}
+
+    monkeypatch.setattr(app_mod.edge_tts, "Communicate", FakeComm)
+    client = TestClient(create_app(db_path=FIXTURE_DB, auto_gemini=False))
+    bad_lang = client.post("/tts", json={"text": "hello", "lang": "fr"})
+    assert bad_lang.status_code == 422
+    ok = client.post("/tts", json={"text": "Hello Dolo 500", "lang": "hi", "rate": 0.5})
+    assert ok.status_code == 200
+    assert ok.headers["content-type"].startswith("audio/mpeg")
+    assert ok.content == b"ID3FAKEAUDIO"

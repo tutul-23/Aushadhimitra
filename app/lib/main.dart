@@ -27,7 +27,7 @@ class _AushadhiMitraAppState extends State<AushadhiMitraApp> {
   final DbService _dbService = DbService();
   late final ExplainClient _explainClient;
   final MyMedicineList _myMedicineList = MyMedicineList();
-  final TtsService _ttsService = FlutterTtsService();
+  late final TtsService _ttsService;
   String _lang = 'en';
 
   @override
@@ -38,10 +38,12 @@ class _AushadhiMitraAppState extends State<AushadhiMitraApp> {
         (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
             ? 'http://10.0.2.2:8000'
             : 'http://127.0.0.1:8000';
+    final resolvedBaseUrl = envUrl.isNotEmpty ? envUrl : defaultBaseUrl;
     _explainClient = ApiService(
-      baseUrl: envUrl.isNotEmpty ? envUrl : defaultBaseUrl,
+      baseUrl: resolvedBaseUrl,
       dbService: _dbService,
     );
+    _ttsService = FlutterTtsService(backendBaseUrl: resolvedBaseUrl);
     _loadLangAndDisclaimer();
   }
 

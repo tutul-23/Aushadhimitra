@@ -607,8 +607,10 @@ class _MedicineDetailScreenState extends State<MedicineDetailScreen> {
                                     onListen: () {
                                       final txt = (sections[s.$1] as List<dynamic>)
                                           .map((e) => humanizeForSpeech(
-                                              (e as Map<String, dynamic>)['text']
-                                                  .toString()))
+                                                (e as Map<String, dynamic>)['text']
+                                                    .toString(),
+                                                lang: lang,
+                                              ))
                                           .join(' ');
                                       _speakText(
                                           '${AppStrings.t(lang, s.$1)}. $txt');

@@ -1,25 +1,40 @@
 /// Cleans clinical abbreviations and builds warm, natural spoken scripts.
-String humanizeForSpeech(String raw) {
+String humanizeForSpeech(String raw, {String lang = 'en'}) {
   var s = raw.replaceAll('|', '. ').replaceAll(';', ', ');
   s = s.replaceAll(RegExp(r'\s+'), ' ').trim();
+  final mgWord = lang == 'hi'
+      ? 'मिलीग्राम'
+      : (lang == 'kn' ? 'ಮಿಲಿಗ್ರಾಂ' : 'milligrams');
+  final mcgWord = lang == 'hi'
+      ? 'माइक्रोग्राम'
+      : (lang == 'kn' ? 'ಮೈಕ್ರೋಗ್ರಾಂ' : 'micrograms');
+  final mlWord = lang == 'hi'
+      ? 'मिलीलीटर'
+      : (lang == 'kn' ? 'ಮಿಲಿಲೀಟರ್' : 'milliliters');
+  final perWord = lang == 'hi'
+      ? 'प्रति'
+      : (lang == 'kn' ? 'ಪ್ರತಿ' : 'per');
+
   s = s.replaceAllMapped(
     RegExp(r'(\d+(?:\.\d+)?)\s*mg/ml\b', caseSensitive: false),
-    (m) => '${m.group(1)} milligrams per milliliter',
+    (m) => '${m.group(1)} $mgWord $perWord $mlWord',
   );
   s = s.replaceAllMapped(
     RegExp(r'(\d+(?:\.\d+)?)\s*mg\b', caseSensitive: false),
-    (m) => '${m.group(1)} milligrams',
+    (m) => '${m.group(1)} $mgWord',
   );
   s = s.replaceAllMapped(
     RegExp(r'(\d+(?:\.\d+)?)\s*mcg\b', caseSensitive: false),
-    (m) => '${m.group(1)} micrograms',
+    (m) => '${m.group(1)} $mcgWord',
   );
   s = s.replaceAllMapped(
     RegExp(r'(\d+(?:\.\d+)?)\s*ml\b', caseSensitive: false),
-    (m) => '${m.group(1)} milliliters',
+    (m) => '${m.group(1)} $mlWord',
   );
-  s = s.replaceAll(RegExp(r'\be\.g\.', caseSensitive: false), 'for example');
-  s = s.replaceAll(RegExp(r'\bi\.e\.', caseSensitive: false), 'that is');
+  if (lang == 'en') {
+    s = s.replaceAll(RegExp(r'\be\.g\.', caseSensitive: false), 'for example');
+    s = s.replaceAll(RegExp(r'\bi\.e\.', caseSensitive: false), 'that is');
+  }
   s = s.replaceAll(RegExp(r'\.\.\.$'), '.');
   return s.trim();
 }
@@ -35,7 +50,7 @@ String buildHumanizedMedicineScript({
   final mol = (medInfo?['molecule'] ?? '').toString();
   final rawStr = (medInfo?['strength'] ?? '').toString();
   final strength = (rawStr.isNotEmpty && rawStr != 'NA')
-      ? humanizeForSpeech(rawStr)
+      ? humanizeForSpeech(rawStr, lang: lang)
       : '';
   final form = (medInfo?['form'] ?? '').toString();
 
@@ -48,7 +63,7 @@ String buildHumanizedMedicineScript({
       buf.write(' है। ');
     }
     for (final alert in interactionAlerts) {
-      buf.write('महत्वपूर्ण चेतावनी: ${humanizeForSpeech(alert)} ');
+      buf.write('महत्वपूर्ण चेतावनी: ${humanizeForSpeech(alert, lang: lang)} ');
     }
     final labels = {
       'purpose': 'इसे क्यों लिया जाता है। ',
@@ -61,7 +76,7 @@ String buildHumanizedMedicineScript({
       if (items.isNotEmpty) {
         buf.write(entry.value);
         for (final item in items) {
-          buf.write('${humanizeForSpeech((item as Map<String, dynamic>)["text"].toString())} ');
+          buf.write('${humanizeForSpeech((item as Map<String, dynamic>)["text"].toString(), lang: lang)} ');
         }
       }
     }
@@ -78,7 +93,7 @@ String buildHumanizedMedicineScript({
       buf.write(' ಇದೆ. ');
     }
     for (final alert in interactionAlerts) {
-      buf.write('ಮುಖ್ಯ ಎಚ್ಚರಿಕೆ: ${humanizeForSpeech(alert)} ');
+      buf.write('ಮುಖ್ಯ ಎಚ್ಚರಿಕೆ: ${humanizeForSpeech(alert, lang: lang)} ');
     }
     final labels = {
       'purpose': 'ಇದನ್ನು ಏಕೆ ತೆಗೆದುಕೊಳ್ಳಬೇಕು. ',
@@ -91,7 +106,7 @@ String buildHumanizedMedicineScript({
       if (items.isNotEmpty) {
         buf.write(entry.value);
         for (final item in items) {
-          buf.write('${humanizeForSpeech((item as Map<String, dynamic>)["text"].toString())} ');
+          buf.write('${humanizeForSpeech((item as Map<String, dynamic>)["text"].toString(), lang: lang)} ');
         }
       }
     }
