@@ -91,7 +91,13 @@ def test_api_errors_and_r4_fallback(caplog) -> None:
     def failing_llm(med_id: str, lang: str, sections: dict) -> dict:
         raise UpstreamLLMError("upstream down")
 
-    client_503 = TestClient(create_app(db_path=FIXTURE_DB, llm_simplifier=failing_llm))
+    client_503 = TestClient(
+        create_app(
+            db_path=FIXTURE_DB,
+            llm_simplifier=failing_llm,
+            fallback_on_upstream_error=False,
+        )
+    )
     assert client_503.post("/explain", json={"medicine_id": "med_testamol_500", "lang": "en"}).status_code == 503
 
     # Privacy: logs only medicine_id, lang, latency_ms, mode

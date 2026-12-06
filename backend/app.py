@@ -15,6 +15,7 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel
 
 from gemini_client import GeminiClient, GoogleGenAIClient, UpstreamLLMError
+from validator import validate_llm_output
 
 DISCLAIMER = "Informational aid only. Not a substitute for a doctor or pharmacist."
 SECTION_KEYS = ("purpose", "timing", "precautions", "warning_signs")
@@ -113,11 +114,13 @@ def create_app(
     rate_limit_per_min: int = 60,
     llm_simplifier: Optional[Any] = None,
     auto_gemini: bool = True,
+    fallback_on_upstream_error: bool = True,
 ) -> FastAPI:
-    app = FastAPI(title="AushadhiMitra Backend", version="0.2.0")
+    app = FastAPI(title="AushadhiMitra Backend", version="0.3.0")
     app.state.db_path = db_path
     app.state.gemini_client = gemini_client
     app.state.llm_simplifier = llm_simplifier
+    app.state.fallback_on_upstream_error = fallback_on_upstream_error
     app.state.app_api_key = (
         app_api_key if app_api_key is not None else os.environ.get("APP_API_KEY", "")
     )
@@ -179,13 +182,22 @@ def create_app(
                 "SELECT molecule, content_json FROM medicine WHERE id = ?",
                 (req.medicine_id,),
             ).fetchone()
+            brand_rows = conn.execute(
+                "SELECT brand_display, medicine_id FROM brand"
+            ).fetchall()
+            mol_rows = conn.execute("SELECT DISTINCT molecule FROM medicine").fetchall()
         finally:
             conn.close()
 
         if row is None:
             raise HTTPException(status_code=404, detail="Unknown medicine_id")
 
-        _molecule, content_raw = row
+        molecule, content_raw = row
+        allowed_names = {molecule} | {
+            b[0] for b in brand_rows if b[1] == req.medicine_id
+        }
+        known_names = {b[0] for b in brand_rows} | {m[0] for m in mol_rows}
+
         content = json.loads(content_raw)
         if req.lang not in content:
             raise HTTPException(
@@ -194,6 +206,7 @@ def create_app(
             )
 
         template_sections: dict[str, list[dict[str, str]]] = content[req.lang]
+        allowed_source_ids = set(_collect_source_ids(template_sections))
         sections = template_sections
         mode = "template"
 
@@ -206,13 +219,23 @@ def create_app(
                 else:
                     candidate = simplifier(req.medicine_id, req.lang, template_sections)
 
-                if _basic_structure_valid(candidate, template_sections):
+                verdict = validate_llm_output(
+                    candidate=candidate,
+                    reference_sections=template_sections,
+                    allowed_source_ids=allowed_source_ids,
+                    allowed_drug_names=allowed_names,
+                    known_drug_names=known_names,
+                )
+                if verdict.valid:
                     sections = candidate
                     mode = "llm"
                 else:
                     mode = "template"
             except UpstreamLLMError as exc:
-                raise HTTPException(status_code=503, detail="Upstream LLM failure") from exc
+                if app.state.fallback_on_upstream_error:
+                    mode = "template"
+                else:
+                    raise HTTPException(status_code=503, detail="Upstream LLM failure") from exc
 
         latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
         # Privacy rule: log ONLY medicine_id, lang, latency, mode.

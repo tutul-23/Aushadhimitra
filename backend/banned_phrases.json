@@ -1,0 +1,19 @@
+{
+  "en_patterns": [
+    "\\bstop taking\\b",
+    "\\bincrease the dose\\b",
+    "\\bdecrease the dose\\b",
+    "\\bdouble the dose\\b",
+    "\\byou have\\b",
+    "\\bi recommend\\b",
+    "\\bdiagnos[a-z]*\\b",
+    "\\bprescrib[a-z]*\\b"
+  ],
+  "kn_patterns": [
+    "ನಿಲ್ಲಿಸಿ",
+    "ಡೋಸ್ ಹೆಚ್ಚಿಸಿ",
+    "ಡೋಸ್ ಕಡಿಮೆ ಮಾಡಿ",
+    "ರೋಗನಿರ್ಣಯ",
+    "ನಾನು ಶಿಫಾರಸು"
+  ]
+}
