@@ -1,0 +1,86 @@
+[
+  {
+    "id": "med_testamol_500",
+    "molecule": "testamol",
+    "strength": "500 mg",
+    "form": "tablet",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional sample medicine used for testing fever and mild ache relief.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take as directed on the fictional sample label.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "Fictional fixture precaution: do not exceed the sample daily limit.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: seek care if sample rash or dizziness occurs.", "source_id": "SRC_FIXTURE_02"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಜ್ವರ ಮತ್ತು ಸೌಮ್ಯ ನೋವು ನಿವಾರಣೆಗೆ ಪರೀಕ್ಷಾ ಮಾದರಿ ಔಷಧ (ಕಾಲ್ಪನಿಕ ಡೇಟಾ).", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಲೇಬಲ್‌ನಲ್ಲಿ ಸೂಚಿಸಿದಂತೆ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಮಾದರಿ ದೈನಂದಿನ ಮಿತಿಯನ್ನು ಮೀರಬೇಡಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ದದ್ದು ಅಥವಾ ತಲೆತಿರುಗುವಿಕೆ ಕಂಡುಬಂದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+      }
+    }
+  },
+  {
+    "id": "med_testamol_plus",
+    "molecule": "testamol_combo",
+    "strength": "500 mg / 50 mg",
+    "form": "tablet",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional combination sample for testing multi-ingredient display.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take with water after a sample meal.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "Fictional fixture precaution: avoid combining with other testamol products.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: stop and consult a clinician if sample nausea persists.", "source_id": "SRC_FIXTURE_02"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಬಹು-ಘಟಕಾಂಶ ಪ್ರದರ್ಶನ ಪರೀಕ್ಷೆಗಾಗಿ ಕಾಲ್ಪನಿಕ ಸಂಯೋಜಿತ ಮಾದರಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಮಾದರಿ ಊಟದ ನಂತರ ನೀರಿನೊಂದಿಗೆ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಇತರ ಟೆಸ್ಟಾಮೋಲ್ ಉತ್ಪನ್ನಗಳೊಂದಿಗೆ ಸೇವಿಸಬೇಡಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ವಾಕರಿಕೆ ಮುಂದುವರಿದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+      }
+    }
+  },
+  {
+    "id": "med_demovir_200",
+    "molecule": "demovir",
+    "strength": "200 mg",
+    "form": "capsule",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional antiviral-style sample fixture for UI and matching tests.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Take at evenly spaced intervals per fictional sample schedule.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "Fictional fixture precaution: maintain sample hydration.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: report severe sample fatigue immediately.", "source_id": "SRC_FIXTURE_02"}]
+      },
+      "kn": {
+        "purpose": [{"text": "UI ಮತ್ತು ಮ್ಯಾಚಿಂಗ್ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಔಷಧ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಕಾಲ್ಪನಿಕ ವೇಳಾಪಟ್ಟಿಯ ಪ್ರಕಾರ ಸಮಾನ ಅಂತರದಲ್ಲಿ ತೆಗೆದುಕೊಳ್ಳಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಿರಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ತೀವ್ರ ಆಯಾಸ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ತಿಳಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+      }
+    }
+  },
+  {
+    "id": "med_samplecillin_250",
+    "molecule": "samplecillin",
+    "strength": "250 mg",
+    "form": "tablet",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "content_json": {
+      "en": {
+        "purpose": [{"text": "Fictional antibiotic-style sample fixture for interaction testing.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "Complete the fictional sample course as labelled.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "Fictional fixture precaution: note any sample allergy history.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "Fictional fixture warning: seek urgent care for sample swelling.", "source_id": "SRC_FIXTURE_02"}]
+      },
+      "kn": {
+        "purpose": [{"text": "ಇಂಟರ್ಯಾಕ್ಷನ್ ಪರೀಕ್ಷೆಗಾಗಿ ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಔಷಧ.", "source_id": "SRC_FIXTURE_01"}],
+        "timing": [{"text": "ಲೇಬಲ್ ಪ್ರಕಾರ ಕಾಲ್ಪನಿಕ ಕೋರ್ಸ್ ಪೂರ್ಣಗೊಳಿಸಿ.", "source_id": "SRC_FIXTURE_01"}],
+        "precautions": [{"text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಯಾವುದೇ ಮಾದರಿ ಅಲರ್ಜಿ ಇತಿಹಾಸವನ್ನು ಗಮನಿಸಿ.", "source_id": "SRC_FIXTURE_02"}],
+        "warning_signs": [{"text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ಊತ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "source_id": "SRC_FIXTURE_02"}]
+      }
+    }
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "int_demo_testa_01",
+    "molecule_a": "demovir",
+    "molecule_b": "testamol",
+    "severity": "major",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional major interaction fixture between demovir and testamol. Consult a doctor or pharmacist.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಡೆಮೋವಿರ್ ಮತ್ತು ಟೆಸ್ಟಾಮೋಲ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಪ್ರಮುಖ ಪರಸ್ಪರ ಕ್ರಿಯೆ. ವೈದ್ಯರು ಅಥವಾ ಔಷಧಿಕಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
+  },
+  {
+    "id": "int_sample_testa_02",
+    "molecule_a": "samplecillin",
+    "molecule_b": "testamol",
+    "severity": "moderate",
+    "review_status": "UNVERIFIED_SAMPLE",
+    "advice_json": {
+      "en": {
+        "text": "Fictional moderate interaction fixture between samplecillin and testamol. Monitor as advised.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      },
+      "kn": {
+        "text": "ಸ್ಯಾಂಪಲ್‌ಸಿಲಿನ್ ಮತ್ತು ಟೆಸ್ಟಾಮೋಲ್ ನಡುವಿನ ಕಾಲ್ಪನಿಕ ಮಧ್ಯಮ ಪರಸ್ಪರ ಕ್ರಿಯೆ. ಸಲಹೆಯಂತೆ ಗಮನಿಸಿ.",
+        "source_ids": ["SRC_FIXTURE_03"]
+      }
+    }
+  }
+]

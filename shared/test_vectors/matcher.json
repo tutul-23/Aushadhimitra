@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "query": "Testamol 500",
+      "expected_top1_medicine_id": "med_testamol_500",
+      "expected_in_top3": ["med_testamol_500"],
+      "expected_action": "confirm"
+    },
+    {
+      "query": "Demovir",
+      "expected_top1_medicine_id": "med_demovir_200",
+      "expected_in_top3": ["med_demovir_200"],
+      "expected_action": "confirm"
+    },
+    {
+      "query": "Testamol",
+      "expected_top1_medicine_id": "med_testamol_500",
+      "expected_in_top3": ["med_testamol_500", "med_testamol_plus"],
+      "expected_action": "pick"
+    },
+    {
+      "query": "Xyzqwerty 999",
+      "expected_top1_medicine_id": null,
+      "expected_in_top3": [],
+      "expected_action": "not_found"
+    }
+  ]
+}

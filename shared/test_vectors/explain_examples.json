@@ -1,0 +1,68 @@
+{
+  "llm_en": {
+    "medicine_id": "med_testamol_500",
+    "lang": "en",
+    "mode": "llm",
+    "sections": {
+      "purpose": [
+        {
+          "text": "Fictional sample medicine used for testing fever and mild ache relief.",
+          "source_id": "SRC_FIXTURE_01"
+        }
+      ],
+      "timing": [
+        {
+          "text": "Take as directed on the fictional sample label.",
+          "source_id": "SRC_FIXTURE_01"
+        }
+      ],
+      "precautions": [
+        {
+          "text": "Fictional fixture precaution: do not exceed the sample daily limit.",
+          "source_id": "SRC_FIXTURE_02"
+        }
+      ],
+      "warning_signs": [
+        {
+          "text": "Fictional fixture warning: seek care if sample rash or dizziness occurs.",
+          "source_id": "SRC_FIXTURE_02"
+        }
+      ]
+    },
+    "source_ids": ["SRC_FIXTURE_01", "SRC_FIXTURE_02"],
+    "disclaimer": "Informational aid only. Not a substitute for a doctor or pharmacist."
+  },
+  "template_kn": {
+    "medicine_id": "med_testamol_500",
+    "lang": "kn",
+    "mode": "template",
+    "sections": {
+      "purpose": [
+        {
+          "text": "ಜ್ವರ ಮತ್ತು ಸೌಮ್ಯ ನೋವು ನಿವಾರಣೆಗೆ ಪರೀಕ್ಷಾ ಮಾದರಿ ಔಷಧ (ಕಾಲ್ಪನಿಕ ಡೇಟಾ).",
+          "source_id": "SRC_FIXTURE_01"
+        }
+      ],
+      "timing": [
+        {
+          "text": "ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಲೇಬಲ್‌ನಲ್ಲಿ ಸೂಚಿಸಿದಂತೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+          "source_id": "SRC_FIXTURE_01"
+        }
+      ],
+      "precautions": [
+        {
+          "text": "ಕಾಲ್ಪನಿಕ ಎಚ್ಚರಿಕೆ: ಮಾದರಿ ದೈನಂದಿನ ಮಿತಿಯನ್ನು ಮೀರಬೇಡಿ.",
+          "source_id": "SRC_FIXTURE_02"
+        }
+      ],
+      "warning_signs": [
+        {
+          "text": "ಕಾಲ್ಪನಿಕ ಸೂಚನೆ: ದದ್ದು ಅಥವಾ ತಲೆತಿರುಗುವಿಕೆ ಕಂಡುಬಂದರೆ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+          "source_id": "SRC_FIXTURE_02"
+        }
+      ]
+    },
+    "source_ids": ["SRC_FIXTURE_01", "SRC_FIXTURE_02"],
+    "disclaimer": "Informational aid only. Not a substitute for a doctor or pharmacist."
+  }
+}

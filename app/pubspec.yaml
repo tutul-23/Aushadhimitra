@@ -1,0 +1,31 @@
+name: aushadhimitra
+description: AushadhiMitra — offline-first medicine information & interaction aid.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_tts: ^4.0.2
+  google_mlkit_text_recognition: ^0.13.0
+  http: ^1.2.1
+  image_picker: ^1.1.2
+  path: ^1.9.0
+  path_provider: ^2.1.3
+  shared_preferences: ^2.2.3
+  sqflite: ^2.3.3
+  unorm_dart: ^0.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/aushadhimitra.fixture.db
+    - assets/matcher_config.json

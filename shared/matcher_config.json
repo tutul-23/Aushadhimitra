@@ -1,0 +1,6 @@
+{
+  "confirm_score": 0.90,
+  "confirm_margin": 0.05,
+  "not_found_below": 0.60,
+  "top_k": 3
+}

@@ -1,0 +1,9 @@
+[
+  {"input": "Testamol 500", "expected": "testamol 500"},
+  {"input": "  TESTAMOL-500mg!!  ", "expected": "testamol 500mg"},
+  {"input": "Café®  Tab_10", "expected": "cafe tab 10"},
+  {"input": "Démo-Vir (250/500)", "expected": "demo vir 250 500"},
+  {"input": "Naïve\u0301  Plus+", "expected": "naive plus"},
+  {"input": "   ---   ", "expected": ""},
+  {"input": "Aushadhi\nMitra\t123", "expected": "aushadhi mitra 123"}
+]

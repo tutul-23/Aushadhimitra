@@ -1,0 +1,26 @@
+[
+  {
+    "id": "SRC_FIXTURE_01",
+    "title": "Fictional Fixture Formulary — General",
+    "publisher": "AushadhiMitra Test Fixtures",
+    "url": "https://example.invalid/fixtures/general",
+    "accessed_on": "2026-01-01",
+    "section": "Sample Monograph 1"
+  },
+  {
+    "id": "SRC_FIXTURE_02",
+    "title": "Fictional Fixture Formulary — Safety",
+    "publisher": "AushadhiMitra Test Fixtures",
+    "url": "https://example.invalid/fixtures/safety",
+    "accessed_on": "2026-01-01",
+    "section": "Sample Monograph 2"
+  },
+  {
+    "id": "SRC_FIXTURE_03",
+    "title": "Fictional Fixture Interactions Guide",
+    "publisher": "AushadhiMitra Test Fixtures",
+    "url": "https://example.invalid/fixtures/interactions",
+    "accessed_on": "2026-01-01",
+    "section": "Sample Interactions"
+  }
+]
