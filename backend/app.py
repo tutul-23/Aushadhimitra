@@ -7,11 +7,14 @@ import logging
 import os
 import sqlite3
 import time
+from collections import defaultdict, deque
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel
+
+from gemini_client import GeminiClient, GoogleGenAIClient, UpstreamLLMError
 
 DISCLAIMER = "Informational aid only. Not a substitute for a doctor or pharmacist."
 SECTION_KEYS = ("purpose", "timing", "precautions", "warning_signs")
@@ -41,8 +44,24 @@ class ExplainResponse(BaseModel):
     disclaimer: str
 
 
-class UpstreamLLMError(Exception):
-    """Raised when an optional upstream LLM service fails."""
+class SimpleRateLimiter:
+    """Fixed-window sliding-deque rate limiter per client IP."""
+
+    def __init__(self, max_requests: int = 60, window_seconds: int = 60) -> None:
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def allow(self, key: str) -> bool:
+        now = time.monotonic()
+        q = self._hits[key]
+        cutoff = now - self.window_seconds
+        while q and q[0] < cutoff:
+            q.popleft()
+        if len(q) >= self.max_requests:
+            return False
+        q.append(now)
+        return True
 
 
 def get_supported_langs() -> set[str]:
@@ -66,41 +85,53 @@ def _collect_source_ids(sections: dict[str, list[dict[str, str]]]) -> list[str]:
     return ordered
 
 
-def validate_llm_sections(
+def _basic_structure_valid(
     candidate: Any,
     reference: dict[str, list[dict[str, str]]],
 ) -> bool:
-    """R1 & R4 validation: LLM output must preserve exact sections, counts, and source_ids."""
-    if not isinstance(candidate, dict):
-        return False
-    if set(candidate.keys()) != set(SECTION_KEYS):
+    if not isinstance(candidate, dict) or set(candidate.keys()) != set(SECTION_KEYS):
         return False
     for key in SECTION_KEYS:
         cand_items = candidate.get(key)
         ref_items = reference.get(key, [])
         if not isinstance(cand_items, list) or len(cand_items) != len(ref_items):
             return False
-        for cand_item, ref_item in zip(cand_items, ref_items):
-            if not isinstance(cand_item, dict):
+        for c_item, r_item in zip(cand_items, ref_items):
+            if not isinstance(c_item, dict):
                 return False
-            text = cand_item.get("text")
-            sid = cand_item.get("source_id")
-            if not isinstance(text, str) or not text.strip():
+            if not isinstance(c_item.get("text"), str) or not c_item["text"].strip():
                 return False
-            if sid != ref_item.get("source_id"):
+            if c_item.get("source_id") != r_item.get("source_id"):
                 return False
     return True
 
 
 def create_app(
     db_path: Optional[Path] = None,
-    llm_simplifier: Optional[
-        Callable[[str, str, dict[str, list[dict[str, str]]]], dict[str, list[dict[str, str]]]]
-    ] = None,
+    gemini_client: Optional[GeminiClient] = None,
+    app_api_key: Optional[str] = None,
+    rate_limit_per_min: int = 60,
+    llm_simplifier: Optional[Any] = None,
+    auto_gemini: bool = True,
 ) -> FastAPI:
-    app = FastAPI(title="AushadhiMitra Backend", version="0.1.0")
+    app = FastAPI(title="AushadhiMitra Backend", version="0.2.0")
     app.state.db_path = db_path
+    app.state.gemini_client = gemini_client
     app.state.llm_simplifier = llm_simplifier
+    app.state.app_api_key = (
+        app_api_key if app_api_key is not None else os.environ.get("APP_API_KEY", "")
+    )
+    app.state.rate_limiter = SimpleRateLimiter(
+        max_requests=rate_limit_per_min, window_seconds=60
+    )
+
+    if (
+        auto_gemini
+        and app.state.gemini_client is None
+        and app.state.llm_simplifier is None
+        and os.environ.get("GEMINI_API_KEY")
+    ):
+        app.state.gemini_client = GoogleGenAIClient()
 
     def _resolve_db() -> Path:
         return app.state.db_path or get_db_path()
@@ -121,10 +152,21 @@ def create_app(
         return {"status": "ok", "data_version": data_version}
 
     @app.post("/explain", response_model=ExplainResponse)
-    def explain(req: ExplainRequest) -> ExplainResponse:
+    def explain(
+        req: ExplainRequest,
+        request: Request,
+        x_app_key: Optional[str] = Header(default=None),
+    ) -> ExplainResponse:
+        expected_key = app.state.app_api_key
+        if expected_key and x_app_key != expected_key:
+            raise HTTPException(status_code=401, detail="Invalid or missing X-App-Key")
+
+        client_ip = request.client.host if request.client else "unknown"
+        if not app.state.rate_limiter.allow(client_ip):
+            raise HTTPException(status_code=429, detail="Rate limit exceeded")
+
         start = time.perf_counter()
-        supported_langs = get_supported_langs()
-        if req.lang not in supported_langs:
+        if req.lang not in get_supported_langs():
             raise HTTPException(status_code=422, detail=f"Unsupported language: {req.lang}")
 
         path = _resolve_db()
@@ -134,7 +176,7 @@ def create_app(
         conn = sqlite3.connect(str(path))
         try:
             row = conn.execute(
-                "SELECT content_json FROM medicine WHERE id = ?",
+                "SELECT molecule, content_json FROM medicine WHERE id = ?",
                 (req.medicine_id,),
             ).fetchone()
         finally:
@@ -143,7 +185,8 @@ def create_app(
         if row is None:
             raise HTTPException(status_code=404, detail="Unknown medicine_id")
 
-        content = json.loads(row[0])
+        _molecule, content_raw = row
+        content = json.loads(content_raw)
         if req.lang not in content:
             raise HTTPException(
                 status_code=422,
@@ -154,15 +197,19 @@ def create_app(
         sections = template_sections
         mode = "template"
 
+        client = app.state.gemini_client
         simplifier = app.state.llm_simplifier
-        if simplifier is not None:
+        if client is not None or simplifier is not None:
             try:
-                candidate = simplifier(req.medicine_id, req.lang, template_sections)
-                if validate_llm_sections(candidate, template_sections):
+                if client is not None:
+                    candidate = client.simplify_sections(req.lang, template_sections)
+                else:
+                    candidate = simplifier(req.medicine_id, req.lang, template_sections)
+
+                if _basic_structure_valid(candidate, template_sections):
                     sections = candidate
                     mode = "llm"
                 else:
-                    # R4: Fall back to verified template text if LLM output fails validation.
                     mode = "template"
             except UpstreamLLMError as exc:
                 raise HTTPException(status_code=503, detail="Upstream LLM failure") from exc
