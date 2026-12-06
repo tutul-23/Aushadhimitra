@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
@@ -26,6 +27,13 @@ class _BatchEvalScreenState extends State<BatchEvalScreen> {
   String _status = 'Ready';
 
   Future<void> _runBatchEval() async {
+    if (kIsWeb) {
+      setState(
+        () => _status =
+            'Batch eval with local image files is only supported on Android/iOS.',
+      );
+      return;
+    }
     setState(() => _status = 'Running...');
     try {
       final imageDir = Directory(_dirController.text.trim());

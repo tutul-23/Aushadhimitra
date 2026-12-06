@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from gemini_client import GeminiClient, GoogleGenAIClient, UpstreamLLMError
@@ -117,6 +118,12 @@ def create_app(
     fallback_on_upstream_error: bool = True,
 ) -> FastAPI:
     app = FastAPI(title="AushadhiMitra Backend", version="0.3.0")
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "X-App-Key"],
+    )
     app.state.db_path = db_path
     app.state.gemini_client = gemini_client
     app.state.llm_simplifier = llm_simplifier

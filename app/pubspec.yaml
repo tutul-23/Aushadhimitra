@@ -29,3 +29,7 @@ flutter:
   assets:
     - assets/aushadhimitra.fixture.db
     - assets/matcher_config.json
+    - assets/fixtures/brands.json
+    - assets/fixtures/medicines.json
+    - assets/fixtures/interactions.json
+    - assets/fixtures/sources.json

@@ -28,11 +28,12 @@ class _AushadhiMitraAppState extends State<AushadhiMitraApp> {
   @override
   void initState() {
     super.initState();
+    const envUrl = String.fromEnvironment('BACKEND_URL');
+    final defaultBaseUrl = (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+        ? 'http://10.0.2.2:8000'
+        : 'http://127.0.0.1:8000';
     _apiService = ApiService(
-      baseUrl: const String.fromEnvironment(
-        'BACKEND_URL',
-        defaultValue: 'http://10.0.2.2:8000',
-      ),
+      baseUrl: envUrl.isNotEmpty ? envUrl : defaultBaseUrl,
       dbService: _dbService,
     );
     _ttsService.speakDisclaimerOnFirstLaunch();

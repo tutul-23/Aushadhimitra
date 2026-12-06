@@ -8,12 +8,16 @@ class TtsService {
   final FlutterTts _tts = FlutterTts();
 
   Future<void> speakDisclaimerOnFirstLaunch() async {
-    final prefs = await SharedPreferences.getInstance();
-    final alreadySpoken = prefs.getBool(_spokenKey) ?? false;
-    if (alreadySpoken) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final alreadySpoken = prefs.getBool(_spokenKey) ?? false;
+      if (alreadySpoken) return;
 
-    await _tts.setLanguage('en-IN');
-    await _tts.speak(disclaimerText);
-    await prefs.setBool(_spokenKey, true);
+      await _tts.setLanguage('en-IN');
+      await _tts.speak(disclaimerText);
+      await prefs.setBool(_spokenKey, true);
+    } catch (_) {
+      // Ignore TTS failures (e.g., browser autoplay restrictions on web).
+    }
   }
 }

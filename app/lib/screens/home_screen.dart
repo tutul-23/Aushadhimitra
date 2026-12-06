@@ -35,6 +35,16 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _busy = false;
 
   Future<void> _scanImage() async {
+    if (kIsWeb) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'On-device camera OCR is available on Android/iOS. Enter a brand name above on web.',
+          ),
+        ),
+      );
+      return;
+    }
     final picked = await _picker.pickImage(source: ImageSource.camera);
     if (picked == null) return;
     setState(() => _busy = true);
