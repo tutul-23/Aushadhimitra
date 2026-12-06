@@ -1,1501 +1,2700 @@
 brand_display,medicine_id
 Dolo Drops,med_paracetamol
+P 500 Tablet,med_paracetamol
+P 650 Tablet,med_paracetamol
 Dolopar Drops,med_paracetamol
 Dolo 500 Tablet,med_paracetamol
 Dolo 650 Tablet,med_paracetamol
+Dolotus P Syrup,med_paracetamol
+P 500 Suspension,med_paracetamol
 Paracetamol,med_paracetamol
 Moxway Syrup,med_amoxycillin
 Mox Suspension,med_amoxycillin
 Moxcon Capsule,med_amoxycillin
 Moxylac Capsule,med_amoxycillin
+Moxvid Dry Syrup,med_amoxycillin
+Moxy A Dry Syrup,med_amoxycillin
+Almox 250 Capsule,med_amoxycillin
+Almox 500 Capsule,med_amoxycillin
 Amoxycillin,med_amoxycillin
 Azithral KidTab,med_azithromycin
 Azithral Tablet,med_azithromycin
 Azithral Eye Drop,med_azithromycin
 Azithral 5D Tablet,med_azithromycin
+Azithral 100 Liquid,med_azithromycin
+Azithral 200 Liquid,med_azithromycin
+Azithral 500 Tablet,med_azithromycin
+Azithral Eye Ointment,med_azithromycin
 Azithromycin,med_azithromycin
 Glycomet Tablet,med_metformin
 Glycomet 250 Tablet,med_metformin
 Glycomet 850 Tablet,med_metformin
 Glycomet 1gm Tablet SR,med_metformin
+Glycomet 500 SR Tablet,med_metformin
+Glycomet 850 SR Tablet,med_metformin
+Bimet Tablet,med_metformin
+MF 500 Tablet,med_metformin
 Metformin,med_metformin
 Atorva Tablet,med_atorvastatin
 Atorva 5 Tablet,med_atorvastatin
 Tonact 5 Tablet,med_atorvastatin
 Atorva 20 Tablet,med_atorvastatin
+Atorva 40 Tablet,med_atorvastatin
+Atorva 80 Tablet,med_atorvastatin
+Tonact 10 Tablet,med_atorvastatin
+Tonact 20 Tablet,med_atorvastatin
 Atorvastatin,med_atorvastatin
 Stamlo 5 Tablet,med_amlodipine
 Stamlo 10 Tablet,med_amlodipine
 Amlokind 5 Tablet,med_amlodipine
 Stamlo 2.5 Tablet,med_amlodipine
+Amlokind 2.5 Tablet,med_amlodipine
+Amo 5 Tablet,med_amlodipine
+UDP 5 Tablet,med_amlodipine
+AM 5mg Tablet,med_amlodipine
 Amlodipine,med_amlodipine
 Telma 20 Tablet,med_telmisartan
 Telma 40 Tablet,med_telmisartan
 Telma 80 Tablet,med_telmisartan
 Telmac 20mg Tablet,med_telmisartan
+Telmac 40mg Tablet,med_telmisartan
+Telman 40mg Tablet,med_telmisartan
+Telmaryl 40 Tablet,med_telmisartan
+Telmas 40mg Tablet,med_telmisartan
 Telmisartan,med_telmisartan
 PAN 20 Tablet,med_pantoprazole
 PAN 40 Tablet,med_pantoprazole
 PAN 80mg Tablet,med_pantoprazole
 Pantocid Tablet,med_pantoprazole
+PAN IV Injection,med_pantoprazole
+Pantop 20 Tablet,med_pantoprazole
+Pantop 40 Tablet,med_pantoprazole
+Pantop Injection,med_pantoprazole
 Pantoprazole,med_pantoprazole
+Omee Capsule,med_omeprazole
 Omez Capsule,med_omeprazole
 Omez 40 Tablet,med_omeprazole
 Omez Injection,med_omeprazole
 Omez 10 Capsule,med_omeprazole
+Omee 10mg Tablet,med_omeprazole
+Omezed 10 Tablet,med_omeprazole
+Omez 20mg Capsule,med_omeprazole
 Omeprazole,med_omeprazole
 Ecosprin 75 Tablet,med_aspirin
 Ecosprin 150 Tablet,med_aspirin
 Ecosprin 325 Tablet,med_aspirin
 Amboxy Tablet,med_aspirin
+Aspo 75 Tablet,med_aspirin
+ASA 50mg Tablet,med_aspirin
+Aspo 150 Tablet,med_aspirin
+Gra 82mg Tablet,med_aspirin
 Aspirin,med_aspirin
 Plavix Tablet,med_clopidogrel
 Clopivas 75 Tablet,med_clopidogrel
 Clopivas 300mg Tablet,med_clopidogrel
 Preva Tablet,med_clopidogrel
+Xklot Tablet,med_clopidogrel
+Zeter Tablet,med_clopidogrel
+Adgril Tablet,med_clopidogrel
+Caplor Tablet,med_clopidogrel
 Clopidogrel,med_clopidogrel
 Warf 1 Tablet,med_warfarin
 Warf 2 Tablet,med_warfarin
 Warf 3 Tablet,med_warfarin
 Warf 5 Tablet,med_warfarin
+Warf 4mg Tablet,med_warfarin
+Warf 10mg Tablet,med_warfarin
+WAF 5 Tablet,med_warfarin
+Mywarf Tablet,med_warfarin
 Warfarin,med_warfarin
 Brufen 200 Tablet,med_ibuprofen
 Brufen 400 Tablet,med_ibuprofen
 Brufen 600 Tablet,med_ibuprofen
 Dolofin Injection,med_ibuprofen
+Bar Syrup,med_ibuprofen
+Acefen Gel,med_ibuprofen
+Corflam Gel,med_ibuprofen
+Ibumin Syrup,med_ibuprofen
 Ibuprofen,med_ibuprofen
 Dolonac Tablet,med_diclofenac
 Dolodase Tablet,med_diclofenac
 Dolodase Injection,med_diclofenac
 Doloron 50mg Tablet,med_diclofenac
+Voveran-D Tablet DT,med_diclofenac
+Avilonac 50mg Tablet,med_diclofenac
+Doloquit 1% Ointment,med_diclofenac
+Voveran 50 GE Tablet,med_diclofenac
 Diclofenac,med_diclofenac
 Xenobid Gel,med_naproxen
 Naprosyn Tablet,med_naproxen
 Naprosyn 10% Gel,med_naproxen
 Xenap 250 Tablet,med_naproxen
+Napaid 500 Tablet,med_naproxen
+Napon 500mg Tablet,med_naproxen
+Naprosyn SR Tablet,med_naproxen
+Cronta 250mg Tablet,med_naproxen
 Naproxen,med_naproxen
+Avilox Suspension,med_ciprofloxacin
 Cifran 100 Tablet,med_ciprofloxacin
 Cifran 250 Tablet,med_ciprofloxacin
 Cifran 500 Tablet,med_ciprofloxacin
 Cifran 750 Tablet,med_ciprofloxacin
+Ciplox 250 Tablet,med_ciprofloxacin
+Ciplox 500 Tablet,med_ciprofloxacin
+Ciplox 750 Tablet,med_ciprofloxacin
 Ciprofloxacin,med_ciprofloxacin
 L-Cin Syrup,med_levofloxacin
 Levox Tablet,med_levofloxacin
 Lumly Tablet,med_levofloxacin
 Voflo Tablet,med_levofloxacin
+Zolly Tablet,med_levofloxacin
+Arlevo Tablet,med_levofloxacin
+Leoxin Tablet,med_levofloxacin
+Levober 500mg,med_levofloxacin
 Levofloxacin,med_levofloxacin
 Dox Tablet,med_doxycycline
 Adox Tablet,med_doxycycline
 Doxy Tablet,med_doxycycline
 Andox Tablet,med_doxycycline
+Detab Tablet,med_doxycycline
+Doxx Capsule,med_doxycycline
+Doxol Capsule,med_doxycycline
+G Dox Capsule,med_doxycycline
 Doxycycline,med_doxycycline
 Metrogyl Gel,med_metronidazole
 Metrogyl ER Tablet,med_metronidazole
 Metrogyl Injection,med_metronidazole
 Metrogyl 200 Tablet,med_metronidazole
+Metrogyl 400 Tablet,med_metronidazole
+Metrogyl Suspension,med_metronidazole
+Metnizid Gel,med_metronidazole
+Topmetro Gel,med_metronidazole
 Metronidazole,med_metronidazole
 Ikon Gel,med_fluconazole
 Canex Gel,med_fluconazole
 Mucon Gel,med_fluconazole
 Flucos Gel,med_fluconazole
+Canfree Gel,med_fluconazole
+Clozole Gel,med_fluconazole
+Cona Tablet,med_fluconazole
+FZHH Tablet,med_fluconazole
 Fluconazole,med_fluconazole
 Itragel,med_itraconazole
 IT-Lab Gel,med_itraconazole
 Itocan Gel,med_itraconazole
 Itk Capsule,med_itraconazole
+Itracoe Gel,med_itraconazole
+Itranix Gel,med_itraconazole
+Itromed Gel,med_itraconazole
+Venzole Gel,med_itraconazole
 Itraconazole,med_itraconazole
 Clair Gel,med_clarithromycin
 Crixan Gel,med_clarithromycin
 Clarian Gel,med_clarithromycin
 Acnecure Gel,med_clarithromycin
+Acgel Nano Gel,med_clarithromycin
+Acnesol CL Gel,med_clarithromycin
+Biomycin Cream,med_clarithromycin
+Biomycin Syrup,med_clarithromycin
 Clarithromycin,med_clarithromycin
 LO 50 Tablet,med_losartan
 LTK 50 Tablet,med_losartan
 LTP 50 Tablet,med_losartan
 Loza H Tablet,med_losartan
+LO 25mg Tablet,med_losartan
+Losa 25 Tablet,med_losartan
+Losa 50 Tablet,med_losartan
+Losapil Tablet,med_losartan
 Losartan,med_losartan
 RL 5mg Tablet,med_ramipril
 Ramp 5 Tablet,med_ramipril
 Drram 5 Tablet,med_ramipril
 Dupin 5 Tablet,med_ramipril
+Emi 5mg Tablet,med_ramipril
+Ram 5mg Tablet,med_ramipril
+Rap 5mg Tablet,med_ramipril
+Rip 5mg Tablet,med_ramipril
 Ramipril,med_ramipril
 EL 5mg Tablet,med_enalapril
 Enam 5 Tablet,med_enalapril
 Enaped Tablet,med_enalapril
 Bql 5mg Tablet,med_enalapril
+EL 10mg Tablet,med_enalapril
+Ena 5mg Tablet,med_enalapril
+Enace 5 Tablet,med_enalapril
+Enam 10 Tablet,med_enalapril
 Enalapril,med_enalapril
 Acemin Tablet,med_lisinopril
 Es 5mg Tablet,med_lisinopril
 Fastril Tablet,med_lisinopril
 Lis 5mg Tablet,med_lisinopril
+Enzopril Tablet,med_lisinopril
+Es 2.5mg Tablet,med_lisinopril
+Hipril 5 Tablet,med_lisinopril
+Lipril 5 Tablet,med_lisinopril
 Lisinopril,med_lisinopril
 AT Tablet,med_atenolol
 AT 50mg Tablet,med_atenolol
 AT Beta Tablet,med_atenolol
 Aten 25 Tablet,med_atenolol
+Aten 50 Tablet,med_atenolol
+Aten 100 Tablet,med_atenolol
+Obeta 25 Tablet,med_atenolol
+Ten 50mg Tablet,med_atenolol
 Atenolol,med_atenolol
 PL 40 Tablet,med_propranolol
 Vilo 10 Tablet,med_propranolol
 Vilo 20 Tablet,med_propranolol
 Oslol 10 Tablet,med_propranolol
+Oslol 20 Tablet,med_propranolol
+Pop 20mg Tablet,med_propranolol
+Relax BB Tablet,med_propranolol
+Relax MB Tablet,med_propranolol
 Propranolol,med_propranolol
 Lasix Tablet,med_furosemide
 Lasix Injection,med_furosemide
 Lumifru Tablet,med_furosemide
 Cgfru 40mg Tablet,med_furosemide
+Frusenat Injection,med_furosemide
+Laxide 40mg Tablet,med_furosemide
+Frusenex 100 Tablet,med_furosemide
+Lasipen 40mg Tablet,med_furosemide
 Furosemide,med_furosemide
 Aldactone Tablet,med_spironolactone
 Spirix 50 Tablet,med_spironolactone
 Edeflow 50 Tablet,med_spironolactone
 Aldace 25mg Tablet,med_spironolactone
+Edeflow 100 Tablet,med_spironolactone
+Spirix 25mg Tablet,med_spironolactone
+Spironot 25 Tablet,med_spironolactone
+Spironot 50 Tablet,med_spironolactone
 Spironolactone,med_spironolactone
 Dizide Tablet,med_hydrochlorothiazide
 Hyros 25mg Tablet,med_hydrochlorothiazide
 Aquazide 25 Tablet,med_hydrochlorothiazide
 Bpzide 25mg Tablet,med_hydrochlorothiazide
+Hydronol 25 Tablet,med_hydrochlorothiazide
+Hyzide 25mg Tablet,med_hydrochlorothiazide
+Hydrazide 25 Tablet,med_hydrochlorothiazide
+Hydride 25mg Tablet,med_hydrochlorothiazide
 Hydrochlorothiazide,med_hydrochlorothiazide
 Lanoxin Syrup,med_digoxin
 Lanoxin Tablet,med_digoxin
 Digon Tablet,med_digoxin
 Dixin Tablet,med_digoxin
+Cardisip Syrup,med_digoxin
+Dixin 3mg Syrup,med_digoxin
+Caxin 0.25mg Tablet,med_digoxin
+Cardin 0.25mg Tablet,med_digoxin
 Digoxin,med_digoxin
 Art-X Tablet,med_amiodarone
 Cordarone Tablet,med_amiodarone
 Amedron 200 Tablet,med_amiodarone
 Amidone 100 Tablet,med_amiodarone
+Amidone 200 Tablet,med_amiodarone
+Amiodar 100 Tablet,med_amiodarone
+Amiodar 200 Tablet,med_amiodarone
+Amipace 100 Tablet,med_amiodarone
 Amiodarone,med_amiodarone
 Verap 40mg Tablet,med_verapamil
 Verap 80mg Tablet,med_verapamil
 Vpl 5mg Injection,med_verapamil
 Calaptin 40 Tablet,med_verapamil
+Calaptin 80 Tablet,med_verapamil
+Veramil 40mg Tablet,med_verapamil
+Veramil 80mg Tablet,med_verapamil
+Vpl 2.5mg Injection,med_verapamil
 Verapamil,med_verapamil
 Dilgel,med_diltiazem
 Cremagel,med_diltiazem
 Dilzem Gel,med_diltiazem
 Dzm 30 Tablet,med_diltiazem
+DZ 30mg Tablet,med_diltiazem
+DZ 60mg Tablet,med_diltiazem
+Dizy 10 Tablet,med_diltiazem
+Line SR Tablet,med_diltiazem
 Diltiazem,med_diltiazem
 GP 1 Tablet,med_glimepiride
 GP 2 Tablet,med_glimepiride
 GP 3 Tablet,med_glimepiride
 GP 4 Tablet,med_glimepiride
+G 1mg Tablet,med_glimepiride
+GLIM 1 Tablet,med_glimepiride
+GLIM 2 Tablet,med_glimepiride
+GP 0.5 Tablet,med_glimepiride
 Glimepiride,med_glimepiride
 PG 15 Tablet,med_pioglitazone
 Drpg 30 Tablet,med_pioglitazone
 GP 15mg Tablet,med_pioglitazone
 PG 15mg Tablet,med_pioglitazone
+Path 15 Tablet,med_pioglitazone
+Path 30 Tablet,med_pioglitazone
+Pioz 15 Tablet,med_pioglitazone
+Pioz 30 Tablet,med_pioglitazone
 Pioglitazone,med_pioglitazone
 Stig 50 Tablet,med_sitagliptin
 Sitabest Tablet,med_sitagliptin
 Stig 100 Tablet,med_sitagliptin
 Siglyn 50 Tablet,med_sitagliptin
+Siptin 50 Tablet,med_sitagliptin
+Sitara 50 Tablet,med_sitagliptin
+Sitatrack Tablet,med_sitagliptin
+Solvysita Tablet,med_sitagliptin
 Sitagliptin,med_sitagliptin
 Jubira 10,med_rosuvastatin
 R2 5 Tablet,med_rosuvastatin
 Akroz Tablet,med_rosuvastatin
 R2 10 Tablet,med_rosuvastatin
+R2 20 Tablet,med_rosuvastatin
+R2 40 Tablet,med_rosuvastatin
+Ivus 5 Tablet,med_rosuvastatin
+RV 5mg Tablet,med_rosuvastatin
 Rosuvastatin,med_rosuvastatin
 Sim 5mg Tablet,med_simvastatin
 SIN 10mg Tablet,med_simvastatin
 SIN 20mg Tablet,med_simvastatin
 Sim 10mg Tablet,med_simvastatin
+Stn 10mg Tablet,med_simvastatin
+Zosta 10 Tablet,med_simvastatin
+Simvo 5mg Tablet,med_simvastatin
+Biosim 5mg Tablet,med_simvastatin
 Simvastatin,med_simvastatin
 Dexsar Tablet,med_sertraline
 Sety 50 Tablet,med_sertraline
 Ibser 50 Tablet,med_sertraline
 Ocd 50mg Tablet,med_sertraline
+S R T 25 Tablet,med_sertraline
+Sen 50mg Tablet,med_sertraline
+Serta 25 Tablet,med_sertraline
+Serta 50 Tablet,med_sertraline
 Sertraline,med_sertraline
 Cool Drop,med_fluoxetine
 XS Capsule,med_fluoxetine
 F 20 Tablet,med_fluoxetine
 Bardep Tablet,med_fluoxetine
+Floxin Tablet,med_fluoxetine
+Fluden Tablet,med_fluoxetine
+Flxon Capsule,med_fluoxetine
+Fly 20 Tablet,med_fluoxetine
 Fluoxetine,med_fluoxetine
 Doloset Injection,med_tramadol
 Dolodol 50mg Capsule,med_tramadol
 Dolotrol 50mg Tablet,med_tramadol
 Dolotram 50mg Capsule,med_tramadol
+Dolohit 50mg Injection,med_tramadol
+Dolofort 50mg Injection,med_tramadol
+Dolosal 100mg Injection,med_tramadol
+Dolotram 50mg Injection,med_tramadol
 Tramadol,med_tramadol
 Aaram Tablet,med_alprazolam
 Zola D Tablet,med_alprazolam
 Pax 1mg Tablet,med_alprazolam
 Trika 1 Tablet,med_alprazolam
+Zam 1mg Tablet,med_alprazolam
+Zola DS Tablet,med_alprazolam
+Apex 1mg Tablet,med_alprazolam
+Apex 2mg Tablet,med_alprazolam
 Alprazolam,med_alprazolam
 Melzap Film,med_clonazepam
 Melopra Tablet,med_clonazepam
 ONA 0.5 Tablet,med_clonazepam
 ONA 1mg Tablet,med_clonazepam
+ONA 2mg Tablet,med_clonazepam
+Zee 1mg Tablet,med_clonazepam
+Zee 2mg Tablet,med_clonazepam
+CZap 2mg Tablet,med_clonazepam
 Clonazepam,med_clonazepam
 Get 1mg Tablet,med_lorazepam
 Larox 1 Tablet,med_lorazepam
 Larox 2 Tablet,med_lorazepam
 Lok 2mg Tablet,med_lorazepam
+Lorax 3 Tablet,med_lorazepam
+Lorazen Tablet,med_lorazepam
+Lored 2 Tablet,med_lorazepam
+Lorex 1 Tablet,med_lorazepam
 Lorazepam,med_lorazepam
 ZEN 200 Tablet,med_carbamazepine
 Zep 200mg Tablet,med_carbamazepine
 Biotol 200 Tablet,med_carbamazepine
 Carz 100mg Tablet,med_carbamazepine
+Carz 200mg Tablet,med_carbamazepine
+Epix 200mg Tablet,med_carbamazepine
+Evic 100mg Tablet,med_carbamazepine
+Evic 200mg Tablet,med_carbamazepine
 Carbamazepine,med_carbamazepine
 Epsolin 50mg,med_phenytoin
 Eptoin Tablet,med_phenytoin
 Epidium Tablet,med_phenytoin
 Epsotal Tablet,med_phenytoin
+Epsod Injection,med_phenytoin
+Eptoin 50 Tablet,med_phenytoin
+Eptoin Injection,med_phenytoin
+Soe 100mg Tablet,med_phenytoin
 Phenytoin,med_phenytoin
 Dologaba 300mg Tablet,med_gabapentin
 Gaba 100 Tablet,med_gabapentin
 Gaba 300 Tablet,med_gabapentin
 Gabatal Capsule,med_gabapentin
+Baga 100 Capsule,med_gabapentin
+Baga 300 Capsule,med_gabapentin
+R-Gab 100 Tablet,med_gabapentin
+R-Gab 300 Tablet,med_gabapentin
 Gabapentin,med_gabapentin
 A2D Capsule,med_pregabalin
 PG 50 Capsule,med_pregabalin
 Neurica Tablet,med_pregabalin
 PG 75mg Tablet,med_pregabalin
+Nova 75 Capsule,med_pregabalin
+Pgad Capsule SR,med_pregabalin
+Abalin-SR Tablet,med_pregabalin
+Maglin 75 Tablet,med_pregabalin
 Pregabalin,med_pregabalin
+Cetzine Syrup,med_cetirizine
+Okacet Tablet,med_cetirizine
+Cetzine Tablet,med_cetirizine
+Cetzine Oral Drops,med_cetirizine
+Avil NU 10mg Tablet,med_cetirizine
+Okacet AX 10mg Tablet,med_cetirizine
 Zin Syrup,med_cetirizine
 CTZ Tablet,med_cetirizine
-CZ 3 Syrup,med_cetirizine
-Czen Syrup,med_cetirizine
 Cetirizine,med_cetirizine
+Okacet-L Syrup,med_levocetirizine
+Okacet-L Tablet,med_levocetirizine
 LCZ Syrup,med_levocetirizine
 LMV Syrup,med_levocetirizine
 LCZ Tablet,med_levocetirizine
 Lcm Tablet,med_levocetirizine
+Ldoc Syrup,med_levocetirizine
+Leet Syrup,med_levocetirizine
 Levocetirizine,med_levocetirizine
 Allegra 120mg Tablet,med_fexofenadine
 Allegra 180mg Tablet,med_fexofenadine
 Allegratune 120 Tablet,med_fexofenadine
 Allegratune 180 Tablet,med_fexofenadine
+Allegra Suspension Raspberry & Vanilla,med_fexofenadine
+Fenixa Syrup,med_fexofenadine
+Kfexo Tablet,med_fexofenadine
+Lcfex Tablet,med_fexofenadine
 Fexofenadine,med_fexofenadine
 Montair 10 Tablet,med_montelukast
 Montair 4mg Chewable Tablet,med_montelukast
 Montair 5mg Chewable Tablet Strawberry,med_montelukast
 Montus Syrup,med_montelukast
+Xemon Tablet,med_montelukast
+Mk 5mg Tablet,med_montelukast
+Acemont Tablet,med_montelukast
+Gormont Tablet,med_montelukast
 Montelukast,med_montelukast
 SV Syrup,med_ondansetron
 Eden Syrup,med_ondansetron
 Emvon Drop,med_ondansetron
 Lxdan Drop,med_ondansetron
+Oink Syrup,med_ondansetron
+Omit Syrup,med_ondansetron
+Onan Syrup,med_ondansetron
+Onax Syrup,med_ondansetron
 Ondansetron,med_ondansetron
 Usal Syrup,med_salbutamol
 Vent Tablet,med_salbutamol
 Ilu 2mg Syrup,med_salbutamol
 Vanteez Syrup,med_salbutamol
+Asthalin Syrup,med_salbutamol
+Brethnol Syrup,med_salbutamol
+Sal 2mg Tablet,med_salbutamol
+Sal 4mg Tablet,med_salbutamol
 Salbutamol,med_salbutamol
 Budefast Oxipule,med_budesonide
 Budez CR Capsule,med_budesonide
 Budanour Respules,med_budesonide
 Budate Transpules,med_budesonide
+Budesine Respules,med_budesonide
+Rafacol Tablet CR,med_budesonide
+Budez OD Tablet ER,med_budesonide
+Budecort CR Capsule,med_budesonide
 Budesonide,med_budesonide
 Dolopred 1% Eye Drop,med_prednisolone
 Apred Drop,med_prednisolone
 P D N Drop,med_prednisolone
 Elpred Syrup,med_prednisolone
+Delsone Syrup,med_prednisolone
+Kidpred Syrup,med_prednisolone
+Xtrapred Drop,med_prednisolone
+Ceruclean Drop,med_prednisolone
 Prednisolone,med_prednisolone
 Dex E Powder,med_dexamethasone
 Dex Z Powder,med_dexamethasone
 D Sone Tablet,med_dexamethasone
 Dexona Tablet,med_dexamethasone
+Decakem Tablet,med_dexamethasone
+Dexomet Tablet,med_dexamethasone
+Lodex Eye Drop,med_dexamethasone
+Decadron Tablet,med_dexamethasone
 Dexamethasone,med_dexamethasone
 Zyloric Tablet,med_allopurinol
 Zyloric 300 Tablet,med_allopurinol
 Allgoric Tablet,med_allopurinol
 Oxyprim Capsule,med_allopurinol
+Zyle 100 Tablet,med_allopurinol
+Zyle 300 Tablet,med_allopurinol
+S-Purinol Tablet,med_allopurinol
+Zanopirol Tablet,med_allopurinol
 Allopurinol,med_allopurinol
 Colchiget Tablet,med_colchicine
 Zycolchin Tablet,med_colchicine
 Coljoy 0.5mg Tablet,med_colchicine
 Goutnil 0.5mg Tablet,med_colchicine
+Gountnil 0.5mg Tablet,med_colchicine
+Colochicine 0.5mg Tablet,med_colchicine
+Colchicindon 0.5mg Tablet,med_colchicine
 Colchicine,med_colchicine
 Trexjoy Gel,med_methotrexate
 Mext 5 Tablet,med_methotrexate
 Rextop 1% Gel,med_methotrexate
 Mext 10 Tablet,med_methotrexate
+Mext 15 Tablet,med_methotrexate
+Mtx 5mg Tablet,med_methotrexate
+Mtxe 10 Tablet,med_methotrexate
+Mtxe 15 Tablet,med_methotrexate
 Methotrexate,med_methotrexate
 Bigfun Jelly,med_sildenafil
 Ligga Tablet,med_sildenafil
 Vigore Spray,med_sildenafil
 PAH 20 Tablet,med_sildenafil
+Alivher Tablet,med_sildenafil
+Bryofil Tablet,med_sildenafil
+Feeltop Tablet,med_sildenafil
+H-Power Tablet,med_sildenafil
 Sildenafil,med_sildenafil
 Tamsuk Tablet,med_tamsulosin
 Tamfil Capsule,med_tamsulosin
 Tamosol Tablet,med_tamsulosin
 Tamzox Capsule,med_tamsulosin
+Urinice Tablet,med_tamsulosin
+Temsunol Tablet,med_tamsulosin
+Floapt Tablet SR,med_tamsulosin
+Sin 0.4mg Tablet,med_tamsulosin
 Tamsulosin,med_tamsulosin
 Lungfyl Tablet,med_theophylline
 X-Ant-SR Tablet,med_theophylline
 TR Phyllin Syrup,med_theophylline
 Tsr 400mg Tablet,med_theophylline
+Tglo 200mg Tablet,med_theophylline
+Duralyn Pead Syrup,med_theophylline
+Zvtho 400mg Tablet,med_theophylline
+Klon T 400mg Tablet,med_theophylline
 Theophylline,med_theophylline
 K-Lid Tablet,med_linezolid
 Linage Syrup,med_linezolid
 Linid Tablet,med_linezolid
 Lizok Tablet,med_linezolid
+Lzoid Tablet,med_linezolid
+Solid Tablet,med_linezolid
+Xolid Tablet,med_linezolid
+Lineca Tablet,med_linezolid
 Linezolid,med_linezolid
 CE 100mg Capsule,med_celecoxib
 CE 200mg Capsule,med_celecoxib
 Cobix 200 Capsule,med_celecoxib
 Coxib 90mg Tablet,med_celecoxib
+Zycel 100 Capsule,med_celecoxib
+Zycel 200 Capsule,med_celecoxib
+Celicx 200 Capsule,med_celecoxib
+Celkob 100 Capsule,med_celecoxib
 Celecoxib,med_celecoxib
 Tmel Tablet,med_meloxicam
 Lormed Tablet,med_meloxicam
 Melaret Cream,med_meloxicam
 Melonex Tablet,med_meloxicam
+Melo 15mg Tablet,med_meloxicam
+Artaz 15mg Tablet,med_meloxicam
+M-Cam 15mg Tablet,med_meloxicam
+Melo 7.5mg Tablet,med_meloxicam
 Meloxicam,med_meloxicam
 CoviQ Tablet,med_hydroxychloroquine
 Era-H Tablet,med_hydroxychloroquine
 Hikem Tablet,med_hydroxychloroquine
 Hqtor Tablet,med_hydroxychloroquine
+Axemal Tablet,med_hydroxychloroquine
+Dxq 300 Tablet,med_hydroxychloroquine
+H-Quine Tablet,med_hydroxychloroquine
+HQ-Flam Tablet,med_hydroxychloroquine
 Hydroxychloroquine,med_hydroxychloroquine
 Clovy Cream,med_acyclovir
 Herer Cream,med_acyclovir
 Acirax Cream,med_acyclovir
 Acivir Cream,med_acyclovir
+Bivir Tablet,med_acyclovir
+Zoster Cream,med_acyclovir
+Eclovir Cream,med_acyclovir
+Setuvir Cream,med_acyclovir
 Acyclovir,med_acyclovir
+Rantac R Tablet,med_rabeprazole
+Rantac PP 20mg Tablet,med_rabeprazole
 Rbp Tablet,med_rabeprazole
 Drd Capsule,med_rabeprazole
 Rcut Tablet,med_rabeprazole
 Drego Tablet,med_rabeprazole
+Eerab Tablet,med_rabeprazole
+Ekroz Tablet,med_rabeprazole
 Rabeprazole,med_rabeprazole
 Esys Tablet,med_esomeprazole
 Zosa Tablet,med_esomeprazole
 Maies Tablet,med_esomeprazole
 Esmofy Tablet,med_esomeprazole
+Esobiz Tablet,med_esomeprazole
+Esocip Tablet,med_esomeprazole
+Esonil Tablet,med_esomeprazole
+Esoroz Tablet,med_esomeprazole
 Esomeprazole,med_esomeprazole
 LP Capsule,med_lansoprazole
 Lpz Capsule,med_lansoprazole
 LAN 15 Capsule,med_lansoprazole
 LAN 30 Capsule,med_lansoprazole
+Anz 30mg Capsule,med_lansoprazole
+Lansocap Capsule,med_lansoprazole
+Lap 30mg Capsule,med_lansoprazole
+Lee 30mg Capsule,med_lansoprazole
 Lansoprazole,med_lansoprazole
 Femo Tablet,med_famotidine
 Famtac Soflet,med_famotidine
 FM 20mg Tablet,med_famotidine
 FM 40mg Tablet,med_famotidine
+Facid 20 Tablet,med_famotidine
+Facid 40 Tablet,med_famotidine
+Facid-AC Tablet,med_famotidine
+Fam 20mg Tablet,med_famotidine
 Famotidine,med_famotidine
 PH-Bar,med_ketoconazole
 K20 Soap,med_ketoconazole
 KZ Cream,med_ketoconazole
 Kcz Soap,med_ketoconazole
+Cona Soap,med_ketoconazole
+IZ K Soap,med_ketoconazole
+K20 Cream,med_ketoconazole
+KZ Lotion,med_ketoconazole
 Ketoconazole,med_ketoconazole
 R-Cin Capsule,med_rifampicin
 RF 150mg Tablet,med_rifampicin
 RF 300mg Tablet,med_rifampicin
 RF 450mg Tablet,med_rifampicin
+Rimactane Syrup,med_rifampicin
+Exact Kid Tablet,med_rifampicin
+R-Cin Suspension,med_rifampicin
+Car 450mg Capsule,med_rifampicin
 Rifampicin,med_rifampicin
 Abura Tablet,med_abiraterone_acetate
 Abirat Tablet,med_abiraterone_acetate
 Abitra Tablet,med_abiraterone_acetate
 Abstet Tablet,med_abiraterone_acetate
+Ahabir Tablet,med_abiraterone_acetate
+Celbira Tablet,med_abiraterone_acetate
+Abiracure Tablet,med_abiraterone_acetate
+Abitate U Tablet,med_abiraterone_acetate
 Abiraterone Acetate,med_abiraterone_acetate
 AC Z Tablet,med_acarbose
 AC 25mg Tablet,med_acarbose
 AC 50mg Tablet,med_acarbose
 Glucar 25 Tablet,med_acarbose
+Recarb 50 Tablet,med_acarbose
+AC Bose 25 Tablet,med_acarbose
+Acarb 25mg Tablet,med_acarbose
+Acarb 50mg Tablet,med_acarbose
 Acarbose,med_acarbose
 Dolowin Gel,med_aceclofenac
 Dolowin Tablet,med_aceclofenac
 Dolowin-SR Tablet,med_aceclofenac
 Dolour 100mg Tablet,med_aceclofenac
+Dolokind - SR Tablet,med_aceclofenac
+Dolobest 100mg Tablet,med_aceclofenac
+Dolochek 100mg Tablet,med_aceclofenac
+Dolokind 100mg Tablet,med_aceclofenac
 Aceclofenac,med_aceclofenac
 Efetil Tablet,med_acetylcysteine
 Nacfil Tablet,med_acetylcysteine
 Ovanac Tablet,med_acetylcysteine
 Pronac Tablet,med_acetylcysteine
+Vesnac Tablet,med_acetylcysteine
+Acytine Tablet,med_acetylcysteine
+Mucofit Tablet,med_acetylcysteine
+Mucomix Tablet,med_acetylcysteine
 Acetylcysteine,med_acetylcysteine
 End Syrup,med_albendazole
 Vol Syrup,med_albendazole
 Aben Syrup,med_albendazole
 Alby Syrup,med_albendazole
+End Tablet,med_albendazole
+Zend Syrup,med_albendazole
+Aben Tablet,med_albendazole
+Abzol Syrup,med_albendazole
 Albendazole,med_albendazole
 Alketo Tablet,med_alpha_ketoanalogue
 Esketo Tablet,med_alpha_ketoanalogue
 Koglok Tablet,med_alpha_ketoanalogue
 Alfaket Tablet,med_alpha_ketoanalogue
+Alfakit Tablet,med_alpha_ketoanalogue
+Alfalog Tablet,med_alpha_ketoanalogue
+Aplazar Tablet,med_alpha_ketoanalogue
+Henalog Tablet,med_alpha_ketoanalogue
 Alpha Ketoanalogue,med_alpha_ketoanalogue
 Moximica 100mg Injection,med_amikacin
 Moximica 250mg Injection,med_amikacin
 Moximica 500mg Injection,med_amikacin
 Amess Eye Drop,med_amikacin
+D Cin Eye Drop,med_amikacin
+Amcon Injection,med_amikacin
+Amicon Eye Drop,med_amikacin
+Amilab Eye Drop,med_amikacin
 Amikacin,med_amikacin
 Amalt 50 Tablet,med_amisulpride
 Amide 25 Tablet,med_amisulpride
 Amis 400 Tablet,med_amisulpride
 Amp 50mg Tablet,med_amisulpride
+Amazeo 50 Tablet,med_amisulpride
+Amcalm 50 Tablet,med_amisulpride
+Ameo 50mg Tablet,med_amisulpride
+Amide 100 Tablet,med_amisulpride
 Amisulpride,med_amisulpride
 AT 10 Tablet,med_amitriptyline
 Trine Tablet,med_amitriptyline
 Amitone Syrup,med_amitriptyline
 Depout Tablet,med_amitriptyline
+Atril 5 Tablet,med_amitriptyline
+Tripoxy Tablet,med_amitriptyline
+Tryc 25 Tablet,med_amitriptyline
+Aldep 10 Tablet,med_amitriptyline
 Amitriptyline,med_amitriptyline
 Ampi Syrup,med_ampicillin
 Gercillin Syrup,med_ampicillin
 Ampian Kid Tablet,med_ampicillin
 Sam AT 5mg Tablet,med_ampicillin
+Sypen 125mg Syrup,med_ampicillin
+Ampi 250mg Capsule,med_ampicillin
+Ampiz 125mg Tablet,med_ampicillin
+ZCIL 250MG CAPSULE,med_ampicillin
 Ampicillin,med_ampicillin
 Qubol Tablet,med_anastrozole
 Adnast Tablet,med_anastrozole
 Anacan Tablet,med_anastrozole
 Anaday Tablet,med_anastrozole
+Aritoz Tablet,med_anastrozole
+Elinal Tablet,med_anastrozole
+Anatero Tablet,med_anastrozole
+Aromita Tablet,med_anastrozole
 Anastrozole,med_anastrozole
 Apz 10 Tablet,med_aripiprazole
 Apz 2mg Tablet,med_aripiprazole
 Apz 5mg Tablet,med_aripiprazole
 Aricalm Tablet,med_aripiprazole
+Arzu 10 Tablet,med_aripiprazole
+Arzu 15 Tablet,med_aripiprazole
+Arzu 30 Tablet,med_aripiprazole
+Apz 15mg Tablet,med_aripiprazole
 Aripiprazole,med_aripiprazole
 Atom 25mg Tablet,med_atomoxetine
 Atomox 10 Tablet,med_atomoxetine
 Atonext 10 Tablet,med_atomoxetine
 Atonext 18 Tablet,med_atomoxetine
+Atonext 25 Tablet,med_atomoxetine
+Atonext 40 Tablet,med_atomoxetine
+Atokem 10mg Tablet,med_atomoxetine
+Atokem 25mg Tablet,med_atomoxetine
 Atomoxetine,med_atomoxetine
 Atro Eye Drop,med_atropine
 Opta Eye Drop,med_atropine
 Atro Injection,med_atropine
 Atrop Eye Drop,med_atropine
+Topin Eye Drop,med_atropine
+Ataron Eye Drop,med_atropine
+Atpine Eye Drop,med_atropine
+Kidtro Eye Drop,med_atropine
 Atropine,med_atropine
 AZR Tablet,med_azathioprine
 Azin Tablet,med_azathioprine
 Imuza Tablet,med_azathioprine
 ATZ 50 Tablet,med_azathioprine
+Aretha Tablet,med_azathioprine
+Azanol Tablet,med_azathioprine
+Azawan Tablet,med_azathioprine
+Azoran Tablet,med_azathioprine
 Azathioprine,med_azathioprine
 Abel 40 Tablet,med_azilsartan_medoxomil
 Abel 80 Tablet,med_azilsartan_medoxomil
 Asar 40 Tablet,med_azilsartan_medoxomil
 Asar 80 Tablet,med_azilsartan_medoxomil
+Alwiz 40 Tablet,med_azilsartan_medoxomil
+Ilsar 40 Tablet,med_azilsartan_medoxomil
+Ilsar 80 Tablet,med_azilsartan_medoxomil
+Azilma 40 Tablet,med_azilsartan_medoxomil
 Azilsartan Medoxomil,med_azilsartan_medoxomil
 Namy Injection,med_aztreonam
 Ztokem Injection,med_aztreonam
 Azom 1gm Injection,med_aztreonam
 Aztre 1gm Injection,med_aztreonam
+Cromobact Injection,med_aztreonam
+Frixa 1gm Injection,med_aztreonam
+Anum 100mg Injection,med_aztreonam
+Azenam 1gm Injection,med_aztreonam
 Aztreonam,med_aztreonam
 Bizlo Tablet,med_baclofen
 Bacfen Tablet,med_baclofen
 Liofen Liquid,med_baclofen
 Lycebac Tablet,med_baclofen
+Bac 10mg Tablet,med_baclofen
+Bacfen 5 Tablet,med_baclofen
+Back 5mg Tablet,med_baclofen
+Liofen 5 Tablet,med_baclofen
 Baclofen,med_baclofen
 Abenz Gel,med_benzoyl_peroxide
 Aczest Gel,med_benzoyl_peroxide
 A Sol 5 Gel,med_benzoyl_peroxide
 Bpx 2.5 Gel,med_benzoyl_peroxide
+Zylo AC Gel,med_benzoyl_peroxide
+Benzonix Gel,med_benzoyl_peroxide
+Acbenz 5% Gel,med_benzoyl_peroxide
+Acnox 2.5 Gel,med_benzoyl_peroxide
 Benzoyl Peroxide,med_benzoyl_peroxide
 Betagel,med_betamethasone
 Besol Tablet,med_betamethasone
 Betzee Cream,med_betamethasone
 Grobet Cream,med_betamethasone
+Zobet Tablet,med_betamethasone
+Azonate Cream,med_betamethasone
+Ben Injection,med_betamethasone
+Betnof Tablet,med_betamethasone
 Betamethasone,med_betamethasone
 Cadrol Tablet,med_bisoprolol
 Bicy 5mg Tablet,med_bisoprolol
 Concor 5 Tablet,med_bisoprolol
 Corbis 5 Tablet,med_bisoprolol
+Besicor 5 Tablet,med_bisoprolol
+Bisbloc 5 Tablet,med_bisoprolol
+Bisodix 5 Tablet,med_bisoprolol
+Bisomax 5 Tablet,med_bisoprolol
 Bisoprolol,med_bisoprolol
 Neomib Injection,med_bortezomib
 Bortero Injection,med_bortezomib
 MyZomib Injection,med_bortezomib
 Bortirel Injection,med_bortezomib
+M-Prib 2 Injection,med_bortezomib
+Mylosome Injection,med_bortezomib
+Bortecine Injection,med_bortezomib
+Bortrac 2 Injection,med_bortezomib
 Bortezomib,med_bortezomib
 Briv Syrup,med_brivaracetam
 Briv Injection,med_brivaracetam
 Bricet Injection,med_brivaracetam
 Brinda 50 Tablet,med_brivaracetam
+Britam 50 Tablet,med_brivaracetam
+Briv 25mg Tablet,med_brivaracetam
+Briv 50mg Tablet,med_brivaracetam
+Brivup 50 Tablet,med_brivaracetam
 Brivaracetam,med_brivaracetam
 BFN Eye Drop,med_bromfenac
 BMC Eye Drop,med_bromfenac
 Brom Eye Drop,med_bromfenac
 Brag Eye Drops,med_bromfenac
+Bromf Eye Drop,med_bromfenac
+Eynac Eye Drop,med_bromfenac
+Zbrom Eye Drop,med_bromfenac
+Bromza Eye Drop,med_bromfenac
 Bromfenac,med_bromfenac
 Osil Capsule,med_calcium_dobesilate
 Dovas Capsule,med_calcium_dobesilate
 Acaldo Capsule,med_calcium_dobesilate
 Caldob Capsule,med_calcium_dobesilate
+Dobest Capsule,med_calcium_dobesilate
+Varido Capsule,med_calcium_dobesilate
+Alvitral Tablet,med_calcium_dobesilate
+Dobecal Capsule,med_calcium_dobesilate
 Calcium Dobesilate,med_calcium_dobesilate
 Capivo Tablet,med_capecitabine
 Caposib Tablet,med_capecitabine
 Capxcel Tablet,med_capecitabine
 Citabin Tablet,med_capecitabine
+Capcel 500 Tablet,med_capecitabine
+Capoda 500 Tablet,med_capecitabine
+Cacit 500mg Tablet,med_capecitabine
+Capad 500mg Tablet,med_capecitabine
 Capecitabine,med_capecitabine
 Carb-DNA Injection,med_carboplatin
 Womastin Injection,med_carboplatin
 Alcarb 450 Injection,med_carboplatin
 Caboo 150mg Injection,med_carboplatin
+Caboo 450mg Injection,med_carboplatin
+Innocar 150 Injection,med_carboplatin
+Unicarb 150 Injection,med_carboplatin
+Unicarb 450 Injection,med_carboplatin
 Carboplatin,med_carboplatin
 CCS Gel,med_carboxymethylcellulose
 Misty Gel,med_carboxymethylcellulose
 Eyemac Gel,med_carboxymethylcellulose
 Tear Drops,med_carboxymethylcellulose
+Aquaray Gel,med_carboxymethylcellulose
+Arotear Gel,med_carboxymethylcellulose
+Nimoist Gel,med_carboxymethylcellulose
+Re Tear Gel,med_carboxymethylcellulose
 Carboxymethylcellulose,med_carboxymethylcellulose
 Carca 25 Tablet,med_carvedilol
 Carvaril Tablet,med_carvedilol
 Kar 6.25 Tablet,med_carvedilol
 Carloc 25 Tablet,med_carvedilol
+Cave 12.5 Tablet,med_carvedilol
+Carca 12.5 Tablet,med_carvedilol
+Carca 6.25 Tablet,med_carvedilol
+Carvipress Tablet,med_carvedilol
 Carvedilol,med_carvedilol
 Casjol 50 Injection,med_caspofungin
 Caspledge Injection,med_caspofungin
 Asponet 50 Injection,med_caspofungin
 Asponet 70 Injection,med_caspofungin
+Cagin 50mg Injection,med_caspofungin
+Canducid 50 Injection,med_caspofungin
+Bdcaspo 70mg Injection,med_caspofungin
+Brufungin 50 Injection,med_caspofungin
 Caspofungin,med_caspofungin
 Krc Tablet,med_cefaclor
 Colors Syrup,med_cefaclor
 Kefmax Syrup,med_cefaclor
 Bioclor Syrup,med_cefaclor
+Sarclor Syrup,med_cefaclor
+Distaclor Drop,med_cefaclor
+Qfac 125mg Syrup,med_cefaclor
+Alclor Suspension,med_cefaclor
 Cefaclor,med_cefaclor
 Acer Syrup,med_cefadroxil
 Lacef Drop,med_cefadroxil
 Lixy Syrup,med_cefadroxil
 Cepad Syrup,med_cefadroxil
+B Dril Syrup,med_cefadroxil
+Bidrox Syrup,med_cefadroxil
+Drocef Syrup,med_cefadroxil
+Droxan Syrup,med_cefadroxil
 Cefadroxil,med_cefadroxil
 Sefdin Capsule,med_cefdinir
 Cefrine Capsule,med_cefdinir
 T-Nir Dry Syrup,med_cefdinir
 Zinir Dry Syrup,med_cefdinir
+Nornia Dry Syrup,med_cefdinir
+Sefdin Dry Syrup,med_cefdinir
+Sefnir 300 Tablet,med_cefdinir
+Aldinir Suspension,med_cefdinir
 Cefdinir,med_cefdinir
 Drapime Injection,med_cefepime
 Pozineg Injection,med_cefepime
 Volpime Injection,med_cefepime
 Monopime Injection,med_cefepime
+Pime 1gm Injection,med_cefepime
+Scud 1gm Injection,med_cefepime
+Sefepime Injection,med_cefepime
+Calpime 1 Injection,med_cefepime
 Cefepime,med_cefepime
 CXM Syrup,med_cefixime
 Zifi Drop,med_cefixime
 Ceffo Drop,med_cefixime
 Gfix Syrup,med_cefixime
+Mifi Syrup,med_cefixime
+Ocix Syrup,med_cefixime
+Abixim Drop,med_cefixime
+Cefix Syrup,med_cefixime
 Cefixime,med_cefixime
 CT L 5mg Tablet,med_cefotaxime
 Natocef Injection,med_cefotaxime
 Tox 1gm Injection,med_cefotaxime
 Cifa 1gm Injection,med_cefotaxime
+Zecef 250mg Tablet,med_cefotaxime
+Antax 1gm Injection,med_cefotaxime
+C Tax 1gm Injection,med_cefotaxime
+Ceftal 250mg Tablet,med_cefotaxime
 Cefotaxime,med_cefotaxime
 Moxime Syrup,med_cefpodoxime_proxetil
 Moxime 200mg Tablet,med_cefpodoxime_proxetil
 Moxime 100mg Tablet DT,med_cefpodoxime_proxetil
 Acef Syrup,med_cefpodoxime_proxetil
+Nip Tablet,med_cefpodoxime_proxetil
+C Dox Syrup,med_cefpodoxime_proxetil
+Cepo Tablet,med_cefpodoxime_proxetil
+Gudcef Drop,med_cefpodoxime_proxetil
 Cefpodoxime Proxetil,med_cefpodoxime_proxetil
 Afta Injection,med_ceftazidime
 Cefom Injection,med_ceftazidime
 Cetro Injection,med_ceftazidime
 Lyzid Injection,med_ceftazidime
+Duowin Injection,med_ceftazidime
+Texdim Injection,med_ceftazidime
+Cefneda Injection,med_ceftazidime
+Zidceft Injection,med_ceftazidime
 Ceftazidime,med_ceftazidime
 Xtra Injection,med_ceftriaxone
 Amsef Injection,med_ceftriaxone
 Ifron Injection,med_ceftriaxone
 Tecef Injection,med_ceftriaxone
+Zxone Injection,med_ceftriaxone
+Acocef Injection,med_ceftriaxone
+Amecef Injection,med_ceftriaxone
+Arazex Injection,med_ceftriaxone
 Ceftriaxone,med_ceftriaxone
 Moxitil 250mg Tablet,med_cefuroxime
 Moxitil 500mg Tablet,med_cefuroxime
 Ultum Syrup,med_cefuroxime
 Croxim Syrup,med_cefuroxime
+Gaxim Tablet,med_cefuroxime
+Suncef Syrup,med_cefuroxime
+Britum Tablet,med_cefuroxime
+Cefamy Tablet,med_cefuroxime
 Cefuroxime,med_cefuroxime
 Corel Tablet,med_chlordiazepoxide
 Cax 25mg Tablet,med_chlordiazepoxide
 Czep 10mg Tablet,med_chlordiazepoxide
 Lirium 10 Tablet,med_chlordiazepoxide
+Xide 10mg Tablet,med_chlordiazepoxide
+Xide 25mg Tablet,med_chlordiazepoxide
+Anxon 10mg Tablet,med_chlordiazepoxide
+Anxon 25mg Tablet,med_chlordiazepoxide
 Chlordiazepoxide,med_chlordiazepoxide
 Elugel,med_chlorhexidine_gluconate
 Aroma Soap,med_chlorhexidine_gluconate
 Skeen Soap,med_chlorhexidine_gluconate
 Clodin Soap,med_chlorhexidine_gluconate
+Rexidin Gel,med_chlorhexidine_gluconate
+Umbcord Gel,med_chlorhexidine_gluconate
+Augmexin Gel,med_chlorhexidine_gluconate
+Skinn-C Soap,med_chlorhexidine_gluconate
 Chlorhexidine Gluconate,med_chlorhexidine_gluconate
 Falcin Syrup,med_chloroquine
 Leoquin Drop,med_chloroquine
 Babyquin Drop,med_chloroquine
 Maligon Syrup,med_chloroquine
+Tosquin Syrup,med_chloroquine
+Monoquin Tablet,med_chloroquine
+Resochin Tablet,med_chloroquine
+Vosoquine Syrup,med_chloroquine
 Chloroquine,med_chloroquine
 CPZ 25 Tablet,med_chlorpromazine
 CPZ 50 Tablet,med_chlorpromazine
 CPZ 100 Tablet,med_chlorpromazine
 CPZ 10mg Tablet,med_chlorpromazine
+CPZ 200mg Tablet,med_chlorpromazine
+Ostil 5mg Tablet,med_chlorpromazine
+Ostil 50mg Tablet,med_chlorpromazine
+Prom 100mg Tablet,med_chlorpromazine
 Chlorpromazine,med_chlorpromazine
 CTD 12.5 Tablet,med_chlorthalidone
 CTD 6.25 Tablet,med_chlorthalidone
 CT-Don 12.5 Tablet,med_chlorthalidone
 Chlorix 12.5 Tablet,med_chlorthalidone
+Chlorix 6.25 Tablet,med_chlorthalidone
+Ctjoy 12.5mg Tablet,med_chlorthalidone
+Ctjoy 6.25mg Tablet,med_chlorthalidone
+Chlorfid 12.5 Tablet,med_chlorthalidone
 Chlorthalidone,med_chlorthalidone
 Iflo Eye Drop,med_ciclosporin
 Nano Eye Drop,med_ciclosporin
 Ecomune Eye Drop,med_ciclosporin
 Mitears Eye Drop,med_ciclosporin
+Vaktear Eye Drop,med_ciclosporin
+Nucsa 50mg Tablet,med_ciclosporin
+Psorid 25 Capsule,med_ciclosporin
+Psorid 50 Capsule,med_ciclosporin
 Ciclosporin,med_ciclosporin
 Pletoz 50 Tablet,med_cilostazol
 Stiloz 50 Tablet,med_cilostazol
 Stozic 50 Tablet,med_cilostazol
 Zilast 50 Tablet,med_cilostazol
+Cilodoc 50 Tablet,med_cilostazol
+Cilzo 50mg Tablet,med_cilostazol
+Kilosta 50 Tablet,med_cilostazol
+Pletoz 100 Tablet,med_cilostazol
 Cilostazol,med_cilostazol
 Mahapram Tablet,med_citalopram
 Cita 10mg Tablet,med_citalopram
 Cita 20mg Tablet,med_citalopram
 Cita 40mg Tablet,med_citalopram
+Olarc 5mg Tablet,med_citalopram
+C Pram 5mg Tablet,med_citalopram
+Citopam 20 Tablet,med_citalopram
+Citox 20mg Tablet,med_citalopram
 Citalopram,med_citalopram
 Acnegel,med_clindamycin
 Akni Gel,med_clindamycin
 Clid Gel,med_clindamycin
 Clim Gel,med_clindamycin
+Acrub Gel,med_clindamycin
+Clive Gel,med_clindamycin
+Aclind Gel,med_clindamycin
+Acne C Gel,med_clindamycin
 Clindamycin,med_clindamycin
 Alsium Tablet,med_clobazam
 Klob 5 Tablet,med_clobazam
 CLB 5mg Tablet,med_clobazam
 Cloba 5 Tablet,med_clobazam
+Clobe 5 Tablet,med_clobazam
+Klob 10 Tablet,med_clobazam
+Zac 5mg Tablet,med_clobazam
+Zelip 5 Tablet,med_clobazam
 Clobazam,med_clobazam
 Clos Cream,med_clobetasol
 Eclo Cream,med_clobetasol
 Obet Cream,med_clobetasol
 Clo B Cream,med_clobetasol
+Clop Lotion,med_clobetasol
+Corsa Cream,med_clobetasol
+Cortaz Foam,med_clobetasol
+Cvate Cream,med_clobetasol
 Clobetasol,med_clobetasol
 Fertyl Tablet,med_clomiphene
 Affinus Tablet,med_clomiphene
 Ovofert Tablet,med_clomiphene
 Siphene Tablet,med_clomiphene
+Clome 50 Tablet,med_clomiphene
+Fertivib Tablet,med_clomiphene
+Fertyl-M Tablet,med_clomiphene
+Rejun 50 Tablet,med_clomiphene
 Clomiphene,med_clomiphene
 Clonil 50 Tablet,med_clomipramine
 Clora 25mg Tablet,med_clomipramine
 Clora 50mg Tablet,med_clomipramine
 Ecmin 25mg Tablet,med_clomipramine
+Ecmin 50mg Tablet,med_clomipramine
+Lodep 25mg Tablet,med_clomipramine
+Lodep 50mg Tablet,med_clomipramine
+Mario 25mg Tablet,med_clomipramine
 Clomipramine,med_clomipramine
 Fungi Drop,med_clotrimazole
 Taf Powder,med_clotrimazole
 Canpex Soap,med_clotrimazole
 Cazol Cream,med_clotrimazole
+Czson Cream,med_clotrimazole
+Duco-F Soap,med_clotrimazole
+Kotra Cream,med_clotrimazole
+Leezole Gel,med_clotrimazole
 Clotrimazole,med_clotrimazole
 Pyne 25mg Tablet,med_clozapine
 Pyne 50mg Tablet,med_clozapine
 Catedix 25 Tablet,med_clozapine
 Catedix 50 Tablet,med_clozapine
+Cipin 25mg Tablet,med_clozapine
+Cipin 50mg Tablet,med_clozapine
+Cloza 25mg Tablet,med_clozapine
+Cloza 50mg Tablet,med_clozapine
 Clozapine,med_clozapine
 Tough Injection,med_colistimethate_sodium
 Hopstin Injection,med_colistimethate_sodium
 Biomyxib Injection,med_colistimethate_sodium
 Colimeth Injection,med_colistimethate_sodium
+Colistin Injection,med_colistimethate_sodium
+Polyxx E Injection,med_colistimethate_sodium
+Colicease Injection,med_colistimethate_sodium
+Colihar 2 Injection,med_colistimethate_sodium
 Colistimethate Sodium,med_colistimethate_sodium
 Colistop DS Syrup,med_colistin_sulphate
 GD Safe Dry Syrup,med_colistin_sulphate
 Colirest Dry Syrup,med_colistin_sulphate
 nu-Vycin Dry Syrup,med_colistin_sulphate
+Colifate Suspension,med_colistin_sulphate
+Colisig 1 Injection,med_colistin_sulphate
+Costar-DS Dry Syrup,med_colistin_sulphate
+Curest 12.5mg Syrup,med_colistin_sulphate
 Colistin Sulphate,med_colistin_sulphate
 Adcyclo Tablet,med_cyclophosphamide
 Bdcyclo Tablet,med_cyclophosphamide
 Endoxan Tablet,med_cyclophosphamide
 Cysmide 50mg Tablet,med_cyclophosphamide
+Phosmid 50mg Tablet,med_cyclophosphamide
+Cyclomet 50mg Tablet,med_cyclophosphamide
+Cycloxan 50mg Tablet,med_cyclophosphamide
+Eldamide 50mg Tablet,med_cyclophosphamide
 Cyclophosphamide,med_cyclophosphamide
 Cts Syrup,med_cyproheptadine
 Pcl Syrup,med_cyproheptadine
 Tas Tablet,med_cyproheptadine
 Actin Syrup,med_cyproheptadine
+Apetin Drop,med_cyproheptadine
+Apewin Drop,med_cyproheptadine
+App L Syrup,med_cyproheptadine
+Aptan Syrup,med_cyproheptadine
 Cyproheptadine,med_cyproheptadine
 Dabicoast Capsule,med_dabigatran_etexilate
 Dbgron 75 Capsule,med_dabigatran_etexilate
 Dabigat 75 Capsule,med_dabigatran_etexilate
 Dbgron 110 Capsule,med_dabigatran_etexilate
+Dbgron 150 Capsule,med_dabigatran_etexilate
+Bigatra 75mg Tablet,med_dabigatran_etexilate
+Dabifib 110 Capsule,med_dabigatran_etexilate
+Dabifib 150 Capsule,med_dabigatran_etexilate
 Dabigatran Etexilate,med_dabigatran_etexilate
 DNZ 100 Capsule,med_danazol
 DNZ 200 Capsule,med_danazol
 Dano 50mg Tablet,med_danazol
 Daynic 50 Capsule,med_danazol
+Benzol 50mg Tablet,med_danazol
+Danogen 50 Capsule,med_danazol
+Daynic 100 Capsule,med_danazol
+Daynic 200 Capsule,med_danazol
 Danazol,med_danazol
 Dapy 5 Tablet,med_dapagliflozin
 Omra 5 Tablet,med_dapagliflozin
 Dapamor Tablet,med_dapagliflozin
 Daplo 5 Tablet,med_dapagliflozin
+Dapy 10 Tablet,med_dapagliflozin
+Dgson 5 Tablet,med_dapagliflozin
+Dpo 5mg Tablet,med_dapagliflozin
+Eldaz 5 Tablet,med_dapagliflozin
 Dapagliflozin,med_dapagliflozin
 Cresp 25 Injection,med_darbepoetin_alfa
 Cresp 40 Injection,med_darbepoetin_alfa
 Darberel Injection,med_darbepoetin_alfa
 Darbitop Injection,med_darbepoetin_alfa
+Cresp 100 Injection,med_darbepoetin_alfa
+Cresp 500 Injection,med_darbepoetin_alfa
+Dargen 25 Injection,med_darbepoetin_alfa
+Dargen 40 Injection,med_darbepoetin_alfa
 Darbepoetin Alfa,med_darbepoetin_alfa
 Dezo Syrup,med_deflazacort
 DX 6 Tablet,med_deflazacort
 Flazo Syrup,med_deflazacort
 DFA 6 Tablet,med_deflazacort
+DLR 6 Tablet,med_deflazacort
+Dcort Tablet,med_deflazacort
+Defog Tablet,med_deflazacort
+Defort Syrup,med_deflazacort
 Deflazacort,med_deflazacort
 ILor Tablet,med_desloratadine
 Winal Tablet,med_desloratadine
 Abides Tablet,med_desloratadine
 Alexza Tablet,med_desloratadine
+Deslor Tablet,med_desloratadine
+Deslov Tablet,med_desloratadine
+Desnil Tablet,med_desloratadine
+Dezdin Tablet,med_desloratadine
 Desloratadine,med_desloratadine
 Dfax 25mg Tablet,med_desvenlafaxine
 Dtxt 25mg Tablet,med_desvenlafaxine
 Dtxt 50mg Tablet,med_desvenlafaxine
 MDD XR 25 Tablet,med_desvenlafaxine
+MDD XR 50 Tablet,med_desvenlafaxine
+Dfax 50 Tablet ER,med_desvenlafaxine
+Dtxt 100mg Tablet,med_desvenlafaxine
+MDD XR 100 Tablet,med_desvenlafaxine
 Desvenlafaxine,med_desvenlafaxine
 Dpm Tablet,med_diazepam
 Dpm Injection,med_diazepam
 Sedose Tablet,med_diazepam
 Dpm 5mg Tablet,med_diazepam
+Peptica Tablet,med_diazepam
+Dize 5mg Tablet,med_diazepam
+Dizep Injection,med_diazepam
+Dizox 10 Tablet,med_diazepam
 Diazepam,med_diazepam
 Alkal Syrup,med_disodium_hydrogen_citrate
 Altos Syrup,med_disodium_hydrogen_citrate
 Hytra Syrup,med_disodium_hydrogen_citrate
 Alka C Syrup,med_disodium_hydrogen_citrate
+Alkel Liquid,med_disodium_hydrogen_citrate
+Alykon Syrup,med_disodium_hydrogen_citrate
+Arisol Syrup,med_disodium_hydrogen_citrate
+Catsol Syrup,med_disodium_hydrogen_citrate
 Disodium Hydrogen Citrate,med_disodium_hydrogen_citrate
 Disfit Tablet,med_disulfiram
 Dizone Tablet,med_disulfiram
 Esperal Tablet,med_disulfiram
 Cronosab Tablet,med_disulfiram
+Quit 250 Tablet,med_disulfiram
+Quit 500 Tablet,med_disulfiram
+Dsf 250mg Tablet,med_disulfiram
+Disfit 500 Tablet,med_disulfiram
 Disulfiram,med_disulfiram
 Alporate Syrup,med_divalproex
 Bypol 250 Tablet,med_divalproex
 Divaa 250 Tablet,med_divalproex
 Divaa 500 Tablet,med_divalproex
+Stable OD Tablet,med_divalproex
+VPX 500mg Tablet,med_divalproex
+DV Exel Tablet ER,med_divalproex
+Dicorate Solution,med_divalproex
 Divalproex,med_divalproex
 Taxe-RTU Injection,med_docetaxel
 D-Tail 20 Injection,med_docetaxel
 D-Tail 80 Injection,med_docetaxel
 D-Tail 120 Injection,med_docetaxel
+Docax 20mg Injection,med_docetaxel
+Docax 80mg Injection,med_docetaxel
+Docel 80mg Injection,med_docetaxel
+Docemax 20 Injection,med_docetaxel
 Docetaxel,med_docetaxel
 Alzil 5 Tablet,med_donepezil
 Dnp 5mg Tablet,med_donepezil
 Donep 5 Tablet,med_donepezil
 Dopay 5 Tablet,med_donepezil
+Dope 5mg Syrup,med_donepezil
+Alzil 10 Tablet,med_donepezil
+Aricep 5 Tablet,med_donepezil
+Dnp 10mg Tablet,med_donepezil
 Donepezil,med_donepezil
 Galdopin Cream,med_doxepin
 Dermapin Tablet,med_doxepin
 Dox 10mg Tablet,med_doxepin
 Dox 25mg Tablet,med_doxepin
+Noctaderm Cream,med_doxepin
+Neurocreme Cream,med_doxepin
+Oxepin 10 Capsule,med_doxepin
+Qipy 10mg Capsule,med_doxepin
 Doxepin,med_doxepin
 Adrib Injection,med_doxorubicin
 Caelyx 2mg Infusion,med_doxorubicin
 Natdox-LP Injection,med_doxorubicin
 Adrib 10mg Injection,med_doxorubicin
+Adrim 10mg Injection,med_doxorubicin
+Adrim 50mg Injection,med_doxorubicin
+Duxocin 50 Injection,med_doxorubicin
+I-Dox 50mg Injection,med_doxorubicin
 Doxorubicin,med_doxorubicin
 Doloplan 20mg Tablet,med_duloxetine
 DXT 40 Tablet,med_duloxetine
 Zyworm Tablet,med_duloxetine
 Anxilox Tablet,med_duloxetine
+Dt 20mg Tablet,med_duloxetine
+Dt 30mg Tablet,med_duloxetine
+D-Vel 20 Tablet,med_duloxetine
+D-Vel 30 Tablet,med_duloxetine
 Duloxetine,med_duloxetine
 Duman Tablet,med_dutasteride
 AGA-DT Tablet,med_dutasteride
 D Ride Tablet,med_dutasteride
 Dutas Capsule,med_dutasteride
+Dutadex Tablet,med_dutasteride
+Dutadon Tablet,med_dutasteride
+Dutamax Lotion,med_dutasteride
+Dutamax Tablet,med_dutasteride
 Dutasteride,med_dutasteride
 Livex Injection,med_enoxaparin
 Euparin Injection,med_enoxaparin
 Lmwx 40 Injection,med_enoxaparin
 Lmwx 60 Injection,med_enoxaparin
+Lmwx 80 Injection,med_enoxaparin
+RB 40mg Injection,med_enoxaparin
+Womenox Injection,med_enoxaparin
+Evaparin Injection,med_enoxaparin
 Enoxaparin,med_enoxaparin
 Adricin Injection,med_epirubicin
 Epiget 50 Injection,med_epirubicin
 Epitero 10 Injection,med_epirubicin
 Epitero 50 Injection,med_epirubicin
+Adnexa 10mg Injection,med_epirubicin
+Epican 50mg Injection,med_epirubicin
+Epichlor 10 Injection,med_epirubicin
+Epichlor 50 Injection,med_epirubicin
 Epirubicin,med_epirubicin
 Clinac Gel,med_erythromycin
 Eromed Gel,med_erythromycin
 Erycin Gel,med_erythromycin
 Erylent Gel,med_erythromycin
+Acnebenz Gel,med_erythromycin
+Eromed Syrup,med_erythromycin
+Erycil Cream,med_erythromycin
+Erycin Syrup,med_erythromycin
 Erythromycin,med_erythromycin
 Esto Tablet,med_escitalopram_oxalate
 Esfany Tablet,med_escitalopram_oxalate
 Espram Tablet,med_escitalopram_oxalate
 Esta 5 Tablet,med_escitalopram_oxalate
+Ext 20 Tablet,med_escitalopram_oxalate
+Stanla Tablet,med_escitalopram_oxalate
+Acopram Tablet,med_escitalopram_oxalate
+Celor-S Tablet,med_escitalopram_oxalate
 Escitalopram Oxalate,med_escitalopram_oxalate
 E 2 Gel,med_estradiol
 Estogel,med_estradiol
 E2 Tablet,med_estradiol
 Oestrogel,med_estradiol
+Evya Tablet,med_estradiol
+Emgra Tablet,med_estradiol
+Brysta Tablet,med_estradiol
+E2care Tablet,med_estradiol
 Estradiol,med_estradiol
 C Butol Tablet,med_ethambutol
 Ecox 800 Tablet,med_ethambutol
 EBL 800mg Tablet,med_ethambutol
 Ecox 1000 Tablet,med_ethambutol
+Ecox 600mg Tablet,med_ethambutol
+Koxi 600mg Tablet,med_ethambutol
+Mitt 800mg Tablet,med_ethambutol
+Tham 800mg Tablet,med_ethambutol
 Ethambutol,med_ethambutol
 Etoboon Tablet,med_etodolac
 Etova LP 2% Gel,med_etodolac
 Etofit Tablet ER,med_etodolac
 Etolid Tablet ER,med_etodolac
+Etonox-ER Tablet,med_etodolac
+Etova 200 Tablet,med_etodolac
+Etova 300 Tablet,med_etodolac
+Etova 400 Tablet,med_etodolac
 Etodolac,med_etodolac
 Febs Tablet,med_febuxostat
 FB 40 Tablet,med_febuxostat
 Biofab Tablet,med_febuxostat
 F 40mg Tablet,med_febuxostat
+FBX 40 Tablet,med_febuxostat
+FXO 40 Tablet,med_febuxostat
+Fabvil Tablet,med_febuxostat
+Fbt 40 Tablet,med_febuxostat
 Febuxostat,med_febuxostat
 TGR Tablet,med_fenofibrate
 Eutg Tablet,med_fenofibrate
 Feno-TG Tablet,med_fenofibrate
 Fenotor Tablet,med_fenofibrate
+Fibral Capsule,med_fenofibrate
+Grubid Capsule,med_fenofibrate
+Lipicard Capsule,med_fenofibrate
+Finate 160 Tablet,med_fenofibrate
 Fenofibrate,med_fenofibrate
 AGA Tablet,med_finasteride
 F 1mg Tablet,med_finasteride
 Finap Tablet,med_finasteride
 Finax Tablet,med_finasteride
+Mpb 1 Tablet,med_finasteride
+Agafin Tablet,med_finasteride
+Finalo Tablet,med_finasteride
+Finast Tablet,med_finasteride
 Finasteride,med_finasteride
 Flavtb Tablet,med_flavoxate
 Nuflav Tablet,med_flavoxate
 Uridax Tablet,med_flavoxate
 Uriliv Tablet,med_flavoxate
+Urivel Tablet,med_flavoxate
+Voxate Tablet,med_flavoxate
+Solvoid Tablet,med_flavoxate
+Urifree Tablet,med_flavoxate
 Flavoxate,med_flavoxate
 Fli Drops,med_fluorometholone
 FMN Eye Drop,med_fluorometholone
 Lon Eye Drop,med_fluorometholone
 Eflo Eye Drop,med_fluorometholone
+FM 1 Eye Drop,med_fluorometholone
+FML Liquifilm,med_fluorometholone
+Lowin Eye Drop,med_fluorometholone
+Veflu Eye Drop,med_fluorometholone
 Fluorometholone,med_fluorometholone
 Allegra Nasal Spray,med_fluticasone_furoate
 Lotica Cream,med_fluticasone_furoate
 Orpa Nasal Spray,med_fluticasone_furoate
 Ryno Nasal Spray,med_fluticasone_furoate
+Xyzal Nasal Spray,med_fluticasone_furoate
+Ausflu Nasal Spray,med_fluticasone_furoate
+Avamys Nasal Spray,med_fluticasone_furoate
+Flooty Nasal Spray,med_fluticasone_furoate
 Fluticasone Furoate,med_fluticasone_furoate
 Cazon Cream,med_fluticasone_propionate
 Fexin Cream,med_fluticasone_propionate
 Flute Cream,med_fluticasone_propionate
 Ftica Cream,med_fluticasone_propionate
+Futoz Cream,med_fluticasone_propionate
+Flooty Cream,med_fluticasone_propionate
+Fluson Cream,med_fluticasone_propionate
+Flutec Cream,med_fluticasone_propionate
 Fluticasone Propionate,med_fluticasone_propionate
 Uvox Tablet,med_fluvoxamine
 Voxium Tablet,med_fluvoxamine
 Flu-Mine Tablet,med_fluvoxamine
 Fmine 50 Tablet,med_fluvoxamine
+Frext 50 Tablet,med_fluvoxamine
+Uvox 100 Tablet,med_fluvoxamine
+Faxima 50 Tablet,med_fluvoxamine
+Fmine 100 Tablet,med_fluvoxamine
 Fluvoxamine,med_fluvoxamine
 Myfos Powder,med_fosfomycin
 Utifly Sachet,med_fosfomycin
 FosFane Powder,med_fosfomycin
 Fosfona Powder,med_fosfomycin
+Fosidal Powder,med_fosfomycin
+Fosirol Powder,med_fosfomycin
+Fosrium Powder,med_fosfomycin
+Lupifos Powder,med_fosfomycin
 Fosfomycin,med_fosfomycin
 Sega Tablet,med_gatifloxacin
 GTX Eye Drop,med_gatifloxacin
 Gfc Eye Drop,med_gatifloxacin
 Lgs Eye Drop,med_gatifloxacin
+Q4G Eye Drop,med_gatifloxacin
+Gate Eye Drop,med_gatifloxacin
+Gatt Eye Drop,med_gatifloxacin
+Go 3 Eye Drop,med_gatifloxacin
 Gatifloxacin,med_gatifloxacin
 Geffon Tablet,med_gefitinib
 Geftib Tablet,med_gefitinib
 Geftin Tablet,med_gefitinib
 Geficad Tablet,med_gefitinib
+Medigef Tablet,med_gefitinib
+Sibagef Tablet,med_gefitinib
+Gefitero Tablet,med_gefitinib
+Gefticip Tablet,med_gefitinib
 Gefitinib,med_gefitinib
 Xtroz 1gm Injection,med_gemcitabine
 Zygem 1gm Injection,med_gemcitabine
 Atsure 1gm Injection,med_gemcitabine
 Gembin 1gm Injection,med_gemcitabine
+Gemcit 1gm Injection,med_gemcitabine
+Gemtaz 1gm Injection,med_gemcitabine
+Gemwel 1gm Injection,med_gemcitabine
+Amgicin 200 Injection,med_gemcitabine
 Gemcitabine,med_gemcitabine
 Gem Soap,med_gentamicin
 Gentc Cream,med_gentamicin
 Gental Cream,med_gentamicin
 Gentlee Cream,med_gentamicin
+Luxigen Cream,med_gentamicin
+Genta Eye Drop,med_gentamicin
+Gentapar Cream,med_gentamicin
+Gentb Ointment,med_gentamicin
 Gentamicin,med_gentamicin
 Granday Syrup,med_granisetron
 Grandem Syrup,med_granisetron
 Granirex Syrup,med_granisetron
 Gratron Tablet,med_granisetron
+Acgran Injection,med_granisetron
+Gesto 1mg Tablet,med_granisetron
+Grandem 1 Tablet,med_granisetron
+Graniforce Syrup,med_granisetron
 Granisetron,med_granisetron
 Grisonus Tablet,med_griseofulvin
 S-Fulvin Tablet,med_griseofulvin
 Ulvin 500 Tablet,med_griseofulvin
 Ecovin 500 Tablet,med_griseofulvin
+Tinovin-GF Tablet,med_griseofulvin
+Girzeek 500 Tablet,med_griseofulvin
+Graso 125mg Tablet,med_griseofulvin
+Graso 250mg Tablet,med_griseofulvin
 Griseofulvin,med_griseofulvin
 Halox Cream,med_halobetasol
 Hosol Cream,med_halobetasol
 Halox Lotion,med_halobetasol
 Helact Cream,med_halobetasol
+Hosol Lotion,med_halobetasol
+Halobet Cream,med_halobetasol
+Halosol Cream,med_halobetasol
+Halotop Cream,med_halobetasol
 Halobetasol,med_halobetasol
 Hpl 5mg Tablet,med_haloperidol
 Sernace Liquid,med_haloperidol
 Agidol 3 Tablet,med_haloperidol
 Hpl 10mg Tablet,med_haloperidol
+Nase 3mg Tablet,med_haloperidol
+Nase 5mg Tablet,med_haloperidol
+Nedol 10 Liquid,med_haloperidol
+Serenace Liquid,med_haloperidol
 Haloperidol,med_haloperidol
 Lioton 500 Gel,med_heparin
 Thrombohep Gel,med_heparin
 Hep 5 Injection,med_heparin
 Hep 25 Injection,med_heparin
+Hepcin Injection,med_heparin
+Hep Lock Solution,med_heparin
+Blockasol Injection,med_heparin
+Mon-Parin Injection,med_heparin
 Heparin,med_heparin
 Ovidac 2K Injection,med_human_chorionic_gonadotropin
 Ovidac 5K Injection,med_human_chorionic_gonadotropin
 Ovifer HP Injection,med_human_chorionic_gonadotropin
 Hcg 2000IU Injection,med_human_chorionic_gonadotropin
+Hzg 5000IU Injection,med_human_chorionic_gonadotropin
+MyHCG 2000 Injection,med_human_chorionic_gonadotropin
+MyHCG 5000 Injection,med_human_chorionic_gonadotropin
+Ovidac 10K Injection,med_human_chorionic_gonadotropin
 Human Chorionic Gonadotropin,med_human_chorionic_gonadotropin
 Fmp Tablet,med_hydrocortisone
 Icort Tablet,med_hydrocortisone
 Locort Cream,med_hydrocortisone
 Sorias Cream,med_hydrocortisone
+Drocort Cream,med_hydrocortisone
+Locoid Lotion,med_hydrocortisone
+Luxicot Cream,med_hydrocortisone
+Urea HC Cream,med_hydrocortisone
 Hydrocortisone,med_hydrocortisone
 HQ 3 Cream,med_hydroquinone
 Hyde Cream,med_hydroquinone
 Brite Cream,med_hydroquinone
 Depig Cream,med_hydroquinone
+H-One Cream,med_hydroquinone
+Hyne Lotion,med_hydroquinone
+Hypig Cream,med_hydroquinone
+Lopig Cream,med_hydroquinone
 Hydroquinone,med_hydroquinone
 Zeni Injection,med_hydroxyprogesterone
 Ogest Injection,med_hydroxyprogesterone
 Retain Injection,med_hydroxyprogesterone
 Hergest Injection,med_hydroxyprogesterone
+Anin 250 Injection,med_hydroxyprogesterone
+PD 500mg Injection,med_hydroxyprogesterone
+Presto 9 Injection,med_hydroxyprogesterone
+Cantogest Injection,med_hydroxyprogesterone
 Hydroxyprogesterone,med_hydroxyprogesterone
 A Rex Drop,med_hydroxyzine
 Ktrax Drop,med_hydroxyzine
 Hicope Drop,med_hydroxyzine
 Hynid Syrup,med_hydroxyzine
+Xtrex Drops,med_hydroxyzine
+Zivex Syrup,med_hydroxyzine
+Aloxy Tablet,med_hydroxyzine
+Atarax Drops,med_hydroxyzine
 Hydroxyzine,med_hydroxyzine
 Imarech Tablet,med_imatinib_mesylate
 Sibanib Tablet,med_imatinib_mesylate
 Imat 400 Tablet,med_imatinib_mesylate
 Imacy 100 Tablet,med_imatinib_mesylate
+Imacy 400 Tablet,med_imatinib_mesylate
+Admine 400 Tablet,med_imatinib_mesylate
+Imat 100mg Tablet,med_imatinib_mesylate
+Imatib 100 Tablet,med_imatinib_mesylate
 Imatinib Mesylate,med_imatinib_mesylate
 Depsol Tablet,med_imipramine
 Imee 25 Tablet,med_imipramine
 Ira 25mg Tablet,med_imipramine
 Ira 75mg Tablet,med_imipramine
+Min 25mg Tablet,med_imipramine
+Min 50mg Tablet,med_imipramine
+Min 75mg Tablet,med_imipramine
+Pim 50mg Tablet,med_imipramine
 Imipramine,med_imipramine
 Donica Capsule,med_indomethacin
 EC 75mg Tablet,med_indomethacin
 Inmecin 1% Gel,med_indomethacin
 Artilup Capsule,med_indomethacin
+Indocap Capsule,med_indomethacin
+Indoiv Injection,med_indomethacin
+Microcid Capsule,med_indomethacin
+Cinmin-SR Capsule,med_indomethacin
 Indomethacin,med_indomethacin
 Feren Injection,med_iron_sucrose
 Fezet Injection,med_iron_sucrose
 HB-IV Injection,med_iron_sucrose
 I-Won Injection,med_iron_sucrose
+Nurox Injection,med_iron_sucrose
+Rufur Injection,med_iron_sucrose
+Corbus Injection,med_iron_sucrose
+Febase Injection,med_iron_sucrose
 Iron Sucrose,med_iron_sucrose
 Ismo 10 Tablet,med_isosorbide_mononitrate
 Ismo 20 Tablet,med_isosorbide_mononitrate
 Ihd 10mg Tablet,med_isosorbide_mononitrate
 Ihd 20mg Tablet,med_isosorbide_mononitrate
+Ihd 40mg Tablet,med_isosorbide_mononitrate
+Monit 10 Tablet,med_isosorbide_mononitrate
+Monit 20 Tablet,med_isosorbide_mononitrate
+Isoder 20 Tablet,med_isosorbide_mononitrate
 Isosorbide Mononitrate,med_isosorbide_mononitrate
 Sotret Gel,med_isotretinoin
 I 10 Capsule,med_isotretinoin
 I 20 Capsule,med_isotretinoin
 Airet HC Cream,med_isotretinoin
+I-Sure Capsule,med_isotretinoin
+Isozer Capsule,med_isotretinoin
+Zit 10 Capsule,med_isotretinoin
+Airet HC Lotion,med_isotretinoin
 Isotretinoin,med_isotretinoin
 Ibdine 5 Tablet,med_ivabradine
 Ivabid 5 Tablet,med_ivabradine
 Ivamac 5 Tablet,med_ivabradine
 Ivaq 5mg Tablet,med_ivabradine
+Beat HF 5 Tablet,med_ivabradine
+Decel 7.5 Tablet,med_ivabradine
+Inapure 5 Tablet,med_ivabradine
+Irban 5mg Tablet,med_ivabradine
 Ivabradine,med_ivabradine
 Ivrea Soap,med_ivermectin
 Ivrea Lotion,med_ivermectin
 I Star Tablet,med_ivermectin
 Itin 6 Tablet,med_ivermectin
+Ivernol Cream,med_ivermectin
+Ivrea 1 Cream,med_ivermectin
+Ivrea Shampoo,med_ivermectin
+Verito Tablet,med_ivermectin
 Ivermectin,med_ivermectin
 Doloket 0.5% Eye Drop,med_ketorolac
 KT Eye Drop,med_ketorolac
 Ketorol Gel,med_ketorolac
 Ked Eye Drop,med_ketorolac
+Ket Eye Drop,med_ketorolac
+K-Aece Tablet,med_ketorolac
+Algic Eye Drop,med_ketorolac
+Eylac Eye Drop,med_ketorolac
 Ketorolac,med_ketorolac
 Heptra Sachet,med_l_ornithine_l_aspartate
 Lornit Sachet,med_l_ornithine_l_aspartate
 Plv Injection,med_l_ornithine_l_aspartate
 Samlol Sachet,med_l_ornithine_l_aspartate
+Ganmerz Sachet,med_l_ornithine_l_aspartate
+Hepaford Syrup,med_l_ornithine_l_aspartate
+Hepmend Sachet,med_l_ornithine_l_aspartate
+Letarte Sachet,med_l_ornithine_l_aspartate
 L-Ornithine L-Aspartate,med_l_ornithine_l_aspartate
 Eubet Tablet,med_labetalol
 Beta-L Tablet,med_labetalol
 Labeson Tablet,med_labetalol
 Labetol Tablet,med_labetalol
+Gestobet Tablet,med_labetalol
+Gravidol Tablet,med_labetalol
+Labewell Tablet,med_labetalol
+Lebatens Tablet,med_labetalol
 Labetalol,med_labetalol
 Lacotab Syrup,med_lacosamide
 Lacotide Syrup,med_lacosamide
 Enrest 100 Tablet,med_lacosamide
 Joseiz 100 Tablet,med_lacosamide
+Lacofix 50 Tablet,med_lacosamide
+Lacosam 50 Tablet,med_lacosamide
+Lacoset 50 Tablet,med_lacosamide
+Lacoxa 15mg Syrup,med_lacosamide
 Lacosamide,med_lacosamide
 Stl Syrup,med_lactulose
 Lack Syrup,med_lactulose
 Lacx Syrup,med_lactulose
 Looz Enema,med_lactulose
+Bulky Syrup,med_lactulose
+Darix Syrup,med_lactulose
+Smooz Syrup,med_lactulose
+Tuluz Syrup,med_lactulose
 Lactulose,med_lactulose
 Lemit 25 Tablet,med_lamotrigine
 Lamez 100 Tablet,med_lamotrigine
 Lemit 200 Tablet,med_lamotrigine
 Lambi 50mg Tablet,med_lamotrigine
+Lamepil 50 Tablet,med_lamotrigine
+Lamogec 50 Tablet,med_lamotrigine
+Lamosyn 25 Tablet,med_lamotrigine
+Lamosyn 50 Tablet,med_lamotrigine
 Lamotrigine,med_lamotrigine
 Cleft 10 Tablet,med_leflunomide
 Cleft 20 Tablet,med_leflunomide
 Lefno 10 Tablet,med_leflunomide
 Lefno 20 Tablet,med_leflunomide
+Lefra 10 Tablet,med_leflunomide
+Lefra 20 Tablet,med_leflunomide
+Rulfa 10 Tablet,med_leflunomide
+DM Lef 20 Tablet,med_leflunomide
 Leflunomide,med_leflunomide
 Laviat 25 Capsule,med_lenalidomide
 Lenalid 5 Capsule,med_lenalidomide
 Lenava 10 Capsule,med_lenalidomide
 Lenmid 10 Capsule,med_lenalidomide
+Lenome 10 Capsule,med_lenalidomide
+Lenome 25 Capsule,med_lenalidomide
+Myelosafe Capsule,med_lenalidomide
+Celomide 5 Capsule,med_lenalidomide
 Lenalidomide,med_lenalidomide
 CCQ-L Tablet,med_letrozole
 Letor Tablet,med_letrozole
 Viova Tablet,med_letrozole
 Arolet Tablet,med_letrozole
+Brylet Tablet,med_letrozole
+Fabova Tablet,med_letrozole
+Fempro Tablet,med_letrozole
+Induz Capsule,med_letrozole
 Letrozole,med_letrozole
 Gynact Injection,med_leuprolide
 Lupride Injection,med_leuprolide
 Eurolide Injection,med_leuprolide
 Luprorin Injection,med_leuprolide
+Leuprogon Injection,med_leuprolide
+Gynact 4mg Injection,med_leuprolide
+Luprorin 4 Injection,med_leuprolide
+Ipigone 4mg Injection,med_leuprolide
 Leuprolide,med_leuprolide
 Levexx Syrup,med_levetiracetam
 Elvitam Syrup,med_levetiracetam
 Epilive Syrup,med_levetiracetam
 Levemex Syrup,med_levetiracetam
+Levepsy Syrup,med_levetiracetam
+Levetas Syrup,med_levetiracetam
+Levetee Syrup,med_levetiracetam
+Levipil Syrup,med_levetiracetam
 Levetiracetam,med_levetiracetam
 Xcin Gel,med_lidocaine
 Ligno Gel,med_lidocaine
 Xynova Gel,med_lidocaine
 Biosore Gel,med_lidocaine
+Lidocyn Gel,med_lidocaine
+Lidofix Gel,med_lidocaine
+Pedigel Gel,med_lidocaine
+Wocaine Gel,med_lidocaine
 Lidocaine,med_lidocaine
 Link Gel,med_lincomycin
 Licomine Syrup,med_lincomycin
 Lynx Injection,med_lincomycin
 Semilinc Syrup,med_lincomycin
+Lincy Injection,med_lincomycin
+Lycin Injection,med_lincomycin
+Lynx Active Gel,med_lincomycin
+Lynx Suspension,med_lincomycin
 Lincomycin,med_lincomycin
 LI SR Tablet,med_lithium_carbonate
 Licab Tablet,med_lithium_carbonate
 LI 300mg Tablet,med_lithium_carbonate
 Lc 300mg Tablet,med_lithium_carbonate
+Lc 400mg Tablet,med_lithium_carbonate
+Licab XL Tablet,med_lithium_carbonate
+Lisr 400 Tablet,med_lithium_carbonate
+Litab-SR Tablet,med_lithium_carbonate
 Lithium Carbonate,med_lithium_carbonate
 Lomo Tablet,med_loperamide
 Lopar Tablet,med_loperamide
 Lopra Tablet,med_loperamide
 ROKO Capsule,med_loperamide
+Andial Liquid,med_loperamide
+Lomid M Syrup,med_loperamide
+Lomide Tablet,med_loperamide
+Lopide Tablet,med_loperamide
 Loperamide,med_loperamide
 Lad Tablet,med_loratadine
 Lorin Syrup,med_loratadine
 Fozil Tablet,med_loratadine
 Lordy Tablet,med_loratadine
+Lorid Tablet,med_loratadine
+Lorin Tablet,med_loratadine
+Lydia Tablet,med_loratadine
+Xarta Tablet,med_loratadine
 Loratadine,med_loratadine
 Lotel Gel,med_loteprednol_etabonate
 Lot Eye Drop,med_loteprednol_etabonate
 Lotel LS Gel,med_loteprednol_etabonate
 Leos Eye Drop,med_loteprednol_etabonate
+Ednol Eye Drop,med_loteprednol_etabonate
+Lenol Eye Drop,med_loteprednol_etabonate
+Copred Eye Drop,med_loteprednol_etabonate
+Lot LS Eye Drop,med_loteprednol_etabonate
 Loteprednol Etabonate,med_loteprednol_etabonate
 Degory Tablet,med_medroxyprogesterone_acetate
 M-Gest Tablet,med_medroxyprogesterone_acetate
 DB 10mg Tablet,med_medroxyprogesterone_acetate
 Maxogest Tablet,med_medroxyprogesterone_acetate
+Medrofen Tablet,med_medroxyprogesterone_acetate
+Deviry SR Tablet,med_medroxyprogesterone_acetate
+Medrigest Tablet,med_medroxyprogesterone_acetate
+Medron 10 Tablet,med_medroxyprogesterone_acetate
 Medroxyprogesterone Acetate,med_medroxyprogesterone_acetate
 Dolostan Tablet,med_mefenamic_acid
 Dologin 500mg Tablet,med_mefenamic_acid
 Mef 100mg Syrup,med_mefenamic_acid
 Meferest Tablet,med_mefenamic_acid
+MF 250mg Capsule,med_mefenamic_acid
+Mef 250mg Tablet,med_mefenamic_acid
+Mef 500mg Tablet,med_mefenamic_acid
+Mefex 250 Tablet,med_mefenamic_acid
 Mefenamic Acid,med_mefenamic_acid
 Trunap Syrup,med_melatonin
 Altonil Syrup,med_melatonin
 Noctura Syrup,med_melatonin
 Ltsp 10 Tablet,med_melatonin
+Meloset Tablet,med_melatonin
+Noctoryl Syrup,med_melatonin
+Meladate Tablet,med_melatonin
+Melokalm Tablet,med_melatonin
 Melatonin,med_melatonin
 Zaxter 1gm Kit,med_meropenem
 Aunem Injection,med_meropenem
 Bojum Injection,med_meropenem
 Eboct Injection,med_meropenem
+Tekto Injection,med_meropenem
+Himero Injection,med_meropenem
+MP-Nam Injection,med_meropenem
+Mero-G Injection,med_meropenem
 Meropenem,med_meropenem
 Nervit Syrup,med_methylcobalamin
 Bio 12 Tablet,med_methylcobalamin
 NMC Injection,med_methylcobalamin
 Meco 12 Tablet,med_methylcobalamin
+Mecofol Tablet,med_methylcobalamin
+Mego Injection,med_methylcobalamin
+Zedvion Tablet,med_methylcobalamin
+Chiny Injection,med_methylcobalamin
 Methylcobalamin,med_methylcobalamin
 Macpred 1g,med_methylprednisolone
 Apderm Cream,med_methylprednisolone
 MP 16 Tablet,med_methylprednisolone
 MPS 8 Tablet,med_methylprednisolone
+Mep 4 Tablet,med_methylprednisolone
+Mep 8 Tablet,med_methylprednisolone
+Vol 8 Tablet,med_methylprednisolone
+MP 2mg Tablet,med_methylprednisolone
 Methylprednisolone,med_methylprednisolone
 Clomet Syrup,med_metoclopramide
 Reglan Tablet,med_metoclopramide
 Perinorm Syrup,med_metoclopramide
 Apomatine Syrup,med_metoclopramide
+Metoclop Tablet,med_metoclopramide
+Perinorm Tablet,med_metoclopramide
+Emenil Injection,med_metoclopramide
+Reglan 5mg Syrup,med_metoclopramide
 Metoclopramide,med_metoclopramide
 Carpro Capsule,med_metoprolol_succinate
 MB 25mg Tablet,med_metoprolol_succinate
 MB 50mg Tablet,med_metoprolol_succinate
 Met XL 25 Tablet,med_metoprolol_succinate
+Met XL 50 Tablet,med_metoprolol_succinate
+Opol 25mg Tablet,med_metoprolol_succinate
+Opol 50mg Tablet,med_metoprolol_succinate
+Sel XL 25 Tablet,med_metoprolol_succinate
 Metoprolol Succinate,med_metoprolol_succinate
 Metpol Tablet,med_metoprolol_tartrate
 Metopol Tablet,med_metoprolol_tartrate
 Embeta 25 Tablet,med_metoprolol_tartrate
 Embeta 50 Tablet,med_metoprolol_tartrate
+Belol 50mg Tablet,med_metoprolol_tartrate
+Metapro 25 Tablet,med_metoprolol_tartrate
+Metapro 50 Tablet,med_metoprolol_tartrate
+Metolar 25 Tablet,med_metoprolol_tartrate
 Metoprolol Tartrate,med_metoprolol_tartrate
 DK Gel,med_miconazole
 M C Gel,med_miconazole
 Miconel Gel,med_miconazole
 Napiz Cream,med_miconazole
+Daktarin Gel,med_miconazole
+Ervin 2% Gel,med_miconazole
+Micona Cream,med_miconazole
+Mycoti Cream,med_miconazole
 Miconazole,med_miconazole
 T-Pill Tablet,med_mifepristone
 Lpill M Tablet,med_mifepristone
 MT Pill Tablet,med_mifepristone
 Mifiton Tablet,med_mifepristone
+Mefi 25mg Tablet,med_mifepristone
+Fibrograce Tablet,med_mifepristone
+Undo 200mg Tablet,med_mifepristone
+Eject 200mg Tablet,med_mifepristone
 Mifepristone,med_mifepristone
 Minym Gel,med_minocycline
 CNN 50 Tablet,med_minocycline
 CNN 100 Tablet,med_minocycline
 MI 50mg Tablet,med_minocycline
+Mino 50 Tablet,med_minocycline
+MI 100mg Tablet,med_minocycline
+Mific Injection,med_minocycline
+Minoz 50 Tablet,med_minocycline
 Minocycline,med_minocycline
 MX Gel,med_minoxidil
 AGA Lotion,med_minoxidil
 Curlzpep Gel,med_minoxidil
 Hairjoy Foam,med_minoxidil
+Alopec Lotion,med_minoxidil
+Hairex Lotion,med_minoxidil
+Hare 10 Spray,med_minoxidil
+MX 2 Solution,med_minoxidil
 Minoxidil,med_minoxidil
 Doxipan Tablet,med_mirtazapine
 Exzipin Tablet,med_mirtazapine
 Omid 15 Tablet,med_mirtazapine
 Eriza 15 Tablet,med_mirtazapine
+Eriza 30 Tablet,med_mirtazapine
+Maz 15mg Tablet,med_mirtazapine
+Maz 30mg Tablet,med_mirtazapine
+Miraz 15 Tablet,med_mirtazapine
 Mirtazapine,med_mirtazapine
 Pph Tablet,med_misoprostol
 Festol Tablet,med_misoprostol
 Cytolog Tablet,med_misoprostol
 Mifetab Tablet,med_misoprostol
+Mitotec Tablet,med_misoprostol
+Misogest Tablet,med_misoprostol
+Misotroy Tablet,med_misoprostol
+Mizolast Tablet,med_misoprostol
 Misoprostol,med_misoprostol
 Moxnol 0.1% Cream,med_mometasone
 ESM Cream,med_mometasone
 MMS Cream,med_mometasone
 Mmc Cream,med_mometasone
+Eloa Cream,med_mometasone
+Mesone Gel,med_mometasone
+Mezo Cream,med_mometasone
+Momy Cream,med_mometasone
 Mometasone,med_mometasone
 Moxieye Gel,med_moxifloxacin
 Moxieye Drop,med_moxifloxacin
 Moxi Eye Drop,med_moxifloxacin
 Moxam Infusion,med_moxifloxacin
+Moxib Eye Drop,med_moxifloxacin
+Moxicip Tablet,med_moxifloxacin
+Moxif Infusion,med_moxifloxacin
+Moximac Tablet,med_moxifloxacin
 Moxifloxacin,med_moxifloxacin
 Must Cream,med_mupirocin
 M-Sys Cream,med_mupirocin
 Mujes Cream,med_mupirocin
 Muroci Cream,med_mupirocin
+Dibact Powder,med_mupirocin
+Mopicin Cream,med_mupirocin
+Muderma Cream,med_mupirocin
+Mupi Ointment,med_mupirocin
 Mupirocin,med_mupirocin
 Ancept Tablet,med_mycophenolate_mofetil
 Sopeva Tablet,med_mycophenolate_mofetil
 Immutil Tablet,med_mycophenolate_mofetil
 Acopheno Tablet,med_mycophenolate_mofetil
+Convotos Tablet,med_mycophenolate_mofetil
+MMF 250mg Tablet,med_mycophenolate_mofetil
+Mycoral-M Tablet,med_mycophenolate_mofetil
+Psien 500 Tablet,med_mycophenolate_mofetil
 Mycophenolate Mofetil,med_mycophenolate_mofetil
 MMF -S Tablet,med_mycophenolate_sodium
 MY 360 Tablet,med_mycophenolate_sodium
 Myplat Tablet,med_mycophenolate_sodium
 Ancept-S Tablet DR,med_mycophenolate_sodium
+Mipholate-S Tablet,med_mycophenolate_sodium
+Biomyf-S 360 Tablet,med_mycophenolate_sodium
+Mycept-S 180 Tablet,med_mycophenolate_sodium
+Mycept-S 360 Tablet,med_mycophenolate_sodium
 Mycophenolate Sodium,med_mycophenolate_sodium
 Nodon Tablet,med_nebivolol
 Nebi 5 Tablet,med_nebivolol
 Nebivib Tablet,med_nebivolol
 Nebi 2.5 Tablet,med_nebivolol
+Nebilong Tablet,med_nebivolol
+Nebula 5 Tablet,med_nebivolol
+Nodon 10 Tablet,med_nebivolol
+Nubeta 5 Tablet,med_nebivolol
 Nebivolol,med_nebivolol
 Nep Eye Drop,med_nepafenac
 Cmerx Eye Drop,med_nepafenac
 Esnac Eye Drop,med_nepafenac
 I Nac Eye Drop,med_nepafenac
+I-Nak Eye Drop,med_nepafenac
+Nefaq Eye Drop,med_nepafenac
+Xinep Eye Drop,med_nepafenac
+Avanep Eye Drop,med_nepafenac
 Nepafenac,med_nepafenac
 Dipinal Tablet,med_nifedipine
 NF 10mg Tablet,med_nifedipine
 Depin 5 Capsule,med_nifedipine
 Depin 10 Capsule,med_nifedipine
+N-DIP 10MG TABLET,med_nifedipine
+N-DIP 20MG TABLET,med_nifedipine
+Depicor 5mg Tablet,med_nifedipine
+Myogard 5mg Tablet,med_nifedipine
 Nifedipine,med_nifedipine
 Nitoin Tablet,med_nitrofurantoin
 Uribid Tablet,med_nitrofurantoin
 Uriron Tablet,med_nitrofurantoin
 Tofuran Tablet,med_nitrofurantoin
+Urivron Tablet,med_nitrofurantoin
+Furabit Capsule,med_nitrofurantoin
+Martifur Tablet,med_nitrofurantoin
+Nifty-SR Tablet,med_nitrofurantoin
 Nitrofurantoin,med_nitrofurantoin
 GTN Spray,med_nitroglycerin
 Nitrocin Spray,med_nitroglycerin
 G3N 2.6mg Tablet,med_nitroglycerin
 G3N 6.4mg Tablet,med_nitroglycerin
+Myonit Injection,med_nitroglycerin
+NGL 2.6mg Tablet,med_nitroglycerin
+NGL 6.4mg Tablet,med_nitroglycerin
+Gln 2.6 Tablet SR,med_nitroglycerin
 Nitroglycerin,med_nitroglycerin
 DUB 5 Tablet,med_norethisterone
 X-Nor Tablet,med_norethisterone
 Dubnil Tablet,med_norethisterone
 Norkin Tablet,med_norethisterone
+Norzit Tablet,med_norethisterone
+Nostra Tablet,med_norethisterone
+Offday Tablet,med_norethisterone
+Promid Tablet,med_norethisterone
 Norethisterone,med_norethisterone
 Octiviz Injection,med_octreotide_acetate
 Odon 50 Injection,med_octreotide_acetate
 Odon 100 Injection,med_octreotide_acetate
 A Tide 50mg Injection,med_octreotide_acetate
+Otide 0.1mg Injection,med_octreotide_acetate
+Ozark 50mcg Injection,med_octreotide_acetate
+Actide 0.1mg Injection,med_octreotide_acetate
+Fetide 50mcg Injection,med_octreotide_acetate
 Octreotide Acetate,med_octreotide_acetate
 F Liquid,med_ofloxacin
 OPD Syrup,med_ofloxacin
 Floz Syrup,med_ofloxacin
 Ocin Syrup,med_ofloxacin
+Oxin Syrup,med_ofloxacin
+Cozan Syrup,med_ofloxacin
+Foxis Syrup,med_ofloxacin
+Gadof Syrup,med_ofloxacin
 Ofloxacin,med_ofloxacin
 Ooz Tablet,med_olanzapine
 Polo Tablet,med_olanzapine
 Ola 15 Tablet,med_olanzapine
 Olan 5 Tablet,med_olanzapine
+Olay 5 Tablet,med_olanzapine
+Olet 5 Tablet,med_olanzapine
+Ola 5mg Tablet,med_olanzapine
+Olan 10 Tablet,med_olanzapine
 Olanzapine,med_olanzapine
 Olmost Tablet,med_olmesartan_medoxomil
 Olmy 10 Tablet,med_olmesartan_medoxomil
 Olmy 20 Tablet,med_olmesartan_medoxomil
 Olmy 40 Tablet,med_olmesartan_medoxomil
+Omen 20 Tablet,med_olmesartan_medoxomil
+Omen 40 Tablet,med_olmesartan_medoxomil
+Olbet 20 Tablet,med_olmesartan_medoxomil
+Olbet 40 Tablet,med_olmesartan_medoxomil
 Olmesartan Medoxomil,med_olmesartan_medoxomil
 IF 2 Tablet,med_olopatadine
 Olax Tablet,med_olopatadine
 OLP Eye Drop,med_olopatadine
 IF 2 Eye Drop,med_olopatadine
+Odin Eye Drop,med_olopatadine
+Otadin Tablet,med_olopatadine
+Polo Eye Drop,med_olopatadine
+Iypat Eye Drop,med_olopatadine
 Olopatadine,med_olopatadine
 Obelit Capsule,med_orlistat
 Onslim Capsule,med_orlistat
 Orlica Capsule,med_orlistat
 Shapee Capsule,med_orlistat
+Allslim Capsule,med_orlistat
+Orlifat Capsule,med_orlistat
+Orlimax Capsule,med_orlistat
+Megaburn Capsule,med_orlistat
 Orlistat,med_orlistat
 Oxa 100mg Infusion,med_oxaliplatin
 Oxa 50mg Injection,med_oxaliplatin
 Acoxal 50 Injection,med_oxaliplatin
 Oxarex 50 Injection,med_oxaliplatin
+Oxol 100mg Infusion,med_oxaliplatin
+Oxol 50mg Injection,med_oxaliplatin
+Oxyrea 50 Injection,med_oxaliplatin
+Dacotin 100 Infusion,med_oxaliplatin
 Oxaliplatin,med_oxaliplatin
 Lovax 150 Tablet,med_oxcarbazepine
 Lovax 300 Tablet,med_oxcarbazepine
 Lovax 600 Tablet,med_oxcarbazepine
 Oxcee 300 Tablet,med_oxcarbazepine
+Zepox 150 Tablet,med_oxcarbazepine
+Zepox 300 Tablet,med_oxcarbazepine
+Zepox 450 Tablet,med_oxcarbazepine
+Zepox 600 Tablet,med_oxcarbazepine
 Oxcarbazepine,med_oxcarbazepine
 Pataxel Injection,med_paclitaxel
 Paclimin Injection,med_paclitaxel
 Cytax 300 Injection,med_paclitaxel
 Gros 30mg Injection,med_paclitaxel
+Nanopacli Injection,med_paclitaxel
+Cytax 30mg Injection,med_paclitaxel
+Gros 100mg Injection,med_paclitaxel
+Gros 260mg Injection,med_paclitaxel
 Paclitaxel,med_paclitaxel
 Digemax Tablet,med_pancreatin
 Enzabil Tablet,med_pancreatin
 Farizyme Tablet,med_pancreatin
 Festal N Tablet,med_pancreatin
+Panmate Capsule,med_pancreatin
+SBZ 10K Capsule,med_pancreatin
+Winpert Capsule,med_pancreatin
+Creopase Capsule,med_pancreatin
 Pancreatin,med_pancreatin
 Xet 10 Tablet,med_paroxetine
 Xet 20 Tablet,med_paroxetine
 Xet Tablet CR,med_paroxetine
 Pari 10 Tablet,med_paroxetine
+Pari 20 Tablet,med_paroxetine
+Pari 30 Tablet,med_paroxetine
+Zextine Tablet,med_paroxetine
+Parot 10 Tablet,med_paroxetine
 Paroxetine,med_paroxetine
 PMT Soap,med_permethrin
 Dat Cream,med_permethrin
 PMT Cream,med_permethrin
 Dat Lotion,med_permethrin
+Elice Soap,med_permethrin
+PMT Lotion,med_permethrin
+Psure Soap,med_permethrin
+Weeva Soap,med_permethrin
 Permethrin,med_permethrin
 Dolonex Gel,med_piroxicam
 Dolonx CD Tablet,med_piroxicam
 Doloxicam Tablet,med_piroxicam
 Dolopir MD Tablet,med_piroxicam
+Dolosure-DT Tablet,med_piroxicam
+Doloage 20mg Tablet,med_piroxicam
+Dolocam 20mg Tablet,med_piroxicam
+Dolonip 20mg Tablet,med_piroxicam
 Piroxicam,med_piroxicam
 Amgargl,med_povidone_iodine
 Drez Spray,med_povidone_iodine
 Drez Gargle,med_povidone_iodine
 Healz Spray,med_povidone_iodine
+Dresin Cream,med_povidone_iodine
+G Dine Cream,med_povidone_iodine
+Aedit EP Soap,med_povidone_iodine
+Buglac Gargle,med_povidone_iodine
 Povidone Iodine,med_povidone_iodine
 Parpex 1mg Tablet,med_pramipexole
 Plessi 0.5 Tablet,med_pramipexole
 Pramipex 1 Tablet,med_pramipexole
 Pramirol 1 Tablet,med_pramipexole
+Mirator 0.5 Tablet,med_pramipexole
+Mirator 1mg Tablet,med_pramipexole
+Movexol 1mg Tablet,med_pramipexole
+Pexiol 0.25 Tablet,med_pramipexole
 Pramipexole,med_pramipexole
 Prax 5 Tablet,med_prasugrel
 Prax 10 Tablet,med_prasugrel
 Deklot 5mg Tablet,med_prasugrel
 Efiplat 10 Tablet,med_prasugrel
+Praso 10mg Tablet,med_prasugrel
+Rasug 10mg Tablet,med_prasugrel
+Apagrel 5mg Tablet,med_prasugrel
+Ecogrel 5mg Tablet,med_prasugrel
 Prasugrel,med_prasugrel
 Prazopol Tablet,med_prazosin
 Gfr 5mg Tablet XL,med_prazosin
 Rhozosin 5 Tablet,med_prazosin
 Perjosi 5mg Tablet,med_prazosin
+Gentrol 5 Tablet ER,med_prazosin
+Prazo 5mg Tablet XL,med_prazosin
+Prazopol 2.5 Tablet,med_prazosin
+Prazopress 1 Tablet,med_prazosin
 Prazosin,med_prazosin
 Acuvert Tablet,med_prochlorperazine
 Emistad Tablet,med_prochlorperazine
 Veritis Tablet,med_prochlorperazine
 Emit 5mg Tablet,med_prochlorperazine
+Maxin Tablet MD,med_prochlorperazine
+Oset 5mg Tablet,med_prochlorperazine
+Contril 5 Tablet,med_prochlorperazine
+Esmetil 5 Tablet,med_prochlorperazine
 Prochlorperazine,med_prochlorperazine
 Retain Tablet,med_progesterone
 Susten 8% Gel,med_progesterone
 Deugest Capsule,med_progesterone
 HP 100mg Tablet,med_progesterone
+HP 200mg Tablet,med_progesterone
+Farone Injection,med_progesterone
+Nmp 100mg Tablet,med_progesterone
+Nmp 200mg Tablet,med_progesterone
 Progesterone,med_progesterone
 Kzine Syrup,med_promethazine
 Logan Syrup,med_promethazine
 REGAN Syrup,med_promethazine
 Largan Syrup,med_promethazine
+Progan Syrup,med_promethazine
+Promez Syrup,med_promethazine
+Prompt Syrup,med_promethazine
+Pronet Syrup,med_promethazine
 Promethazine,med_promethazine
 Pruto 2 Tablet,med_prucalopride
 Prudac 1 Tablet,med_prucalopride
 Prudac 2 Tablet,med_prucalopride
 Pruwel 1 Tablet,med_prucalopride
+Pruwel 2 Tablet,med_prucalopride
+C2Win 1mg Tablet,med_prucalopride
+C2Win 2mg Tablet,med_prucalopride
+Evachek 2 Tablet,med_prucalopride
 Prucalopride,med_prucalopride
 Tbzide Tablet,med_pyrazinamide
 Pyramid Granules,med_pyrazinamide
 Pzn 500mg Tablet,med_pyrazinamide
 Pzn 750mg Tablet,med_pyrazinamide
+Zin 500mg Tablet,med_pyrazinamide
+Zin 750mg Tablet,med_pyrazinamide
+Zypra 750 Tablet,med_pyrazinamide
+P Zide 500 Tablet,med_pyrazinamide
 Pyrazinamide,med_pyrazinamide
 Que 25 Tablet,med_quetiapine
 DQ 25mg Tablet,med_quetiapine
 DQ 50mg Tablet,med_quetiapine
 Quel 50 Tablet,med_quetiapine
+Q-Pin 25 Tablet,med_quetiapine
+Q-Siz 25 Tablet,med_quetiapine
+Qpine 50 Tablet,med_quetiapine
+Qta 25mg Tablet,med_quetiapine
 Quetiapine,med_quetiapine
 Qst Syrup,med_quinine
 Q Nine Syrup,med_quinine
 Q Nine Tablet,med_quinine
 Quinax Tablet,med_quinine
+Qutomal Syrup,med_quinine
+Radiant Syrup,med_quinine
+Q 300mg Tablet,med_quinine
+Qsp Suspension,med_quinine
 Quinine,med_quinine
+Rantac 150 Tablet,med_ranitidine
+Rantac 300 Tablet,med_ranitidine
+Rantac Syrup Mint,med_ranitidine
+Rantac Injection 2ml,med_ranitidine
+Rantac OD 300 Tablet CR,med_ranitidine
+Rantac Infant Syrup Mint,med_ranitidine
 Redy Syrup,med_ranitidine
 Xen R Syrup,med_ranitidine
-Asloc Tablet,med_ranitidine
-Ibiran Syrup,med_ranitidine
 Ranitidine,med_ranitidine
 Synx Tablet ER,med_ranolazine
 Caroza Tablet ER,med_ranolazine
 Rancad Tablet ER,med_ranolazine
 Rlz 500mg Tablet,med_ranolazine
+Ranolaz Tablet SR,med_ranolazine
+Ranozex Tablet ER,med_ranolazine
+Razona 500 Tablet,med_ranolazine
+Rolazin Tablet ER,med_ranolazine
 Ranolazine,med_ranolazine
 Folisurge 900IU Pen,med_recombinant_follicle_stimulating_hormone
 Fshsp 150IU Injection,med_recombinant_follicle_stimulating_hormone
 Gynonys 250 Injection,med_recombinant_follicle_stimulating_hormone
 Gynonys 500 Injection,med_recombinant_follicle_stimulating_hormone
+Folisurge 75 Injection,med_recombinant_follicle_stimulating_hormone
+Gonal-F 75IU Injection,med_recombinant_follicle_stimulating_hormone
+Gonarec 75IU Injection,med_recombinant_follicle_stimulating_hormone
+Gynonys 75IU Injection,med_recombinant_follicle_stimulating_hormone
 Recombinant Follicle Stimulating Hormone,med_recombinant_follicle_stimulating_hormone
 Repomia 6000IU,med_recombinant_human_erythropoietin_alfa
 Wepox Injection,med_recombinant_human_erythropoietin_alfa
 ESA 4000 Injection,med_recombinant_human_erythropoietin_alfa
 Eponis 2K Injection,med_recombinant_human_erythropoietin_alfa
+ESA 2000IU Injection,med_recombinant_human_erythropoietin_alfa
+ESA 5000IU Injection,med_recombinant_human_erythropoietin_alfa
+Epocrez 4K Injection,med_recombinant_human_erythropoietin_alfa
+Eprex 4000 Injection,med_recombinant_human_erythropoietin_alfa
 Recombinant Human Erythropoietin Alfa,med_recombinant_human_erythropoietin_alfa
 Repa X1 Tablet,med_repaglinide
 Repa X2 Tablet,med_repaglinide
 Eurepa 1 Tablet,med_repaglinide
 Eurepa 2 Tablet,med_repaglinide
+Mage 1mg Tablet,med_repaglinide
+Mage 2mg Tablet,med_repaglinide
+Page 1mg Tablet,med_repaglinide
+Repa 1mg Tablet,med_repaglinide
 Repaglinide,med_repaglinide
 Rafix Tablet,med_rifaximin
 Rcifax Tablet,med_rifaximin
 Torfix Tablet,med_rifaximin
 RFN 400 Tablet,med_rifaximin
+RFX 200 Tablet,med_rifaximin
+RFX 400 Tablet,med_rifaximin
+Rifagut Tablet,med_rifaximin
+Rifadriv Tablet,med_rifaximin
 Rifaximin,med_rifaximin
 Risp Syrup,med_risperidone
 Risnia Syrup,med_risperidone
 Risp 1 Tablet,med_risperidone
 Vion 1 Tablet,med_risperidone
+Don 1mg Tablet,med_risperidone
+Don 2mg Tablet,med_risperidone
+Don 3mg Tablet,med_risperidone
+Don 4mg Tablet,med_risperidone
 Risperidone,med_risperidone
 Ordiban Tablet,med_rivaroxaban
 Rivaxon Tablet,med_rivaroxaban
 Rovor 10 Tablet,med_rivaroxaban
 Rovor 20 Tablet,med_rivaroxaban
+Rrb 10mg Tablet,med_rivaroxaban
+Rrb 15mg Tablet,med_rivaroxaban
+Alriza 10 Tablet,med_rivaroxaban
+Alriza 15 Tablet,med_rivaroxaban
 Rivaroxaban,med_rivaroxaban
 SzHH Cream,med_sertaconazole
 Smeto Cream,med_sertaconazole
 Steno Cream,med_sertaconazole
 Fusert Cream,med_sertaconazole
+SKZ 2% Cream,med_sertaconazole
+Serbio Cream,med_sertaconazole
+Sercos Cream,med_sertaconazole
+Seriva Cream,med_sertaconazole
 Sertaconazole,med_sertaconazole
 Sevcar Sachet,med_sevelamer
 Zynacar Tablet,med_sevelamer
 Sevincio Tablet,med_sevelamer
 Selbo 800 Tablet,med_sevelamer
+Simer 400 Tablet,med_sevelamer
+Sivel 800 Tablet,med_sevelamer
+Sover 400 Tablet,med_sevelamer
+Biosev 400 Tablet,med_sevelamer
 Sevelamer,med_sevelamer
 Urief Tablet,med_silodosin
 AMPS-S Tablet,med_silodosin
 Dosin Capsule,med_silodosin
 Aldosin Capsule,med_silodosin
+Dribsil Capsule,med_silodosin
+Sidlo 8 Capsule,med_silodosin
+Sildum 8 Tablet,med_silodosin
+Silomac Capsule,med_silodosin
 Silodosin,med_silodosin
 Na2Co3 Tablet,med_sodium_bicarbonate
 Adosice Tablet,med_sodium_bicarbonate
 Audosis Tablet,med_sodium_bicarbonate
 Nodosis Tablet,med_sodium_bicarbonate
+Sobibos Tablet,med_sodium_bicarbonate
+Sodiwel Tablet,med_sodium_bicarbonate
+Nabico 3 Tablet,med_sodium_bicarbonate
+Selum-DS Tablet,med_sodium_bicarbonate
 Sodium Bicarbonate,med_sodium_bicarbonate
 NS Infusion,med_sodium_chloride
 Osmoeye Gel,med_sodium_chloride
 Addna Tablet,med_sodium_chloride
 Dns Solution,med_sodium_chloride
+N S Solution,med_sodium_chloride
+N.S Infusion,med_sodium_chloride
+D 5% Infusion,med_sodium_chloride
+Hynasal Drops,med_sodium_chloride
 Sodium Chloride,med_sodium_chloride
 HY 5 Eye Drop,med_sodium_hyaluronate
 Hayo Eye Drop,med_sodium_hyaluronate
 Hyla Eye Drop,med_sodium_hyaluronate
 Soha Liquigel,med_sodium_hyaluronate
+Xlha Eye Drop,med_sodium_hyaluronate
+Eubri Eye Drop,med_sodium_hyaluronate
+Hyane Eye Drop,med_sodium_hyaluronate
+Hyla Power Gel,med_sodium_hyaluronate
 Sodium Hyaluronate,med_sodium_hyaluronate
 Laax Syrup,med_sodium_picosulfate
 Laxon Syrup,med_sodium_picosulfate
 Laxpo Syrup,med_sodium_picosulfate
 Laxri Syrup,med_sodium_picosulfate
+Asolac Syrup,med_sodium_picosulfate
+Colax Tablet,med_sodium_picosulfate
+Laxcil Syrup,med_sodium_picosulfate
+Laxsod Syrup,med_sodium_picosulfate
 Sodium Picosulfate,med_sodium_picosulfate
 Soval Syrup,med_sodium_valproate
 Valpo Syrup,med_sodium_valproate
 Zorat Syrup,med_sodium_valproate
 Valpex Syrup,med_sodium_valproate
+Valpin Syrup,med_sodium_valproate
+Velpep Syrup,med_sodium_valproate
+Epival Tablet,med_sodium_valproate
+Valpar Tablet,med_sodium_valproate
 Sodium Valproate,med_sodium_valproate
 Antab Tablet,med_solifenacin
 Urgiso Tablet,med_solifenacin
 Solinyx Tablet,med_solifenacin
 Bispec 5 Tablet,med_solifenacin
+Floslo 5 Tablet,med_solifenacin
+Solies 5 Tablet,med_solifenacin
+Soltex 5 Tablet,med_solifenacin
+Vesilife Tablet,med_solifenacin
 Solifenacin,med_solifenacin
 Scf Syrup,med_sucralfate
 Fate Syrup,med_sucralfate
 Sucan Syrup,med_sucralfate
 Tasul Syrup,med_sucralfate
+Dufcid Syrup,med_sucralfate
+Ralfat Syrup,med_sucralfate
+Ralfet Syrup,med_sucralfate
+SR Fil Enema,med_sucralfate
 Sucralfate,med_sucralfate
 Tbis Lotion,med_tacrolimus
 TCS Ointment,med_tacrolimus
 Olix Ointment,med_tacrolimus
 Tacmod Lotion,med_tacrolimus
+Tacvido Cream,med_tacrolimus
+Olmis Ointment,med_tacrolimus
+T-Top Ointment,med_tacrolimus
+Tacrojon Cream,med_tacrolimus
 Tacrolimus,med_tacrolimus
 Tafil Tablet,med_tadalafil
 Yaw 5 Tablet,med_tadalafil
 Edon 5 Tablet,med_tadalafil
 Fulflo Tablet,med_tadalafil
+Modula Tablet,med_tadalafil
+Xtafil Tablet,med_tadalafil
+Yaw 10 Tablet,med_tadalafil
+Deta-M5 Tablet,med_tadalafil
 Tadalafil,med_tadalafil
 Doloscan 50mg Tablet,med_tapentadol
 Tanedol Tablet,med_tapentadol
 Dolta 50 Tablet,med_tapentadol
 Tapal 50 Tablet,med_tapentadol
+Tapal 75 Tablet,med_tapentadol
+Tydol 50 Tablet,med_tapentadol
+Agotol 50 Tablet,med_tapentadol
+Dolta 100 Tablet,med_tapentadol
 Tapentadol,med_tapentadol
 Gbmt 100 Capsule,med_temozolomide
 Temoglan Infusion,med_temozolomide
 Axiotem 20 Capsule,med_temozolomide
 Gbmt 250mg Capsule,med_temozolomide
+Tabze 100mg Tablet,med_temozolomide
+Temoget 20 Capsule,med_temozolomide
+Temozad 20 Capsule,med_temozolomide
+Temozad 250 Tablet,med_temozolomide
 Temozolomide,med_temozolomide
 Tebif Gel,med_terbinafine
 Tef Cream,med_terbinafine
 Tef Tablet,med_terbinafine
 Trfy Cream,med_terbinafine
+Tyza Cream,med_terbinafine
+Terbo Cream,med_terbinafine
+Tifin Cream,med_terbinafine
+Tinafin Gel,med_terbinafine
 Terbinafine,med_terbinafine
 L-Loc Injection,med_terlipressin
 Talin Injection,med_terlipressin
 Telin Injection,med_terlipressin
 Erliso Injection,med_terlipressin
+Tersin Injection,med_terlipressin
+Vextop Injection,med_terlipressin
+GI-Pres Injection,med_terlipressin
+Retolon Injection,med_terlipressin
 Terlipressin,med_terlipressin
 Biorid 25 Tablet,med_thioridazine
 Biorid 50 Tablet,med_thioridazine
 Delnil 25 Tablet,med_thioridazine
 Zina 25mg Tablet,med_thioridazine
+Zina 50mg Tablet,med_thioridazine
+Orida 50mg Tablet,med_thioridazine
+R Zin 25mg Tablet,med_thioridazine
+Ridazin 10 Tablet,med_thioridazine
 Thioridazine,med_thioridazine
 Eltroxin 25mcg Tablet,med_thyroxine
 Eltroxin 50mcg Tablet,med_thyroxine
 Eltroxin 75mcg Tablet,med_thyroxine
 Eltroxin 88mcg Tablet,med_thyroxine
+Eltroxin 100mcg Tablet,med_thyroxine
+Eltroxin 125mcg Tablet,med_thyroxine
+Thyronorm 25mcg Tablet,med_thyroxine
+Thyronorm 50mcg Tablet,med_thyroxine
 Thyroxine,med_thyroxine
 Tgkem 50mg Kit,med_tigecycline
 Tgmox Injection,med_tigecycline
 Egytig Injection,med_tigecycline
 Lyotig Injection,med_tigecycline
+Tigene Injection,med_tigecycline
+TG 50mg Injection,med_tigecycline
+TG-Bact Injection,med_tigecycline
+TG-Zane Injection,med_tigecycline
 Tigecycline,med_tigecycline
 Mop Eye Drop,med_timolol
 C Pin Eye Drop,med_timolol
 Iotim Eye Drop,med_timolol
 Theot Eye Drop,med_timolol
+Timzy Eye Drop,med_timolol
+Vemol Eye Drop,med_timolol
+Glunil Eye Drop,med_timolol
+Nyolol Eye Drop,med_timolol
 Timolol,med_timolol
 Coral Syrup,med_tobramycin
 TCN Eye Drop,med_tobramycin
 Tob Eye Drop,med_tobramycin
 Atco Eye Drop,med_tobramycin
+Toba Eye Drop,med_tobramycin
+Toby Eye Drop,med_tobramycin
+Tsun Eye Drop,med_tobramycin
+Aobra Eye Drop,med_tobramycin
 Tobramycin,med_tobramycin
 Monotop Tablet,med_topiramate
 Topaz 25 Tablet,med_topiramate
 Topaz 50 Tablet,med_topiramate
 Alotop 25 Tablet,med_topiramate
+Epitop 50 Tablet,med_topiramate
+Havtop 25 Tablet,med_topiramate
+Havtop 50 Tablet,med_topiramate
+Nextop 25 Tablet,med_topiramate
 Topiramate,med_topiramate
 Texid Tablet,med_tranexamic_acid
 Inmela Tablet,med_tranexamic_acid
 T-Stat Tablet,med_tranexamic_acid
 Tnz 10 Tablet,med_tranexamic_acid
+Clip Injection,med_tranexamic_acid
+Hexamic Tablet,med_tranexamic_acid
+Melasin Tablet,med_tranexamic_acid
+Nexi Injection,med_tranexamic_acid
 Tranexamic Acid,med_tranexamic_acid
 Trion Gel,med_tretinoin
 Truoin Gel,med_tretinoin
 Etino Cream,med_tretinoin
 Ontin Cream,med_tretinoin
+T Nac Cream,med_tretinoin
+Trion Cream,med_tretinoin
+Eudyna Cream,med_tretinoin
+Factor A Gel,med_tretinoin
 Tretinoin,med_tretinoin
 Afthus Gel,med_triamcinolone
 Oace Cream,med_triamcinolone
 Lcort Cream,med_triamcinolone
 Crt 4mg Tablet,med_triamcinolone
+Tosti Oral Gel,med_triamcinolone
+Tricort Tablet,med_triamcinolone
+Pretivate Cream,med_triamcinolone
+Tess Oral Paste,med_triamcinolone
 Triamcinolone,med_triamcinolone
 Triam Paste,med_triamcinolone_acetonide
 Orastik Paste,med_triamcinolone_acetonide
 Auslog Injection,med_triamcinolone_acetonide
 Amecort Injection,med_triamcinolone_acetonide
+Tric 40 Injection,med_triamcinolone_acetonide
+Tricube Injection,med_triamcinolone_acetonide
+Triocin Injection,med_triamcinolone_acetonide
+Viocort Injection,med_triamcinolone_acetonide
 Triamcinolone Acetonide,med_triamcinolone_acetonide
 Try Tablet,med_trihexyphenidyl
 Texy Tablet,med_trihexyphenidyl
 Bexol Tablet,med_trihexyphenidyl
 Eps 2 Tablet,med_trihexyphenidyl
+Eps 5 Tablet,med_trihexyphenidyl
+Parkin Tablet,med_trihexyphenidyl
+Rini 2 Tablet,med_trihexyphenidyl
+Rini 5 Tablet,med_trihexyphenidyl
 Trihexyphenidyl,med_trihexyphenidyl
 Rutro Tablet,med_trypsin_chymotrypsin
 Adheal Tablet,med_trypsin_chymotrypsin
 Morsin Tablet,med_trypsin_chymotrypsin
 Orsine Tablet,med_trypsin_chymotrypsin
+Pytrip Tablet,med_trypsin_chymotrypsin
+Tendar Tablet,med_trypsin_chymotrypsin
+Trip 2 Tablet,med_trypsin_chymotrypsin
+Truzem Tablet,med_trypsin_chymotrypsin
 Trypsin Chymotrypsin,med_trypsin_chymotrypsin
 Dravan Injection,med_vancomycin
 Vanmax Injection,med_vancomycin
 Vanclar Injection,med_vancomycin
 Mego 1gm Injection,med_vancomycin
+Uvanco 250 Capsule,med_vancomycin
+Vancozyne Injection,med_vancomycin
+Vanlid 500mg Tablet,med_vancomycin
+CP Van 1gm Injection,med_vancomycin
 Vancomycin,med_vancomycin
 VNF 75mg Tablet,med_venlafaxine
 Vlx 25mg Tablet,med_venlafaxine
 Venish 25 Tablet,med_venlafaxine
 Venx 75mg Tablet,med_venlafaxine
+VNF 37.5mg Tablet,med_venlafaxine
+Venla 75mg Tablet,med_venlafaxine
+Enafaxin 75 Tablet,med_venlafaxine
+Flavix 25mg Tablet,med_venlafaxine
 Venlafaxine,med_venlafaxine
 V D3 Sachet,med_vitamin_d3
 Ferol Sachet,med_vitamin_d3
 Caqpro Sachet,med_vitamin_d3
 DV3 Injection,med_vitamin_d3
+Loy D3 Capsule,med_vitamin_d3
+Cycal D3 Sachet,med_vitamin_d3
+Patvit D Tablet,med_vitamin_d3
+SK-D3 Nano Shot,med_vitamin_d3
 Vitamin D3,med_vitamin_d3
 Medivor Tablet,med_voriconazole
 Vorifun Tablet,med_voriconazole
 Vorilex Tablet,med_voriconazole
 Zypower Tablet,med_voriconazole
+Vonaz 50 Tablet,med_voriconazole
+Voriways Tablet,med_voriconazole
+Voriz Injection,med_voriconazole
+Vozole Eye Drop,med_voriconazole
 Voriconazole,med_voriconazole
 Dolocold Adult 0.1% Nasal Spray,med_xylometazoline
 Nasones Spray,med_xylometazoline
 Opun Nasal Drops,med_xylometazoline
 Zylo Nasal Drops,med_xylometazoline
+Hynoz Nasal Drops,med_xylometazoline
+Ingee Nasal Drops,med_xylometazoline
+Nozin Nasal Drops,med_xylometazoline
+Rhinz Nasal Drops,med_xylometazoline
 Xylometazoline,med_xylometazoline
 Zodnic Infusion,med_zoledronic_acid
 Natzold Infusion,med_zoledronic_acid
 Newbona Infusion,med_zoledronic_acid
 Xolnic Injection,med_zoledronic_acid
+Zobilan Injection,med_zoledronic_acid
+Zoldron Injection,med_zoledronic_acid
+Zoleget Injection,med_zoledronic_acid
+Zolenic Injection,med_zoledronic_acid
 Zoledronic Acid,med_zoledronic_acid
 Zoal Tablet,med_zolpidem
 KTS 10 Tablet,med_zolpidem
 Restlo Tablet,med_zolpidem
 Roza 5 Tablet,med_zolpidem
+Z8 5mg Tablet,med_zolpidem
+Z8 10mg Tablet,med_zolpidem
+Dem 10mg Tablet,med_zolpidem
+Pedo 5mg Tablet,med_zolpidem
 Zolpidem,med_zolpidem

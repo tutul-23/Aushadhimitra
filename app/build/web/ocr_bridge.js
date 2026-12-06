@@ -1,7 +1,7 @@
 (function () {
   let cachedWorkerPromise = null;
 
-  async function getOcrWorker(onProgress) {
+  async function getOcrWorker() {
     if (!window.Tesseract) {
       throw new Error('Tesseract OCR engine not loaded.');
     }
@@ -18,6 +18,9 @@
             }
           },
         });
+        await worker.setParameters({
+          tessedit_pageseg_mode: '11', // SPARSE_TEXT: best for medicine strips/bottles
+        });
         return worker;
       })();
     }
@@ -29,11 +32,16 @@
     }
   }
 
-  // Offscreen grayscale + contrast stretch preprocessing (matches PPT pre-processing step).
+  // Normalize resolution, apply percentile contrast stretch (ignores metallic foil glare),
+  // and crisp letter edges with a light sharpen kernel.
   function preprocessCanvas(sourceCanvas) {
-    const scale = sourceCanvas.width < 900 ? Math.min(2, 900 / Math.max(1, sourceCanvas.width)) : 1;
-    const w = Math.round(sourceCanvas.width * scale);
-    const h = Math.round(sourceCanvas.height * scale);
+    const maxDim = Math.max(sourceCanvas.width, sourceCanvas.height, 1);
+    let scale = 1;
+    if (maxDim < 1000) scale = Math.min(2.2, 1100 / maxDim);
+    else if (maxDim > 1800) scale = 1600 / maxDim;
+
+    const w = Math.max(1, Math.round(sourceCanvas.width * scale));
+    const h = Math.max(1, Math.round(sourceCanvas.height * scale));
     const out = document.createElement('canvas');
     out.width = w;
     out.height = h;
@@ -42,36 +50,118 @@
 
     const imgData = ctx.getImageData(0, 0, w, h);
     const d = imgData.data;
-    let minL = 255;
-    let maxL = 0;
+    const hist = new Uint32Array(256);
     const lum = new Uint8Array(w * h);
 
     for (let i = 0, p = 0; i < d.length; i += 4, p++) {
       const y = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
       lum[p] = y;
-      if (y < minL) minL = y;
-      if (y > maxL) maxL = y;
+      hist[y]++;
     }
 
-    const span = Math.max(1, maxL - minL);
-    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-      let v = ((lum[p] - minL) * 255) / span;
-      // Mild contrast boost around midtone for printed medicine labels.
-      v = v < 128 ? v * 0.85 : Math.min(255, 128 + (v - 128) * 1.15);
-      const c = Math.max(0, Math.min(255, Math.round(v)));
-      d[i] = c;
-      d[i + 1] = c;
-      d[i + 2] = c;
+    // 2nd and 98th percentile bounds ignore flash specular highlights on blister foil.
+    const total = w * h;
+    const lowCut = Math.floor(total * 0.02);
+    const highCut = Math.floor(total * 0.98);
+    let acc = 0;
+    let pLow = 0;
+    let pHigh = 255;
+    for (let v = 0; v < 256; v++) {
+      acc += hist[v];
+      if (acc >= lowCut) {
+        pLow = v;
+        break;
+      }
+    }
+    acc = 0;
+    for (let v = 255; v >= 0; v--) {
+      acc += hist[v];
+      if (acc >= total - highCut) {
+        pHigh = v;
+        break;
+      }
+    }
+
+    const span = Math.max(1, pHigh - pLow);
+    const stretched = new Uint8Array(w * h);
+    for (let p = 0; p < lum.length; p++) {
+      let val = ((lum[p] - pLow) * 255) / span;
+      val = Math.max(0, Math.min(255, Math.round(val)));
+      stretched[p] = val;
+    }
+
+    // Light 3x3 sharpening to clarify printed medicine fonts.
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const p = y * w + x;
+        let c = stretched[p];
+        if (x > 0 && x < w - 1 && y > 0 && y < h - 1) {
+          const lap =
+            5 * stretched[p] -
+            stretched[p - 1] -
+            stretched[p + 1] -
+            stretched[p - w] -
+            stretched[p + w];
+          c = Math.max(0, Math.min(255, lap));
+        }
+        const idx = p * 4;
+        d[idx] = c;
+        d[idx + 1] = c;
+        d[idx + 2] = c;
+      }
     }
     ctx.putImageData(imgData, 0, 0);
     return out;
   }
 
+  // Prioritize large-font, high-confidence lines (the brand name is almost always the biggest text).
+  function rankOcrText(data) {
+    if (!data) return '';
+    const lines = Array.isArray(data.lines) ? data.lines : [];
+    const scoredLines = [];
+
+    for (const line of lines) {
+      const words = Array.isArray(line.words) ? line.words : [];
+      const goodWords = words.filter(
+        (w) => (w.confidence || 0) >= 35 && String(w.text || '').trim().length >= 2
+      );
+      if (!goodWords.length) continue;
+
+      const text = goodWords.map((w) => w.text.trim()).join(' ');
+      if (text.replace(/[^a-zA-Z0-9]/g, '').length < 3) continue;
+
+      const bbox = line.bbox || {};
+      const height = Math.max(10, (bbox.y1 || 0) - (bbox.y0 || 0));
+      const avgConf =
+        goodWords.reduce((s, w) => s + (w.confidence || 0), 0) / goodWords.length;
+      const priority = height * 1.5 + avgConf * 0.6;
+      scoredLines.push({ text, priority, avgConf });
+    }
+
+    if (scoredLines.length > 0) {
+      scoredLines.sort((a, b) => b.priority - a.priority);
+      return scoredLines.map((l) => l.text).join('\n');
+    }
+    return (data.text || '').trim();
+  }
+
   async function runOcrOnCanvas(canvas) {
-    const processed = preprocessCanvas(canvas);
     const worker = await getOcrWorker();
-    const result = await worker.recognize(processed);
-    return (result && result.data && result.data.text ? result.data.text : '').trim();
+    const processed = preprocessCanvas(canvas);
+    const res1 = await worker.recognize(processed);
+    const ranked1 = rankOcrText(res1 && res1.data);
+    const conf1 = (res1 && res1.data && res1.data.confidence) || 0;
+
+    // Fallback pass on original canvas if preprocessed confidence is low.
+    if (conf1 < 55 || ranked1.length < 4) {
+      const res2 = await worker.recognize(canvas);
+      const ranked2 = rankOcrText(res2 && res2.data);
+      const conf2 = (res2 && res2.data && res2.data.confidence) || 0;
+      if (conf2 > conf1 && ranked2.length >= 3) {
+        return ranked2;
+      }
+    }
+    return ranked1;
   }
 
   function loadImageCanvasFromBlob(blob) {

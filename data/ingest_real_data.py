@@ -230,12 +230,17 @@ PRIORITY_BRAND_PREFIXES = (
     "dolo",
     "crocin",
     "calpol",
+    "p 500",
+    "p 650",
     "azithral",
     "almox",
     "mox",
+    "novamox",
     "pan ",
     "pantocid",
+    "pantop",
     "omez",
+    "omee",
     "glycomet",
     "glucophage",
     "atorva",
@@ -252,6 +257,8 @@ PRIORITY_BRAND_PREFIXES = (
     "ciplox",
     "metrogyl",
     "allegra",
+    "cetzine",
+    "okacet",
     "montair",
     "lasix",
     "thyronorm",
@@ -259,6 +266,9 @@ PRIORITY_BRAND_PREFIXES = (
     "zyloric",
     "warf",
     "lanoxin",
+    "avil",
+    "rantac",
+    "zinetac",
 )
 
 MAJOR_KEYWORDS = (
@@ -771,7 +781,7 @@ def main() -> int:
             }
         )
 
-        # Add up to 4 distinct brand names per medicine + generic molecule name.
+        # Add up to 8 distinct brand names per medicine + generic molecule name.
         added_for_med = 0
         for c in candidates_sorted:
             disp = c["brand_display"]
@@ -781,7 +791,7 @@ def main() -> int:
             used_brand_norms.add(bn)
             brand_rows.append({"brand_display": disp, "medicine_id": med_id})
             added_for_med += 1
-            if added_for_med >= 4:
+            if added_for_med >= 8:
                 break
         # Ensure molecule name itself is also searchable if unused.
         mol_norm = normalize_text(mol)

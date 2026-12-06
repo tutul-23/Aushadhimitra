@@ -30,8 +30,10 @@ void main() {
     final ocrSamples = {
       'Rx\nDOLO 500 TABLET IP\nMICRO LABS LTD\nMRP Rs 30.00': 'med_paracetamol',
       'Dolo 500 tablets': 'med_paracetamol',
+      'DOLO-650\nEach uncoated tablet contains Paracetamol IP 650mg\nStore in a cool dark dry place\nGel\nMicro Labs Ltd': 'med_paracetamol',
       'Azithral Tablet 500mg\nStrip of 5 tablets\nKeep out of reach of children': 'med_azithromycin',
       'PAN 40 TABLET\nAlkem Laboratories Ltd\nBatch No 1234': 'med_pantoprazole',
+      'Ecosprin-75\nAspirin Gastro-resistant Tablets IP\nProtect from moisture': 'med_aspirin',
     };
 
     for (final entry in ocrSamples.entries) {
