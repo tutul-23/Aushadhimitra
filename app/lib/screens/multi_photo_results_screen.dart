@@ -20,7 +20,7 @@ class _DetectedMedicineEntry {
   final MatchResult sourceResult;
   MatchCandidate selected;
   final List<String> photoLabels;
-  bool confirmed;
+  bool confirmed = false;
   Map<String, dynamic>? medInfo;
   Map<String, dynamic>? explainData;
   String? loadError;
@@ -29,7 +29,6 @@ class _DetectedMedicineEntry {
     required this.sourceResult,
     required this.selected,
     required this.photoLabels,
-    this.confirmed = false,
   });
 
   List<MatchCandidate> get alternatives => sourceResult.candidates
