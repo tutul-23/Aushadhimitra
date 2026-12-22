@@ -360,25 +360,36 @@ class _HomeScreenState extends State<HomeScreen> {
       lang: lang,
       dbService: widget.dbService,
       showBack: false,
+      showDraftBadgeInHeader: false,
       actions: [
         LangBadgeToggle(lang: lang, onChanged: widget.onLangChanged),
-        Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: TextButton.icon(
-            style: TextButton.styleFrom(
-              backgroundColor: AppColors.primarySoft,
-              foregroundColor: AppColors.primary,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+        const SizedBox(
+          height: 26,
+          child: VerticalDivider(
+            width: 14,
+            thickness: 1,
+            color: AppColors.border,
+          ),
+        ),
+        TextButton.icon(
+          style: TextButton.styleFrom(
+            backgroundColor: AppColors.primarySoft,
+            foregroundColor: AppColors.primary,
+            padding: EdgeInsets.symmetric(
+              horizontal: wide ? 14 : 10,
+              vertical: 10,
             ),
-            onPressed: _openMyMedicines,
-            icon: const Icon(Icons.medication, size: 20),
-            label: Text(
-              '${AppStrings.t(lang, 'my_medicines')} ($_savedCount)',
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
+          ),
+          onPressed: _openMyMedicines,
+          icon: const Icon(Icons.medication, size: 19),
+          label: Text(
+            wide
+                ? '${AppStrings.t(lang, 'my_medicines')} ($_savedCount)'
+                : '$_savedCount',
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
           ),
         ),
         if (kDebugMode)
@@ -450,6 +461,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       icon: Icons.lock_outline,
                       text: AppStrings.t(lang, 'hero_pill_private'),
                     ),
+                    if (widget.dbService.hasUnverifiedData)
+                      _HeroPill(
+                        icon: Icons.info_outline,
+                        text: kDebugMode
+                            ? AppStrings.t(lang, 'draft_badge_debug')
+                            : AppStrings.t(lang, 'draft_badge'),
+                      ),
                   ],
                 ),
                 const SizedBox(height: 16),
