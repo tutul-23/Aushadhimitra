@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../core/api_service.dart';
@@ -10,12 +9,14 @@ import '../core/db_service.dart';
 import '../core/matcher.dart';
 import '../core/my_medicine_list.dart';
 import '../core/ocr_extractor.dart';
+import '../core/photo_scanner.dart';
 import '../core/tts_service.dart';
 import '../core/web_ocr.dart';
 import '../widgets/app_shell.dart';
 import 'batch_eval_screen.dart';
 import 'confirm_medicine_screen.dart';
 import 'dataset_catalog_screen.dart';
+import 'multi_photo_results_screen.dart';
 import 'my_medicines_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -166,36 +167,111 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _scanFromSource(ImageSource source) async {
+    if (source == ImageSource.gallery) {
+      await _scanMultipleGalleryPhotos();
+      return;
+    }
+
     if (kIsWeb) {
-      await _scanOnWeb(source);
+      await _scanCameraOnWeb();
       return;
     }
 
     try {
-      final picked = await _picker.pickImage(source: source);
+      final picked = await _picker.pickImage(source: ImageSource.camera);
       if (picked == null) return;
-      setState(() {
-        _busy = true;
-        _busyMessage = 'Reading medicine label on-device...';
-      });
-
-      // R5: Photo never leaves device; OCR runs locally.
-      final recognizer = TextRecognizer();
-      final recognized =
-          await recognizer.processImage(InputImage.fromFilePath(picked.path));
-      await recognizer.close();
-
-      final rawText = recognized.text.trim();
-      if (rawText.isEmpty) {
-        _showMessage(
-          'No readable text detected. Try clearer lighting or enter the brand name.',
-        );
-        return;
-      }
-      _queryController.text = rawText;
-      await _runMatch(rawText, isOcr: true);
+      await _processPickedPhotos([picked]);
     } on PlatformException catch (e) {
       _showMessage('Camera/permission error: ${e.message ?? e.code}');
+    }
+  }
+
+  Future<void> _scanMultipleGalleryPhotos() async {
+    try {
+      final pickedList = await _picker.pickMultiImage();
+      if (pickedList.isEmpty) return;
+      await _processPickedPhotos(pickedList);
+    } on PlatformException catch (e) {
+      _showMessage('Photo picker permission error: ${e.message ?? e.code}');
+    } catch (e) {
+      _showMessage('Could not load selected photos: $e');
+    }
+  }
+
+  Future<void> _processPickedPhotos(List<XFile> pickedList) async {
+    setState(() {
+      _busy = true;
+      _busyMessage = pickedList.length == 1
+          ? (kIsWeb
+              ? 'Pre-processing & reading strip photo in browser...'
+              : 'Reading medicine label on-device...')
+          : AppStrings.tf(
+              widget.lang,
+              'scanning_photos_progress',
+              {'current': 1, 'total': pickedList.length},
+            );
+    });
+
+    try {
+      final configRaw =
+          await rootBundle.loadString('assets/matcher_config.json');
+      final config = MatcherConfig.fromJson(configRaw);
+      final brands = _allBrands.isNotEmpty
+          ? _allBrands
+          : await widget.dbService.loadBrands();
+
+      final scannedPhotos = await scanPickedPhotos(
+        files: pickedList,
+        brands: brands,
+        config: config,
+        onProgress: (msg) {
+          if (mounted) setState(() => _busyMessage = msg);
+        },
+      );
+
+      if (!mounted) return;
+
+      // Single photo with <= 1 detected medicine keeps the focused confirm flow.
+      if (scannedPhotos.length == 1) {
+        final single = scannedPhotos.first;
+        if (single.error != null) {
+          _showMessage('OCR error: ${single.error}');
+          return;
+        }
+        if (single.rawText.isEmpty) {
+          _showMessage(
+            'No readable text detected in the image. Try a sharper photo or type the brand name.',
+          );
+          return;
+        }
+        if (single.matches.length <= 1) {
+          _queryController.text =
+              single.rawText.replaceAll(RegExp(r'\s+'), ' ').trim();
+          final result = single.matches.isNotEmpty
+              ? single.matches.first
+              : matchOcrText(single.rawText, brands, config);
+          await _openConfirmScreen(single.rawText, result);
+          return;
+        }
+      }
+
+      // Multiple photos OR multiple distinct medicines found in a single photo.
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => MultiPhotoResultsScreen(
+            initialPhotos: scannedPhotos,
+            brands: brands,
+            lang: widget.lang,
+            onLangChanged: widget.onLangChanged,
+            dbService: widget.dbService,
+            explainClient: widget.explainClient,
+            myMedicineList: widget.myMedicineList,
+            ttsService: widget.ttsService,
+          ),
+        ),
+      );
+      final saved = await widget.myMedicineList.load();
+      if (mounted) setState(() => _savedCount = saved.length);
     } finally {
       if (mounted) {
         setState(() {
@@ -206,32 +282,19 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _scanOnWeb(ImageSource source) async {
+  Future<void> _scanCameraOnWeb() async {
     try {
-      String rawText = '';
-      if (source == ImageSource.camera) {
-        setState(() {
-          _busy = true;
-          _busyMessage = 'Opening on-device camera scanner...';
-        });
-        final camRes = await scanCameraInBrowser();
-        if (camRes.cancelled) return;
-        if (camRes.error != null) {
-          _showMessage('OCR error: ${camRes.error}');
-          return;
-        }
-        rawText = camRes.text.trim();
-      } else {
-        final picked = await _picker.pickImage(source: ImageSource.gallery);
-        if (picked == null) return;
-        setState(() {
-          _busy = true;
-          _busyMessage = 'Pre-processing & reading strip photo in browser...';
-        });
-        final bytes = await picked.readAsBytes();
-        rawText = (await runOcrOnBytesInBrowser(bytes)).trim();
+      setState(() {
+        _busy = true;
+        _busyMessage = 'Opening on-device camera scanner...';
+      });
+      final camRes = await scanCameraInBrowser();
+      if (camRes.cancelled) return;
+      if (camRes.error != null) {
+        _showMessage('OCR error: ${camRes.error}');
+        return;
       }
-
+      final rawText = camRes.text.trim();
       if (rawText.isEmpty) {
         _showMessage(
           'No readable text detected in the image. Try a sharper photo or type the brand name.',
@@ -250,6 +313,25 @@ class _HomeScreenState extends State<HomeScreen> {
         });
       }
     }
+  }
+
+  Future<void> _openConfirmScreen(String query, MatchResult result) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ConfirmMedicineScreen(
+          query: query,
+          result: result,
+          lang: widget.lang,
+          onLangChanged: widget.onLangChanged,
+          dbService: widget.dbService,
+          explainClient: widget.explainClient,
+          myMedicineList: widget.myMedicineList,
+          ttsService: widget.ttsService,
+        ),
+      ),
+    );
+    final saved = await widget.myMedicineList.load();
+    if (mounted) setState(() => _savedCount = saved.length);
   }
 
   void _showMessage(String msg) {
@@ -271,9 +353,44 @@ class _HomeScreenState extends State<HomeScreen> {
       final brands = _allBrands.isNotEmpty
           ? _allBrands
           : await widget.dbService.loadBrands();
-      var result = (isOcr ||
-              trimmed.contains('\n') ||
-              trimmed.split(RegExp(r'\s+')).length > 3)
+      final looksMultiLineOcr = isOcr ||
+          trimmed.contains('\n') ||
+          trimmed.contains(',') ||
+          trimmed.contains(';') ||
+          trimmed.split(RegExp(r'\s+')).length > 3;
+
+      if (looksMultiLineOcr) {
+        final multiMatches =
+            matchAllMedicinesInOcrText(trimmed, brands, config);
+        if (multiMatches.length >= 2) {
+          if (!mounted) return;
+          await Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => MultiPhotoResultsScreen(
+                initialPhotos: [
+                  ScannedPhotoResult(
+                    label: 'Scanned Photo',
+                    rawText: trimmed,
+                    matches: multiMatches,
+                  ),
+                ],
+                brands: brands,
+                lang: widget.lang,
+                onLangChanged: widget.onLangChanged,
+                dbService: widget.dbService,
+                explainClient: widget.explainClient,
+                myMedicineList: widget.myMedicineList,
+                ttsService: widget.ttsService,
+              ),
+            ),
+          );
+          final saved = await widget.myMedicineList.load();
+          if (mounted) setState(() => _savedCount = saved.length);
+          return;
+        }
+      }
+
+      var result = looksMultiLineOcr
           ? matchOcrText(trimmed, brands, config)
           : matchQuery(trimmed, brands, config);
       if (result.action == 'not_found') {
@@ -281,22 +398,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
 
       if (!mounted) return;
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => ConfirmMedicineScreen(
-            query: trimmed,
-            result: result,
-            lang: widget.lang,
-            onLangChanged: widget.onLangChanged,
-            dbService: widget.dbService,
-            explainClient: widget.explainClient,
-            myMedicineList: widget.myMedicineList,
-            ttsService: widget.ttsService,
-          ),
-        ),
-      );
-      final saved = await widget.myMedicineList.load();
-      if (mounted) setState(() => _savedCount = saved.length);
+      await _openConfirmScreen(trimmed, result);
     } finally {
       if (mounted) {
         setState(() {

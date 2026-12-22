@@ -130,6 +130,45 @@ const Set<String> _boilerplateWords = {
   'trihydrate',
   'w',
   'v',
+  'date',
+  'taxes',
+  'incl',
+  'above',
+  'below',
+  'temperature',
+  'direct',
+  'sunlight',
+  'swallow',
+  'whole',
+  'crush',
+  'chew',
+  'gastro',
+  'resistant',
+  'reddy',
+  'reddys',
+  'alembic',
+  'alkem',
+  'cipla',
+  'zydus',
+  'lupin',
+  'intas',
+  'torrent',
+  'glenmark',
+  'macleods',
+  'ranbaxy',
+  'sanofi',
+  'novartis',
+  'pfizer',
+  'abbott',
+  'bayer',
+  'astrazeneca',
+  'mumbai',
+  'delhi',
+  'bangalore',
+  'ahmedabad',
+  'hyderabad',
+  'price',
+  'all',
 };
 
 const Set<String> _formSuffixTokens = {
@@ -197,7 +236,7 @@ List<_OcrCandidate> _extractWeightedCandidates(String rawOcrText) {
   }
 
   final lines = trimmed
-      .split(RegExp(r'[\r\n]+'))
+      .split(RegExp(r'[\r\n,;]+'))
       .map((l) => l.trim())
       .where((l) => l.isNotEmpty)
       .toList();
@@ -320,4 +359,140 @@ MatchResult matchOcrText(
           : 'pick';
 
   return MatchResult(action: action, candidates: top);
+}
+
+class _CandidateHit {
+  final String candidateText;
+  final double weight;
+  final List<MatchCandidate> topCandidates;
+
+  const _CandidateHit({
+    required this.candidateText,
+    required this.weight,
+    required this.topCandidates,
+  });
+}
+
+/// Detects ALL distinct medicines mentioned in a single OCR text block
+/// (for example: multiple medicine strips side by side or a prescription).
+/// Keeps single-strip results noise-free by requiring a stricter threshold
+/// for additional matches beyond the primary match.
+List<MatchResult> matchAllMedicinesInOcrText(
+  String rawOcrText,
+  List<BrandRow> brands,
+  MatcherConfig config, {
+  int maxResults = 10,
+  double extraMatchThreshold = 0.86,
+}) {
+  final trimmed = rawOcrText.trim();
+  if (trimmed.isEmpty || brands.isEmpty) return [];
+
+  final candidates = _extractWeightedCandidates(trimmed);
+  if (candidates.isEmpty) {
+    final single = matchQuery(trimmed, brands, config);
+    return single.action == 'not_found' ? [] : [single];
+  }
+
+  final coreBrands = <(BrandRow row, String core)>[
+    for (final row in brands) (row, _stripFormSuffixes(row.brandNorm)),
+  ];
+
+  final hits = <_CandidateHit>[];
+  for (final cand in candidates.take(80)) {
+    final qNorm = cand.text;
+    final bestByMed = <String, MatchCandidate>{};
+
+    for (final entry in coreBrands) {
+      final row = entry.$1;
+      final core = entry.$2;
+      final rawScore = matchScore(qNorm, row.brandNorm);
+      final coreScore = core.isNotEmpty ? matchScore(qNorm, core) : 0.0;
+      final bestScore = math.max(rawScore, coreScore);
+
+      final prev = bestByMed[row.medicineId];
+      if (prev == null || bestScore > prev.score) {
+        bestByMed[row.medicineId] = MatchCandidate(
+          medicineId: row.medicineId,
+          score: bestScore,
+          matchedBrand: row.brandDisplay,
+        );
+      }
+    }
+
+    final ranked = bestByMed.values.toList()
+      ..sort((a, b) {
+        final cmp = b.score.compareTo(a.score);
+        return cmp != 0 ? cmp : a.medicineId.compareTo(b.medicineId);
+      });
+
+    if (ranked.isNotEmpty && ranked.first.score >= config.notFoundBelow) {
+      hits.add(
+        _CandidateHit(
+          candidateText: qNorm,
+          weight: cand.weight,
+          topCandidates: ranked.take(config.topK).toList(),
+        ),
+      );
+    }
+  }
+
+  if (hits.isEmpty) {
+    final fallback = matchOcrText(trimmed, brands, config);
+    return fallback.action == 'not_found' ? [] : [fallback];
+  }
+
+  // Prefer strongest raw match, then OCR line/token weight, then longer phrase.
+  hits.sort((a, b) {
+    final scoreCmp =
+        b.topCandidates.first.score.compareTo(a.topCandidates.first.score);
+    if (scoreCmp != 0) return scoreCmp;
+    final weightCmp = b.weight.compareTo(a.weight);
+    if (weightCmp != 0) return weightCmp;
+    final lenCmp = b.candidateText.length.compareTo(a.candidateText.length);
+    if (lenCmp != 0) return lenCmp;
+    return a.topCandidates.first.medicineId
+        .compareTo(b.topCandidates.first.medicineId);
+  });
+
+  final results = <MatchResult>[];
+  final seenMedIds = <String>{};
+  final usedCandidateTexts = <String>[];
+
+  for (final hit in hits) {
+    if (results.length >= maxResults) break;
+    final top = hit.topCandidates;
+    final best = top.first;
+    if (seenMedIds.contains(best.medicineId)) continue;
+
+    final isExtra = results.isNotEmpty;
+    if (isExtra) {
+      if (best.score < extraMatchThreshold || hit.candidateText.length < 4) {
+        continue;
+      }
+      // Guard against short single-word label noise fuzzy-matching a brand.
+      final isSingleWord = !hit.candidateText.contains(' ');
+      if (isSingleWord && hit.candidateText.length <= 5 && best.score < 0.90) {
+        continue;
+      }
+    }
+
+    // Avoid counting overlapping substrings of an already-accepted medicine.
+    final overlaps = usedCandidateTexts.any(
+      (used) =>
+          hit.candidateText.contains(used) || used.contains(hit.candidateText),
+    );
+    if (overlaps) continue;
+
+    final secondScore = top.length > 1 ? top[1].score : 0.0;
+    final action = (best.score >= config.confirmScore &&
+            (best.score - secondScore) >= config.confirmMargin)
+        ? 'confirm'
+        : 'pick';
+
+    seenMedIds.add(best.medicineId);
+    usedCandidateTexts.add(hit.candidateText);
+    results.add(MatchResult(action: action, candidates: top));
+  }
+
+  return results;
 }

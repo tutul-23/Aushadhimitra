@@ -134,6 +134,12 @@ void main() {
       'timing',
       'precautions',
       'warning_signs',
+      'multi_results_title',
+      'add_more_photos',
+      'speak_all_meds',
+      'confirm_all_shown',
+      'photos_breakdown_title',
+      'multi_interaction_heading',
     ]) {
       final en = AppStrings.t('en', key);
       final hi = AppStrings.t('hi', key);
@@ -146,5 +152,64 @@ void main() {
         expect(kn, isNot(equals(en)), reason: 'Missing KN translation for $key');
       }
     }
+  });
+
+  test('matchAllMedicinesInOcrText detects multiple distinct medicines cleanly', () {
+    final cfgRaw = File('../shared/matcher_config.json').readAsStringSync();
+    final config = MatcherConfig.fromJson(cfgRaw);
+
+    final brandsRaw = File('assets/catalog/brands.json').readAsStringSync();
+    final brands = (jsonDecode(brandsRaw) as List<dynamic>).map((b) {
+      final m = b as Map<String, dynamic>;
+      final display = m['brand_display'] as String;
+      return BrandRow(
+        brandNorm: normalizeText(display),
+        brandDisplay: display,
+        medicineId: m['medicine_id'] as String,
+      );
+    }).toList();
+
+    // Noisy single strip must stay 1 medicine (no false positives from boilerplate).
+    final single = matchAllMedicinesInOcrText(
+      'DOLO-650\nEach uncoated tablet contains Paracetamol IP 650mg\n'
+      'Store in a cool dark dry place\nGel\nDr. Reddy\'s Laboratories\nMicro Labs Ltd',
+      brands,
+      config,
+    );
+    expect(single.map((r) => r.candidates.first.medicineId).toList(),
+        ['med_paracetamol']);
+
+    // Multiple strips / medicines in one photo return all distinct medicines.
+    final multi = matchAllMedicinesInOcrText(
+      'Rx\nDolo 650 Tablet\nAzithral 500mg\nPAN 40\nAlkem Laboratories Ltd',
+      brands,
+      config,
+    );
+    expect(
+      multi.map((r) => r.candidates.first.medicineId).toSet(),
+      {'med_paracetamol', 'med_azithromycin', 'med_pantoprazole'},
+    );
+
+    // Slight OCR typo on one of multiple medicines still detects all 3.
+    final multiTypo = matchAllMedicinesInOcrText(
+      'Dolo 500\nAzlthral 500\nPAN 40',
+      brands,
+      config,
+    );
+    expect(
+      multiTypo.map((r) => r.candidates.first.medicineId).toSet(),
+      {'med_paracetamol', 'med_azithromycin', 'med_pantoprazole'},
+    );
+
+    // Comma-separated list in one OCR block detects all distinct medicines.
+    final multiRx = matchAllMedicinesInOcrText(
+      'Ecosprin 75, Warfarin, Atorva 10, Stamlo 5',
+      brands,
+      config,
+    );
+    expect(
+      multiRx.map((r) => r.candidates.first.medicineId).toSet(),
+      {'med_aspirin', 'med_warfarin', 'med_atorvastatin', 'med_amlodipine'},
+    );
   });
 }
